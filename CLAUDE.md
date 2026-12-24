@@ -3,7 +3,10 @@
 Site institucional da DAKZA, em uma página, português do Brasil. HTML, CSS e JavaScript puros: sem dependências e sem build.
 
 ## Rodar
-Abra `index.html` no navegador ou use `python3 -m http.server 8000`. Para publicar, suba tudo, menos este arquivo.
+Abra `index.html` no navegador ou use `python3 -m http.server 8000`.
+
+## Publicar
+Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, por FTP (`.github/workflows/publicar.yml`). Página ou pasta nova precisa entrar na lista desse arquivo.
 
 ## Arquivos
 - `index.html`: estrutura da página, dentro de `<template id="modelo">`.

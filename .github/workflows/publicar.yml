@@ -1,0 +1,51 @@
+# Publica o site no cPanel (public_html) sempre que houver alteração na branch main.
+# Configure em GitHub > Settings > Secrets and variables > Actions:
+#   FTP_SERVIDOR  ex.: ftp.dakza.com.br
+#   FTP_USUARIO   ex.: deploy@dakza.com.br  (conta FTP criada no cPanel; o Diretório deve ser exatamente a pasta do site, em geral public_html)
+#   FTP_SENHA     senha dessa conta FTP
+name: Publicar no cPanel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "*.css"
+      - "*.js"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "assets/**"
+      - ".github/workflows/publicar.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-cpanel
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v5
+
+      - name: Separar e conferir o site
+        run: |
+          mkdir publicar
+          cp -r index.html *.css *.js robots.txt sitemap.xml assets publicar/
+          grep -q "<title>" publicar/index.html || { echo "index.html parece inválido"; exit 1; }
+          for f in publicar/*.js; do node --check "$f"; done
+
+      - name: Enviar para o cPanel por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ftps
+          security: loose
+          local-dir: ./publicar/
+          server-dir: ./
