@@ -10,7 +10,8 @@ Abra `index.html` no navegador ou use `python3 -m http.server 8000`. Para public
 - `site.js`: textos dos nichos, perguntas do diagnóstico, recursos do DAKZA OS, logos e toda a interação. `renderVals()` devolve o que o HTML mostra em `{{chaves}}`.
 - `motor.js`: motor mínimo de template (`{{valor}}`, `<sc-for>`, `<sc-if>`, `setState`).
 - `styles.css`: estilos, animações e versão de celular. Parte do estilo está inline no `index.html`.
-- `assets/`: fotos do topo, objetos 3D, logos.
+- `assets/`: fotos do topo, objetos 3D, logos. `cartao.jpg` é a imagem do link compartilhado; `icone-180.png`, o ícone do iPhone.
+- `robots.txt` e `sitemap.xml`: para os buscadores. O domínio é `https://dakza.com.br/`.
 
 `predio-0..3.webp` são grades 4x4: o arquivo é o nível de Vendas; a linha, Posicionamento; a coluna, Fidelização. `interruptor.webp` tem 7 quadros, do desligado ao ligado.
 

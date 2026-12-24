@@ -19,23 +19,23 @@ const NICHOS = [
 ];
 const TORRE = ['predio-0.webp', 'predio-1.webp', 'predio-2.webp', 'predio-3.webp'];
 const LOGOS = [
-  ['clientes/adidas.png', 'adidas', 84], ['clientes/globo-com.png', 'globo.com', 92],
-  ['clientes/anhanguera.png', 'Anhanguera', 82], ['clientes/bestlaser.png', 'Bestlaser', 70],
-  ['clientes/extrafarma.png', 'Extrafarma', 124], ['clientes/rba.png', 'RBA', 124],
-  ['clientes/hospital-porto-dias.png', 'Hospital Porto Dias', 62], ['clientes/y-yamada.png', 'Y.Yamada', 142],
-  ['clientes/turvica.png', 'Turvicam', 118], ['clientes/ceop.png', 'CEOP', 124],
-  ['clientes/personale.png', 'Personale', 140], ['clientes/beltubo.png', 'Beltubo', 128],
-  ['clientes/marcelino.png', 'Marcelino', 146], ['clientes/mark-mee.png', 'Mark.mee', 146],
-  ['clientes/jm-pneus.png', 'JM Pneus', 112], ['clientes/fcat.png', 'FCAT', 122],
-  ['clientes/rui-frazao.png', 'Rui Frazão Advogados', 152], ['clientes/oqvestir.png', 'OQVestir', 136],
-  ['clientes/escola-dinheiro.png', 'Escola Dinheiro', 156], ['clientes/coca-cola.png', 'Coca-Cola', 100],
-  ['clientes/caa.png', 'CAA', 66], ['clientes/loreal.png', "L'Oréal", 116],
-  ['clientes/mitsubishi.png', 'Mitsubishi', 52], ['clientes/ic.png', 'IC', 54],
-  ['clientes/peugeot.png', 'Peugeot', 84], ['clientes/grupo-rbs.png', 'Grupo RBS', 126],
-  ['clientes/rolling-stone.png', 'Rolling Stone', 136], ['clientes/vivo.png', 'Vivo', 92],
-  ['clientes/3m.png', '3M', 64], ['clientes/heineken.png', 'Heineken', 132],
-  ['clientes/nissan.png', 'Nissan', 68], ['clientes/marketdata.png', 'MarketData', 124],
-  ['clientes/caloi.png', 'Caloi', 116]
+  ['clientes/adidas.webp', 'adidas', 84], ['clientes/globo-com.webp', 'globo.com', 92],
+  ['clientes/anhanguera.webp', 'Anhanguera', 82], ['clientes/bestlaser.webp', 'Bestlaser', 70],
+  ['clientes/extrafarma.webp', 'Extrafarma', 124], ['clientes/rba.webp', 'RBA', 124],
+  ['clientes/hospital-porto-dias.webp', 'Hospital Porto Dias', 62], ['clientes/y-yamada.webp', 'Y.Yamada', 142],
+  ['clientes/turvica.webp', 'Turvicam', 118], ['clientes/ceop.webp', 'CEOP', 124],
+  ['clientes/personale.webp', 'Personale', 140], ['clientes/beltubo.webp', 'Beltubo', 128],
+  ['clientes/marcelino.webp', 'Marcelino', 146], ['clientes/mark-mee.webp', 'Mark.mee', 146],
+  ['clientes/jm-pneus.webp', 'JM Pneus', 112], ['clientes/fcat.webp', 'FCAT', 122],
+  ['clientes/rui-frazao.webp', 'Rui Frazão Advogados', 152], ['clientes/oqvestir.webp', 'OQVestir', 136],
+  ['clientes/escola-dinheiro.webp', 'Escola Dinheiro', 156], ['clientes/coca-cola.webp', 'Coca-Cola', 100],
+  ['clientes/caa.webp', 'CAA', 66], ['clientes/loreal.webp', "L'Oréal", 116],
+  ['clientes/mitsubishi.webp', 'Mitsubishi', 52], ['clientes/ic.webp', 'IC', 54],
+  ['clientes/peugeot.webp', 'Peugeot', 84], ['clientes/grupo-rbs.webp', 'Grupo RBS', 126],
+  ['clientes/rolling-stone.webp', 'Rolling Stone', 136], ['clientes/vivo.webp', 'Vivo', 92],
+  ['clientes/3m.webp', '3M', 64], ['clientes/heineken.webp', 'Heineken', 132],
+  ['clientes/nissan.webp', 'Nissan', 68], ['clientes/marketdata.webp', 'MarketData', 124],
+  ['clientes/caloi.webp', 'Caloi', 116]
 ];
 const PERNAS = [{ nome: 'Vendas', img: '3d-sacola.webp' }, { nome: 'Posicionamento', img: '3d-estrela.webp' }, { nome: 'Fidelização', img: '3d-coracao.webp' }];
 const PERG = [
@@ -75,19 +75,39 @@ const REC = [
 const h = (min) => { const a = Math.floor(min / 60), b = Math.round(min % 60); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
 const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3);
 class Site extends Pagina {
-  constructor(props) { super(props); this.state = { i: 0, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4 }; }
+  constructor(props) { super(props); this.state = { i: 0, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.muda = () => { if (this.mq.matches) this.setState({ parado: true }); };
     this.muda();
     this.mq.addEventListener('change', this.muda);
+    // Só a primeira foto e o primeiro prédio vêm na abertura; o resto vem depois, sem atrasar a página.
+    const fotos = () => NICHOS.slice(1).forEach((x) => this.trazer(x.img));
+    if (document.readyState === 'complete') fotos(); else window.addEventListener('load', fotos, { once: true });
+    this.perto('.logos', '300px', () => this.setState({ carga: 'eager' }));
+    this.perto('.torre', '0px', async () => { for (const t of TORRE.slice(1)) await this.trazer(t); });
     this.n = 0;
     this.rel = setInterval(() => {
-      if (this.state.parado) return;
+      if (this.state.parado || document.activeElement.closest('.chip')) return;
       this.n += 1;
       if (this.n >= (this.props.segundos ?? 7)) { this.n = 0; this.setState((s) => ({ i: (s.i + 1) % NICHOS.length })); }
     }, 1000);
   }
+  // Baixa a imagem e só então libera para a tela. Enquanto isso, fica a anterior.
+  trazer(nome) {
+    return new Promise((fim) => {
+      const im = new Image();
+      im.onload = () => { this.setState((s) => ({ img: { ...s.img, [nome]: true } })); fim(); };
+      im.onerror = fim;
+      im.src = B + nome;
+    });
+  }
+  perto(alvo, margem, faz) {
+    const o = new IntersectionObserver((v) => { if (v.some((e) => e.isIntersecting)) { o.disconnect(); faz(); } }, { rootMargin: margem });
+    o.observe(document.querySelector(alvo));
+  }
+  // Leva o foco para a pergunta nova: o teclado não se perde e o leitor de tela anuncia.
+  focar() { queueMicrotask(() => { const e = document.querySelector('.painel .foco'); if (e) e.focus({ preventScroll: true }); }); }
   componentWillUnmount() { clearInterval(this.rel); clearInterval(this.liga); clearTimeout(this.le); this.mq.removeEventListener('change', this.muda); }
   aberta(k) { return this.state.r[k] === true && !this.state.fix[k]; }
   conta() { return [0, 1, 2].map((a) => PERG.filter((p, k) => p.a === a && this.aberta(k)).length); }
@@ -113,7 +133,9 @@ class Site extends Pagina {
     const marc = PERG.map((p, k) => k).filter((k) => r[k] === true), nm = marc.length, feito = q > 9;
     const st = ['firme', 'pede atenção', 'cedendo', 'crítico'], nota = Math.round(100 * (1 - tot / 9)), nIni = Math.round(100 * (1 - nm / 9));
     const fx = nm === 0 ? 0 : nm <= 2 ? 1 : nm <= 5 ? 2 : 3, zap = (t) => 'https://wa.me/5554996357707?text=' + encodeURIComponent('Oi, equipe DAKZA! ' + t);
-    const resp = (v) => () => this.setState((e) => { const n = [...e.r]; n[e.q] = v; return { r: n, q: e.q + 1 }; });
+    const passo = (novo) => { this.setState(novo); this.focar(); };
+    const resp = (v) => () => passo((e) => { const n = [...e.r]; n[e.q] = v; return { r: n, q: e.q + 1 }; });
+    const foto = i === 0 || this.state.img[NICHOS[i].img] ? i : 0, torre = [3, 2, 1, 0].find((k) => k <= nv[0] && (k === 0 || this.state.img[TORRE[k]]));
     const V = ['', 'M7 12.500L10.500 16L17 9', 'M8.500 8.500L15.500 15.500M15.500 8.500L8.500 15.500'];
     const sisT = { sim: 'Já uso um sistema de gestão.', planilha: 'Hoje uso planilha.', nao: 'Ainda não uso nenhum sistema.' };
     const msg = feito && nm ? 'Fiz o diagnóstico no site e deu ' + nIni + '% de controle.\n\nQuero resolver:\n' + marc.map((k) => '- ' + PERG[k].c).join('\n') + '\n\n' + (sisT[sis] || '') + ' Quando podemos falar?'
@@ -125,19 +147,19 @@ class Site extends Pagina {
     const tag = [['rgba(247,242,235,.16)', '#FFFFFF'], ['#F0E8DD', '#05308C'], ['#0066FF', '#FFFFFF'], ['transparent', '#FFFFFF']];
     return {
       wa: zap(msg), waTxt: 'Oi, equipe DAKZA! ' + msg,
-      cenas: NICHOS.map((x, k) => ({ r: x.r, src: B + x.img, on: k === i, o: k === i ? 1 : 0, z: k === i ? 1.050 : 1, bd: k === i ? '#0066FF' : 'rgba(247,242,235,.4)', anim: parado ? 'none' : 'barra ' + (this.props.segundos ?? 7) + 's linear both',
+      cenas: NICHOS.map((x, k) => ({ r: x.r, src: B + x.img, on: k === i, tem: k === 0 || !!this.state.img[x.img], o: k === foto ? 1 : 0, z: k === foto ? 1.050 : 1, bd: k === i ? '#0066FF' : 'rgba(247,242,235,.4)', anim: parado ? 'none' : 'barra ' + (this.props.segundos ?? 7) + 's linear both',
         go: () => { this.n = 0; this.setState({ i: k, parado: true }); },
         chips: x.q.map((y, j) => ({ i: y[0], t: y[1], cls: 'chip c' + j + (k === 4 && j === 3 ? ' meio' : ''), d: 0.25 + j * 0.18 + 's', f: -j * 1.300 + 's' })) })),
       pausaTxt: parado ? 'Continuar a troca de imagens' : 'Pausar a troca de imagens', pausaIc: parado ? 'M4 2L14 8L4 14Z' : 'M3 2H6.500V14H3ZM9.500 2H13V14H9.500Z',
       pausar: () => { this.n = 0; this.setState((s) => ({ parado: !s.parado })); },
-      logos: [...LOGOS, ...LOGOS].map((l, k) => ({ src: B + l[0], nome: l[1], alt: k < LOGOS.length ? l[1] : '', w: l[2] + 'px' })),
-      torres: TORRE.map((id, k) => ({ src: B + id, o: k === nv[0] ? 1 : 0, x: -25 * nv[2] + '%', y: -25 * nv[1] + '%' })), torreAlt: 'Sede de uma empresa apoiada em três pilares: ' + PERNAS.map((p, a) => p.nome + ' ' + st[nv[a]]).join(', ') + '.',
+      carga: this.state.carga, logos: [...LOGOS, ...LOGOS].map((l, k) => ({ src: B + l[0], nome: l[1], alt: k < LOGOS.length ? l[1] : '', w: l[2] + 'px' })),
+      torres: TORRE.map((id, k) => ({ src: B + id, tem: k === 0 || !!this.state.img[id], o: k === torre ? 1 : 0, x: -25 * nv[2] + '%', y: -25 * nv[1] + '%' })), torreAlt: 'Sede de uma empresa apoiada em três pilares: ' + PERNAS.map((p, a) => p.nome + ' ' + st[nv[a]]).join(', ') + '.',
       pil: PERNAS.map((p, a) => ({ nome: p.nome, w: 100 - c[a] / 3 * 90 + '%', cor: nv[a] ? '#05308C' : '#0066FF' })),
       emPerg: !feito, noFim: feito, passos: Array.from({ length: 10 }, (x, k) => (k <= q ? '#0066FF' : 'rgba(247,242,235,.2)')),
       pergs: [...PERG.map((p, k) => ({ v: k === q, t: p.t, img: B + PERNAS[p.a].img, ops: [{ t: 'Acontece aqui', bg: '#0066FF', b: '#0066FF', go: resp(true) }, { t: 'Aqui não', bg: 'rgba(247,242,235,.1)', b: 'rgba(247,242,235,.4)', go: resp(false) }] })),
-        { v: q === 9, t: 'Você já usa algum sistema?', img: B + '3d-barras.webp', ops: [['Sim', 'sim'], ['Só planilha', 'planilha'], ['Ainda não', 'nao']].map(([t, v]) => ({ t, bg: 'rgba(247,242,235,.1)', b: '#0066FF', go: () => this.setState({ sis: v, q: 10 }) })) }],
-      volta: () => this.setState({ q: Math.max(0, q - 1) }), voltaV: q ? 'visible' : 'hidden', aviso: q > 0 && r[q - 1] === true ? [PERG[q - 1].s] : [],
-      refaz: () => this.setState({ q: 0, r: [], fix: {}, sis: null }),
+        { v: q === 9, t: 'Você já usa algum sistema?', img: B + '3d-barras.webp', ops: [['Sim', 'sim'], ['Só planilha', 'planilha'], ['Ainda não', 'nao']].map(([t, v]) => ({ t, bg: 'rgba(247,242,235,.1)', b: '#0066FF', go: () => passo({ sis: v, q: 10 }) })) }],
+      volta: () => passo({ q: Math.max(0, q - 1) }), voltaV: q ? 'visible' : 'hidden', aviso: q > 0 && r[q - 1] === true ? [PERG[q - 1].s] : [],
+      refaz: () => passo({ q: 0, r: [], fix: {}, sis: null }),
       travas: marc.map((k) => { const on = !!fix[k]; return { on, t: on ? PERG[k].s : PERG[k].c, d: on ? V[1] : V[2], f: on ? '#FFFFFF' : '#F0E8DD', k: on ? '#0066FF' : '#05308C', bg: on ? '#0066FF' : 'rgba(247,242,235,.08)', bd: on ? '#0066FF' : 'rgba(247,242,235,.24)', go: () => this.setState((e) => ({ fix: { ...e.fix, [k]: !e.fix[k] } })) }; }),
       tudoFix: () => this.setState({ fix: tot ? Object.fromEntries(marc.map((k) => [k, true])) : {} }),
       dg: { nota: nota + '%', aria: 'Controle da operação: ' + nota + ' por cento', arco: 351.860 * nota / 100 + ' 400',
