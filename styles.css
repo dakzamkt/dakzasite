@@ -235,6 +235,11 @@ footer{margin-bottom:84px!important}
 .aviso p{margin:0 0 12px}.aviso div{display:flex;gap:10px}.aviso button{flex:1;min-height:44px;border:2px solid #0059E0;border-radius:999px;background:#0059E0;color:#fff;font:800 15px Mulish,sans-serif;cursor:pointer}.aviso button:hover{background:#05308C;border-color:#05308C}
 .ck{border:0;background:none;padding:0;color:#05308C;font:inherit;text-decoration:underline;cursor:pointer}.ck:hover{color:#0059E0}
 @media(max-width:950px){.aviso{bottom:12px;padding:12px 14px;font-size:14px}.aviso:has(+ .fixo:not(.no-topo)){bottom:82px}.ck{min-height:44px}}
+/* páginas legais */
+.legal{max-width:760px;margin:24px auto;padding:clamp(28px,5vw,64px) clamp(20px,6vw,72px);background:#fff;color:#0B1F4D;border-radius:clamp(28px,3.4vw,48px);font:17px/1.6 Mulish,'Segoe UI',sans-serif;box-sizing:border-box}@media(max-width:800px){.legal{margin:12px}}
+.legal-logo img{display:block;width:180px;height:auto}.legal h1,.legal h2,.legal h3{font-family:Outfit,'Century Gothic',sans-serif;font-weight:600;color:#05308C;line-height:1.15;text-wrap:balance}.legal h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.02em;margin:36px 0 8px}.legal h2{font-size:25px;margin:40px 0 10px}.legal h3{font-size:19px;margin:22px 0 4px}.legal p{margin:0 0 14px}.legal ul{margin:0 0 14px;padding-left:22px}.legal li{margin-bottom:6px}.legal mark{background:#A9C8FF;color:inherit;padding:0 4px;border-radius:4px}
+.tabela{overflow-x:auto;margin:0 0 16px}.tabela table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px;line-height:1.4}.tabela th,.tabela td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #DCE4F5}.tabela th{color:#05308C}
+.legal-volta{display:inline-block;margin-top:20px;background:#0059E0;color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}.legal-volta:hover{background:#05308C;color:#fff}
 /* acessibilidade */
 .pular{position:fixed;z-index:40;left:12px;top:-90px;background:#0059E0;color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px}.pular:focus{top:12px;color:#fff}
 :focus-visible{outline:3px solid #0066FF;outline-offset:3px;box-shadow:0 0 0 3px #fff}

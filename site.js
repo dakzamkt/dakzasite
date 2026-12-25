@@ -287,4 +287,4 @@ window.addEventListener('auxclick', semTexto, true);
 
 const site = new Site({ segundos: 7 });
 site.montar(document.getElementById('modelo'), document.getElementById('site'));
-if (MEDIR.google || MEDIR.meta) { if (escolha() === 'sim') ligaMedicao(); else if (!escolha()) site.setState({ aviso: true }); }
+if (MEDIR.google || MEDIR.meta) { if (escolha() === 'sim') ligaMedicao(); if (!escolha() || location.hash === '#cookies') site.setState({ aviso: true }); }

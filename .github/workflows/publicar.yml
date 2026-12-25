@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"
+      - "*.html"
       - "*.css"
       - "*.js"
       - "robots.txt"
@@ -35,10 +35,13 @@ jobs:
       - name: Separar e conferir o site
         run: |
           mkdir publicar
-          cp -r index.html *.css *.js robots.txt sitemap.xml assets publicar/
+          cp -r *.html *.css *.js robots.txt sitemap.xml assets publicar/
           # O servidor guarda CSS e JS por 7 dias: o número da versão faz o navegador buscar os novos.
           sed -i -E "s/(href|src)=\"(styles\.css|motor\.js|site\.js|diagnostico\.js)\"/\1=\"\2?v=${GITHUB_SHA::8}\"/" publicar/index.html
           test "$(grep -c "?v=${GITHUB_SHA::8}" publicar/index.html)" = 4
+          sed -i -E "s/href=\"styles\.css\"/href=\"styles.css?v=${GITHUB_SHA::8}\"/" publicar/politica-de-privacidade.html
+          # Não publica página legal com campo por preencher.
+          ! grep -q "<mark>" publicar/*.html || { echo "Falta preencher a página legal"; exit 1; }
           grep -q "<title>" publicar/index.html || { echo "index.html parece inválido"; exit 1; }
           for f in publicar/*.js; do node --check "$f"; done
 
