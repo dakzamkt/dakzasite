@@ -1,6 +1,6 @@
 # Site DAKZA
 
-Site institucional da DAKZA, em uma página, português do Brasil. HTML, CSS e JavaScript puros: sem dependências e sem build.
+Site institucional da DAKZA, em uma página, português do Brasil. A versão no ar é a "Versão anterior azul" do projeto de design "Novo site DAKZA"; a outra, mais nova, está no commit `4991eb4`. HTML, CSS e JavaScript puros: sem dependências e sem build.
 
 ## Rodar
 Abra `index.html` no navegador ou use `python3 -m http.server 8000`.
@@ -16,13 +16,13 @@ Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, p
 - `assets/`: fotos do topo, objetos 3D, logos. `cartao.jpg` é a imagem do link compartilhado; `icone-180.png`, o ícone do iPhone.
 - `robots.txt` e `sitemap.xml`: para os buscadores. O domínio é `https://dakza.com.br/`.
 
-`predio-0..3.webp` são grades 4x4: o arquivo é o nível de Vendas; a linha, Posicionamento; a coluna, Fidelização. `interruptor.webp` tem 7 quadros, do desligado ao ligado.
+`predio-0..3.webp` são grades 4x4: o arquivo é o nível de Vendas; a linha, Posicionamento; a coluna, Fidelização.
 
 ## Regras da marca
-- Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. Não criar outras.
+- Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. Não criar outras.
 - Todo destaque usa `#0066FF`. Texto pequeno em `#0066FF` sobre `#05308C` tem pouco contraste: use bloco `#0066FF` com texto branco.
 - Fontes do manual: Bauhaus (títulos) e Visby CF (textos). Hoje estão Outfit e Mulish, do Google, até os arquivos chegarem.
-- Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura. `dakza-logo-clara.png` foi colorido em bege a partir do logo do manual; trocar pelo original quando existir.
+- Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura. No topo e no rodapé está `dakza-logo-assinatura.png`, com 122 e 138 px, como no desenho.
 - Não inventar nem redesenhar logos de clientes.
 - Referência visual: https://equipeiahub.com (painéis claros flutuando sobre fundo escuro com grade, janelas de aplicativo, brilho, objetos 3D).
 
