@@ -18,7 +18,7 @@ Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, p
 - `styles.css`: estilos, animações e versão de celular. Parte do estilo está inline no `index.html`.
 - `assets/`: fotos do topo, objetos 3D, logos. `cartao.jpg` é a imagem do link compartilhado; `icone-180.png`, o ícone do iPhone.
 - `assets/lib/`: Three.js (carrega perto do diagnóstico), jsPDF e fontes do PDF (carregam no resultado). `mesa.webp` é a imagem da mesa enquanto o 3D carrega.
-- `politica-de-privacidade.html`: página estática; descreve o que `diagnostico.js` e `MEDIR` fazem, então mudou lá, revise aqui. Campo por preencher vai em `<mark>`, e a publicação para enquanto houver algum.
+- `politica-de-privacidade.html` e `termos-de-uso.html`: páginas estáticas, ainda sem razão social, CNPJ e nome do encarregado (o cliente não informou). A política descreve o que `diagnostico.js` e `MEDIR` fazem, então mudou lá, revise aqui. Campo por preencher vai em `<mark>`, e a publicação para enquanto houver algum.
 - `robots.txt` e `sitemap.xml`: para os buscadores. O domínio é `https://dakza.com.br/`.
 
 No banner, `NICHOS` tem foto, posição da pessoa (`f`) e as 5 perguntas de cada segmento; `INI` é o segmento que abre a página, e a foto dele é a do `preload` no `index.html`. No CSS, `--u` é 1% da largura.

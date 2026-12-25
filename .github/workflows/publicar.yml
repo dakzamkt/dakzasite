@@ -39,7 +39,7 @@ jobs:
           # O servidor guarda CSS e JS por 7 dias: o número da versão faz o navegador buscar os novos.
           sed -i -E "s/(href|src)=\"(styles\.css|motor\.js|site\.js|diagnostico\.js)\"/\1=\"\2?v=${GITHUB_SHA::8}\"/" publicar/index.html
           test "$(grep -c "?v=${GITHUB_SHA::8}" publicar/index.html)" = 4
-          sed -i -E "s/href=\"styles\.css\"/href=\"styles.css?v=${GITHUB_SHA::8}\"/" publicar/politica-de-privacidade.html
+          sed -i -E "s/href=\"styles\.css\"/href=\"styles.css?v=${GITHUB_SHA::8}\"/" publicar/politica-de-privacidade.html publicar/termos-de-uso.html
           # Não publica página legal com campo por preencher.
           ! grep -q "<mark>" publicar/*.html || { echo "Falta preencher a página legal"; exit 1; }
           grep -q "<title>" publicar/index.html || { echo "index.html parece inválido"; exit 1; }
