@@ -24,7 +24,7 @@ No banner, `NICHOS` tem foto, posição da pessoa (`f`) e as 5 perguntas de cada
 - Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. O banner usa os tons do arquivo dele (fundo claro, `#0846b9`, `#0d1934`, entre outros). Não criar outras.
 - Todo destaque usa `#0066FF`. Texto pequeno em `#0066FF` sobre `#05308C` tem pouco contraste: use bloco `#0066FF` com texto branco.
 - Fontes do site: Outfit (títulos) e Mulish (textos), do Google. O manual pede Bauhaus e Visby CF; a Bauhaus foi testada no ar (commit `905787a`) e o cliente preferiu voltar para a Outfit. Não trocar sem pedido.
-- Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura (38,6 mm no manual), que é a medida no topo e no rodapé. Usar `dakza-logo-azul.png`.
+- Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura (38,6 mm no manual), sem contar a assinatura. No topo, `dakza-logo-topo.webp` (logo com Posicionamento, Fidelização e Vendas ao lado), montado em alta a partir da imagem pequena que o cliente enviou; em telas com menos de 350 px e no rodapé, `dakza-logo-azul.png`.
 - Não inventar nem redesenhar logos de clientes.
 - Referência visual: https://equipeiahub.com (painéis claros flutuando sobre fundo escuro com grade, janelas de aplicativo, brilho, objetos 3D).
 

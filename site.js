@@ -73,7 +73,7 @@ const REC = [
 const h = (min) => { const a = Math.floor(min / 60), b = Math.round(min % 60); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
 const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3);
 class Site extends Pagina {
-  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
+  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, rolou: false, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.muda = () => { if (this.mq.matches) this.setState({ parado: true }); };
@@ -86,6 +86,16 @@ class Site extends Pagina {
     this.perto('.torre', '0px', async () => { for (const t of TORRE.slice(1)) await this.trazer(t); });
     // No celular, o botão fixo só aparece depois que o topo sai da parte de baixo da tela.
     new IntersectionObserver((v) => this.setState({ noTopo: v[v.length - 1].isIntersecting }), { rootMargin: '-88% 0px 0px 0px' }).observe(document.getElementById('inicio'));
+    // Ao rolar, o menu fixo ganha fundo. A barra de progresso é do CSS; aqui só para navegador que ainda não a suporta.
+    const prog = document.querySelector('.prog'), semCss = !CSS.supports('animation-timeline: scroll()');
+    if (semCss) prog.style.animation = 'none';
+    const rola = () => {
+      const r = window.scrollY > 12;
+      if (r !== this.state.rolou) this.setState({ rolou: r });
+      if (semCss) prog.style.transform = 'scaleX(' + window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight) + ')';
+    };
+    window.addEventListener('scroll', rola, { passive: true });
+    rola();
     const fora = (e) => {
       if (this.state.lista && !e.target.closest('.picker')) this.setState({ lista: false });
       if (this.state.menu && (!e.target.closest('.topo') || (e.type === 'click' && e.target.closest('.topo a')))) this.setState({ menu: false });
@@ -175,6 +185,7 @@ class Site extends Pagina {
       pausaTxt: parado ? 'Reproduzir carrossel' : 'Pausar carrossel', pausaIc: parado ? 'M7 4v16l13-8z' : 'M9 5v14m6-14v14', pausaSt: parado ? 'stroke-width:1.8' : 'stroke-width:3',
       pausar: () => { this.n = 0; this.setState((s) => ({ parado: !s.parado, lista: false })); },
       menuOn: menu, menuCls: menu ? 'open' : '', menuIc: menu ? 'M5 5L19 19M5 19L19 5' : 'M3 8H21M3 16H21', abreMenu: () => { this.setState({ menu: !menu }); if (!menu) this.foca('#menu a'); },
+      topoCls: this.state.rolou || menu ? 'topo rolou' : 'topo',
       fixoCls: this.state.noTopo ? 'fixo no-topo' : 'fixo',
       carga: this.state.carga, logos: [...LOGOS, ...LOGOS].map((l, k) => ({ src: B + l[0], nome: l[1], alt: k < LOGOS.length ? l[1] : '', w: l[2] + 'px' })),
       torres: TORRE.map((id, k) => ({ src: B + id, tem: k === 0 || !!this.state.img[id], o: k === torre ? 1 : 0, x: -25 * nv[2] + '%', y: -25 * nv[1] + '%' })), torreAlt: 'Sede de uma empresa apoiada em três pilares: ' + PERNAS.map((p, a) => p.nome + ' ' + st[nv[a]]).join(', ') + '.',
