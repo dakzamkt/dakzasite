@@ -59,7 +59,7 @@ const REC = [
 ];
 const h = (min) => { const a = Math.floor(min / 60), b = Math.round(min % 60); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
 class Site extends Pagina {
-  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, rolou: false, parado: false, m: {}, diag: null, noQuiz: false, cliPara: false, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
+  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, rolou: false, parado: false, m: {}, diag: null, aviso: false, noQuiz: false, cliPara: false, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.muda = () => { if (this.mq.matches) this.setState({ parado: true, cliPara: true }); };
@@ -194,6 +194,8 @@ class Site extends Pagina {
       carga: this.state.carga, faixas: ['false', 'true'].map((copia) => ({ copia, l: LOGOS.map((l) => ({ src: B + l[0], nome: l[1], w: l[2] + 'px' })) })),
       cliTxt: this.state.cliPara ? 'Iniciar rolagem de clientes' : 'Pausar rolagem de clientes', cliIc: this.state.cliPara ? 'M8 5v14l11-7Z' : 'M9 6v12m6-12v12',
       cliPausa: () => { this.setState((s) => ({ cliPara: !s.cliPara })); this.rolaCli(); },
+      aviso: this.state.aviso, avisoCls: 'aviso' + (this.state.noQuiz ? ' no-quiz' : ''), aceita: () => decide('sim'), recusa: () => decide('nao'),
+      verCookies: () => { this.setState({ aviso: true }); this.foca('.aviso button'); },
       fixo: diag ? 'Enviar meu diagnóstico' : 'Falar no WhatsApp',
       sits: [['Não enxergo minhas oportunidades', '3d-chat.webp'], ['Já tenho um sistema', '3d-ima.webp'], ['Tenho contato, falta venda', '3d-barras.webp']].map(([t, g], k) => ({ t, img: B + g, on: k === sit, go: () => this.setState({ sit: k }), bg: k === sit ? '#FFFFFF' : 'rgba(255,255,255,.1)', c: k === sit ? '#05308C' : '#FFFFFF', bd: k === sit ? '#FFFFFF' : 'rgba(255,255,255,.3)' })),
       s0: sit === 0, s1: sit === 1, s2: sit === 2, lendo: lido === 1,
@@ -233,28 +235,45 @@ class Site extends Pagina {
   }
 }
 
-// Medição do diagnóstico. Só liga quando houver um código aqui. O nome da empresa nunca é enviado.
-const MEDIR = { google: '', meta: '' }; // google: 'G-...' (Analytics 4); meta: número do pixel
+// Medição. Só liga com um código aqui e depois que o visitante aceita os cookies. O nome da empresa nunca é enviado.
+const MEDIR = { google: 'G-E36YPQQE9V', meta: '' }; // google: 'G-...' (Analytics 4); meta: número do pixel
 const mede = (nome, dados = {}) => {
+  if (!site.medindo) return;
   if (MEDIR.google) window.gtag('event', nome, dados);
   if (MEDIR.meta) window.fbq('trackCustom', nome, dados);
 };
 const carrega = (src) => { const e = document.createElement('script'); e.async = true; e.src = src; document.head.append(e); };
-if (MEDIR.google) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date()); window.gtag('config', MEDIR.google);
-  carrega('https://www.googletagmanager.com/gtag/js?id=' + MEDIR.google);
-}
-if (MEDIR.meta) {
-  const f = window.fbq = window._fbq = function () { if (f.callMethod) f.callMethod(...arguments); else f.queue.push(arguments); };
-  f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
-  f('init', MEDIR.meta); f('track', 'PageView');
-  carrega('https://connect.facebook.net/en_US/fbevents.js');
-}
+const ligaMedicao = () => {
+  if (site.medindo) return;
+  site.medindo = true;
+  if (MEDIR.google) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', MEDIR.google);
+    carrega('https://www.googletagmanager.com/gtag/js?id=' + MEDIR.google);
+  }
+  if (MEDIR.meta) {
+    const f = window.fbq = window._fbq = function () { if (f.callMethod) f.callMethod(...arguments); else f.queue.push(arguments); };
+    f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+    f('init', MEDIR.meta); f('track', 'PageView');
+    carrega('https://connect.facebook.net/en_US/fbevents.js');
+  }
+};
+// A escolha fica guardada no navegador. Quem recusa depois de aceitar tem os cookies apagados e a página recarregada.
+const COOKIES = 'dakza-cookies';
+const escolha = () => { try { return localStorage.getItem(COOKIES); } catch (e) { return null; } };
+const decide = (v) => {
+  try { localStorage.setItem(COOKIES, v); } catch (e) { /* navegador sem armazenamento: vale só nesta visita */ }
+  site.setState({ aviso: false });
+  if (v === 'sim') { ligaMedicao(); return; }
+  if (!site.medindo) return;
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_(ga|gid|fbp|fbc)/.test(n)).forEach((n) => ['', ';domain=.' + location.hostname.replace(/^www\./, '')].forEach((d) => { document.cookie = n + '=;path=/;max-age=0' + d; }));
+  location.reload();
+};
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href^="https://wa.me/"]')) mede('whatsapp_clique', { com_diagnostico: site.state.diag ? 'sim' : 'nao' });
 });
 
 const site = new Site({ segundos: 7 });
 site.montar(document.getElementById('modelo'), document.getElementById('site'));
+if (MEDIR.google || MEDIR.meta) { if (escolha() === 'sim') ligaMedicao(); else if (!escolha()) site.setState({ aviso: true }); }
