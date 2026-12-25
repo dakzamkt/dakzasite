@@ -236,7 +236,7 @@ class Site extends Pagina {
 }
 
 // Medição. Só liga com um código aqui e depois que o visitante aceita os cookies. O nome da empresa nunca é enviado.
-const MEDIR = { google: 'G-E36YPQQE9V', meta: '' }; // google: 'G-...' (Analytics 4); meta: número do pixel
+const MEDIR = { google: 'G-E36YPQQE9V', meta: '1441421668071133' }; // google: 'G-...' (Analytics 4); meta: número do pixel
 const mede = (nome, dados = {}) => {
   if (!site.medindo) return;
   if (MEDIR.google) window.gtag('event', nome, dados);
@@ -255,6 +255,8 @@ const ligaMedicao = () => {
   if (MEDIR.meta) {
     const f = window.fbq = window._fbq = function () { if (f.callMethod) f.callMethod(...arguments); else f.queue.push(arguments); };
     f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+    // Sem a coleta automática, que mandaria à Meta cada resposta do diagnóstico e o texto do WhatsApp.
+    f.disablePushState = true; f('set', 'autoConfig', false, MEDIR.meta);
     f('init', MEDIR.meta); f('track', 'PageView');
     carrega('https://connect.facebook.net/en_US/fbevents.js');
   }
@@ -270,9 +272,18 @@ const decide = (v) => {
   document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_(ga|gid|fbp|fbc)/.test(n)).forEach((n) => ['', ';domain=.' + location.hostname.replace(/^www\./, '')].forEach((d) => { document.cookie = n + '=;path=/;max-age=0' + d; }));
   location.reload();
 };
-document.addEventListener('click', (e) => {
-  if (e.target.closest('a[href^="https://wa.me/"]')) mede('whatsapp_clique', { com_diagnostico: site.state.diag ? 'sim' : 'nao' });
-});
+// A mensagem do WhatsApp tem o nome da empresa e as respostas: durante o clique, o Google e a Meta só enxergam o link sem o texto.
+const semTexto = (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+  if (!a || a.dataset.cheio) return;
+  const cheio = a.href, volta = () => { if (a.dataset.cheio) { delete a.dataset.cheio; if (a.href === limpo) a.href = cheio; } }, limpo = cheio.split('?')[0];
+  a.dataset.cheio = 'sim'; a.href = limpo;
+  window.addEventListener(e.type, volta, { once: true }); // último passo antes de o navegador abrir o link
+  setTimeout(volta, 0);
+  if (e.type === 'click') mede('whatsapp_clique', { com_diagnostico: site.state.diag ? 'sim' : 'nao' });
+};
+window.addEventListener('click', semTexto, true);
+window.addEventListener('auxclick', semTexto, true);
 
 const site = new Site({ segundos: 7 });
 site.montar(document.getElementById('modelo'), document.getElementById('site'));
