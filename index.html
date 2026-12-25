@@ -49,7 +49,7 @@
 <div class="actions"><a class="btn primary" href="#tripe">Descubra os gargalos do seu negócio<small>Faça um Diagnóstico agora.</small></a><a class="secondary" href="#diferencial">Conheça a DAKZA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
 <div class="stage">
 <div class="scene" aria-hidden="true"><div class="photos"><sc-for list="{{cenas}}" as="c"><sc-if value="{{c.tem}}"><img src="{{c.src}}" alt="" class="{{c.cls}}" style="{{c.st}}"></sc-if></sc-for></div></div>
-<div class="cards"><sc-for list="{{cenas}}" as="c"><sc-if value="{{c.on}}"><sc-for list="{{c.chips}}" as="k"><a href="#tripe" class="card {{k.cls}}" title="Faça o diagnóstico" style="--i: {{k.n}}"><span class="float"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="{{k.i}}"></path></svg><span>{{k.t}}<span class="response">Acontece aqui</span></span></span></a></sc-for></sc-if></sc-for></div>
+<div class="cards"><sc-for list="{{cenas}}" as="c"><sc-if value="{{c.on}}"><sc-for list="{{c.chips}}" as="k"><a href="#tripe" class="card {{k.cls}}" title="Faça o diagnóstico" onClick="{{c.leva}}" style="--i: {{k.n}}"><span class="float"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="{{k.i}}"></path></svg><span>{{k.t}}<span class="response">Acontece aqui</span></span></span></a></sc-for></sc-if></sc-for></div>
 </div>
 <div class="picker" role="group" aria-label="Segmentos">
 <button type="button" class="current" aria-expanded="{{lista}}" aria-controls="segmentos" onClick="{{abreLista}}"><sc-for list="{{cenas}}" as="t"><sc-if value="{{t.mini}}"><img class="thumb" src="{{t.src}}" alt="" style="{{t.stm}}"></sc-if></sc-for><span><small>Explore por segmento</small><strong>{{seg}}</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button>
@@ -67,7 +67,7 @@
 <section id="tripe" data-livre aria-labelledby="tripetitulo">
 <h2 id="tripetitulo">Faça um Diagnóstico sobre a <span>saúde comercial do seu negócio!</span></h2>
 <div class="intro">Leva apenas 2 minutos e você ganha um diagnóstico gratuito.</div>
-<div class="quiz"><div class="visual"><div class="mesa"><div class="balloon"><strong>Cada perna sustenta uma parte do seu negócio. Veja como a mesa reage às suas respostas.</strong></div><canvas width="960" height="790" aria-label="Maquete com pessoas entrando e saindo de uma clínica, loja de pneus, farmácia e funerária sobre três pilares" role="img"></canvas><div class="legend"></div></div></div><div class="qa" aria-live="polite"></div></div>
+<div class="quiz"><div class="visual"><div class="mesa"><div class="balloon"><strong>Cada perna sustenta uma parte do seu negócio. Veja como a mesa reage às suas respostas.</strong></div><canvas width="960" height="790" aria-label="Maquete com pessoas entrando e saindo de clínica, loja de pneus, farmácia, funerária, consultório odontológico e pet shop sobre três pilares" role="img"></canvas><div class="legend"></div></div></div><div class="qa" aria-live="polite"></div></div>
 </section>
 
 <section id="solucoes" style="color: #FFFFFF; background: radial-gradient(46% 44% at 70% 60%, rgba(0,102,255,.5), rgba(0,102,255,0) 100%); scroll-margin-top: 84px">

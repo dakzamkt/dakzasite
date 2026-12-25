@@ -212,6 +212,8 @@ footer{margin-bottom:84px!important}
 #offer .statuspdf:not(:empty){margin-top:12px}
 #tripe .pdfAgain{display:block;margin:10px auto 0;color:#0b51c7;padding:7px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 /* ajustes do site */
+.nome{display:grid;gap:10px}.nome input{width:100%;min-height:58px;padding:0 20px;border:1px solid #90a9ce;border-radius:16px;background:#fff;color:#17335f;font:700 17px Mulish,sans-serif}.nome input:focus{outline:3px solid #719eff;outline-offset:1px;border-color:#1863ed;box-shadow:none}
+#tripe .qa:has(.nome) h3{min-height:0}#tripe .nome .action{min-height:54px;font-size:16px}#tripe .pula{min-height:44px;color:#476083;font-size:15px}
 #offer img{height:auto}
 #clientes button::after{content:"";position:absolute;inset:-6px}
 #tripe{border-radius:0 0 clamp(28px,3.4vw,48px) clamp(28px,3.4vw,48px);scroll-margin-top:60px}

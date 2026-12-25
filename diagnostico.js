@@ -1,6 +1,8 @@
 // Diagnóstico: 10 perguntas, mesa 3D que reage às respostas, resultado, mensagem do WhatsApp e PDF.
 // Veio do arquivo do cliente (Dakza-Her-Clientes-Diagnostico.html). `site` é a página, criada em site.js.
 ;(()=>{
+const LOJAS=['CLÍNICA','PNEUS','FARMÁCIA','FUNERÁRIA','ODONTOLOGIA','PET SHOP'],PLACAS=['#0756c9','#143c85','#007c72','#203560','#0b54ca','#13366d']
+const SEGMENTO=[2,1,3,0,4,5] // loja de cada segmento do banner (NICHOS, em site.js)
 function model(canvas){
 const T=THREE
 const probe=document.createElement("canvas").getContext("webgl2");const info=probe?.getExtension("WEBGL_debug_renderer_info");const cpu=info&&/swiftshader|llvmpipe/i.test(probe.getParameter(info.UNMASKED_RENDERER_WEBGL));probe?.getExtension("WEBGL_lose_context")?.loseContext();const R=new T.WebGLRenderer({canvas,antialias:!cpu,alpha:true,powerPreference:"low-power"})
@@ -121,10 +123,10 @@ box(office,2.26,.044,2.26,edge,0,1.086,0)
 const skyline=group(office,0,1.09,0)
 block(-.43,-.21,1.04,1.05,1.35,4)
 block(.52,.09,.84,1.16,.85,3)
-const shopNames=['CLÍNICA','PNEUS','FARMÁCIA','FUNERÁRIA']
-const signColors=['#0756c9','#143c85','#007c72','#203560']
+const shopNames=LOJAS
+const signColors=PLACAS
 const shops=shopNames.map((name,i)=>{
-const axis=group(office);axis.rotation.y=i*pi/2
+const axis=group(office)
 const wall=group(axis,0,.024,1.12)
 box(wall,2.2,.66,.028,dark,0,.335,0)
 box(wall,.62,.653,.04,basic(0xffe6b2),0,.334,.04)
@@ -151,16 +153,35 @@ for(let k=0;k<3;k++)mesh(wall,new T.CylinderGeometry(.2,.2,.115,22),rubber,.756,
 cross(wall,-.73,.35,.117,.394,basic(0x54ffcb))
 for(let n=0;n<2;n++){box(wall,.63,.029,.1,white,.72,.09+.226*n,.116)
 for(let j=0;j<5;j++)box(wall,.09,.11+.025*(j%3),.083,[cream,white,scrub,gold][(n+j)%4],.48+.12*j,.169+n*.226,.136)}
+}else if(i===4){
+const d=group(wall,-.735,.375,.115)
+for(const s of [-1,1]){bead(d,s*.062,.055,0,.092,.093,.05,white);bead(d,s*.07,-.1,0,.045,.115,.04,white)}
+bead(d,0,-.005,.004,.125,.1,.05,white)
+const c=group(wall,.77,0,.24)
+box(c,.2,.03,.17,steel,0,.02,0);box(c,.06,.13,.06,steel,0,.09,0);box(c,.34,.055,.17,scrub,0,.18,0)
+const e=box(c,.055,.3,.17,scrub,.2,.29,0);e.rotation.z=-.42;box(c,.05,.09,.12,white,.275,.45,0).rotation.z=-.42
+box(c,.02,.5,.02,steel,-.2,.27,-.05);box(c,.2,.02,.02,steel,-.11,.52,-.05);bead(c,-.02,.5,-.03,.06,.03,.06,gold)
+}else if(i===5){
+const d=group(wall,-.735,.33,.115)
+bead(d,0,-.02,0,.105,.082,.04,white)
+for(const [x,y] of [[-.125,.05],[-.05,.125],[.05,.125],[.125,.05]])bead(d,x,y,0,.041,.055,.035,white)
+box(wall,.2,.33,.12,amber,.6,.175,.17);box(wall,.12,.11,.125,white,.6,.2,.172);box(wall,.2,.25,.12,scrub,.84,.135,.17);box(wall,.12,.09,.125,white,.84,.15,.172)
+mesh(wall,new T.CylinderGeometry(.075,.095,.05,14),blue,.74,.035,.36);mesh(wall,new T.CylinderGeometry(.06,.06,.02,14),leather,.74,.056,.36)
 }else{
 flowers(wall,-.782,0,.22,1.28);flowers(wall,.861,0,.205,1.04)
 mesh(wall,new T.TorusGeometry(.183,.046,8,20),green,-.759,.406,.13)
 for(let j=0;j<12;j++)bead(wall,-.759+.185*Math.sin(j*pi/6),.406+.185*Math.cos(j*pi/6),.171,.036,.036,.033,cream)}
-const staff=person(wall,[white,blue,scrub,dark][i],[0xb57048,0xf5be94,0x92492b,0xe09467][i],leather,i===1?'cap':'')
+const staff=person(wall,[white,blue,scrub,dark,scrub,blue][i],[0xb57048,0xf5be94,0x92492b,0xe09467,0xe5a27c,0xf5be94][i],leather,i===1?'cap':'')
 staff.root.position.set(.558,.018,.402);staff.root.rotation.y=-.95
-const visitor=person(wall,[mat(0xff8561),gold,mat(0x7560dc),mat(0x607fad)][i],[0xffc497,0x975636,0xe5a27c,0xcc8352][i],ink,['file','','bag','flowers'][i])
-const arrival=person(wall,[mat(0x117b92),mat(0xe96e40),gold,mat(0x45466d)][i],0xedb186,leather,'')
+const visitor=person(wall,[mat(0xff8561),gold,mat(0x7560dc),mat(0x607fad),gold,mat(0xff8561)][i],[0xffc497,0x975636,0xe5a27c,0xcc8352,0x975636,0xffc497][i],ink,['file','','bag','flowers','',''][i])
+const arrival=person(wall,[mat(0x117b92),mat(0xe96e40),gold,mat(0x45466d),mat(0x7560dc),mat(0x117b92)][i],0xedb186,leather,'')
 const wheel=i===1?tire(wall,0,.19,0,.18):null
-return {wall,staff,visitor,arrival,doors,wheel}})
+let dog=null
+if(i===5){const pelo=mat(0xd9975a);dog=group(wall)
+bead(dog,0,.13,0,.062,.066,.115,pelo);bead(dog,0,.215,.115,.062,.06,.062,pelo);bead(dog,0,.2,.175,.03,.026,.034,cream);bead(dog,0,.21,.206,.012,.01,.01,ink)
+for(const s of [-1,1]){bead(dog,s*.056,.2,.105,.02,.05,.03,leather);bead(dog,s*.024,.232,.17,.008,.01,.007,ink);for(const z of [-.065,.065])bead(dog,s*.036,.045,z,.019,.048,.021,pelo)}
+bead(dog,0,.19,-.125,.017,.06,.02,pelo)}
+return {axis,dog,wall,staff,visitor,arrival,doors,wheel}})
 for(let s of [-1,1])for(let d of [-1,1]){
 let x=1.3*s,z=1.29*d
 glow(office,x,.029,z,.65,.65,.42)
@@ -171,8 +192,11 @@ function ease(t){let k=clamp(t);return k*k*(3-2*k)}
 function life(time){
 let u=time/7.6,seq=Math.floor(u),t=(u-seq)*7.6
 office.rotation.y=-.235-(seq+ease((t-6.05)/1.55))*pi/2
-shops.forEach(({wall,staff,visitor,arrival,doors,wheel},i)=>{
-let on=seq%4===i,beat=on?t:0
+// São 6 lojas em 4 paredes: a troca acontece na parede de trás, fora da vista.
+shops.forEach(({axis})=>axis.visible=false)
+for(let d=-1;d<3;d++){const a=shops[(seq+d+6)%6].axis;a.visible=true;a.rotation.y=(seq+d+4)%4*pi/2}
+shops.forEach(({wall,staff,visitor,arrival,doors,wheel,dog},i)=>{
+let on=seq%6===i,beat=on?t:0
 let open=ease((beat-.05)/.4)-ease((beat-1.23)/.46)+ease((beat-3.35)/.38)-ease((beat-5.36)/.42)
 doors.forEach((d,n)=>d.position.x=(n?1:-1)*(.157+.302*open))
 let wave=ease((beat-1.05)/.54)-ease((beat-2.38)/.64)
@@ -191,6 +215,7 @@ p.pose(tau*3.34*v,1)}
 walk(visitor,(beat-.33)/2.49,false)
 walk(arrival,(beat-2.69)/2.73,true)
 if(wheel){wheel.visible=visitor.root.visible;wheel.position.set(visitor.root.position.x-.184,.199,visitor.root.position.z+.112);wheel.rotation.z=beat*4.6;wheel.scale.copy(visitor.root.scale)}
+if(dog){const v=visitor.root;dog.visible=v.visible;dog.position.set(v.position.x-.05,.012+.012*Math.abs(Math.sin(beat*9)),v.position.z+.21);dog.rotation.y=v.rotation.y;dog.scale.copy(v.scale)}
 })}
 scene.add(new T.HemisphereLight(0xffffff,0xd2e3ff,1.68))
 const light=new T.DirectionalLight(0xfff6ee,2.12);light.position.set(-4,8,5);light.castShadow=true;light.shadow.mapSize.set(soft?512:768,soft?512:768);light.shadow.normalBias=.016;light.shadow.bias=-.0003;Object.assign(light.shadow.camera,{left:-4,right:4,top:5,bottom:-4});scene.add(light)
@@ -211,13 +236,13 @@ if(soft){let w=pulse>.001?480:750;if(canvas.width!==w)R.setSize(w,Math.round(w*.
 R.shadowMap.needsUpdate=true;R.render(scene,cam)}
 R.setSize(840,691,false)
 R.shadowMap.autoUpdate=false
-life(1.62)
-let enabled=false,clock=1.62,last=0,id=0
+let enabled=false,clock=5*7.6+1.62,last=0,id=0 // abre no pet shop, como o banner
+life(clock)
 function step(now){
 if(!enabled||document.hidden||reduce){last=0;return}
 if(!last)last=now
 if(!busy&&now-last>=(soft?83:33)){
-clock=(clock+Math.min(.22,(now-last)/1000))%30.4;last=now
+clock=(clock+Math.min(.22,(now-last)/1000))%91.2;last=now
 life(clock)
 R.shadowMap.needsUpdate=true
 R.render(scene,cam)}
@@ -225,15 +250,15 @@ id=requestAnimationFrame(step)}
 function play(){cancelAnimationFrame(id);last=0;if(enabled&&!document.hidden&&!reduce)id=requestAnimationFrame(step)}
 new IntersectionObserver(entries=>{enabled=entries[0].isIntersecting;play()}).observe(canvas)
 document.addEventListener('visibilitychange',play)
-
+draw.loja=k=>{clock=k*7.6+(reduce?1.62:.02);life(clock);R.shadowMap.needsUpdate=true;R.render(scene,cam)}
 return draw
 }
 function fallback(canvas){
 const fresh=canvas.cloneNode();canvas.replaceWith(fresh)
 const c=fresh.getContext('2d')
 function rect(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,Math.min(12,h/2));c.fill()}
-const speed=7.6,labels=['CLÍNICA','PNEUS','FARMÁCIA','FUNERÁRIA']
-let at=1.5,params,tick=0,watch=false,prev=0
+const speed=7.6,labels=LOJAS
+let at=5*speed+1.5,params,tick=0,watch=false,prev=0
 function run(now){
 if(!watch||reduce||document.hidden)return
 if(!prev)prev=now
@@ -242,6 +267,7 @@ tick=requestAnimationFrame(run)}
 function refresh(){cancelAnimationFrame(tick);prev=0;if(watch&&!reduce&&!document.hidden)tick=requestAnimationFrame(run)}
 new IntersectionObserver(([entry])=>{watch=entry.isIntersecting;refresh()}).observe(fresh)
 document.addEventListener('visibilitychange',refresh)
+redraw.loja=k=>{at=k*speed+(reduce?1.5:0);if(params)redraw(...params)}
 return redraw
 function redraw(v,i,p,g){
 params=[v,i,p,g]
@@ -261,9 +287,9 @@ for(let j=0;j<3;j++){
 let h=[208,342,256][j],x=j*151-224
 rect(x,-h-35,146,h,'#3d6fcb')
 for(let f=1;f<h/48;f++)for(let m=0;m<3;m++)rect(x+11+43*m,-h-70+48*f,35,32,'#beecff')}
-const k=Math.floor(at/speed)%4,t=at%speed
+const k=Math.floor(at/speed)%6,t=at%speed
 rect(-162,-185,324,150,'white')
-rect(-153,-177,306,51,['#0b54ca','#13366d','#007865','#253253'][k])
+rect(-153,-177,306,51,PLACAS[k])
 c.font='bold 33px Arial';c.fillStyle='white';c.textAlign='center';c.fillText(labels[k],0,-140)
 rect(-45,-119,90,84,'#ffe1a4')
 const gap=43*Math.max(0,Math.min(1,t*3,(2.3-t)*3),Math.min(1,(t-3.1)*3,(5.6-t)*3))
@@ -295,42 +321,39 @@ const questions=[
 ['Você leva meses para notar que um cliente parou de comprar?','Identificar clientes inativos','Sinalize clientes que passaram do prazo de recompra.'],
 ['Depois da venda, sua equipe só fala com o cliente se ele reclamar?','Criar uma rotina de pós-venda','Agende um contato após a entrega para ouvir o cliente.'],
 ['Quando muda o atendente, o cliente precisa explicar tudo de novo?','Reunir o histórico','Centralize o histórico de cada cliente para toda a equipe.'],
-['Você precisa juntar planilhas e mensagens para saber quanto vendeu hoje?']]
+['Você precisa juntar planilhas e mensagens para saber quanto vendeu hoje?','Reunir as vendas do dia','Consolide as vendas do dia por vendedor em um único painel.']]
 const choices=['Sim, percebo isso claramente!','Não, isso não acontece aqui!']
-function link(ids,tip){
-const lines=['Olá, Dakza! Quero conversar sobre meu diagnóstico comercial.']
 const topics=["Equipe espera o cliente voltar após o orçamento","Preciso consultar cada vendedor para prever vendas","Só noto mensagens sem resposta quando o cliente reclama","Clientes comparam só o preço","Faltam clientes quando caem as indicações","Não sei quais anúncios geram vendas","Demoro a notar quem parou de comprar","Pós-venda só quando há reclamação","Cliente repete a história ao mudar de atendente","Preciso reunir planilhas e mensagens para apurar as vendas"]
-names.forEach((name,j)=>{
-const first=j*3
-lines.push('', '*'+name+(j<3?' · '+ids.filter(i=>Math.floor(i/3)===j).length+'/3 alertas':'')+'*')
-questions.slice(first,first+3).forEach(([text],k)=>lines.push((first+k+1)+'. '+text+' *'+(answers[first+k]===0?'Sim':'Não')+'*'))
-})
-lines.push('','*Ações sugeridas*')
-ids.forEach(i=>lines.push((i+1)+'. '+questions[i][2]))
-lines.push('10. '+tip)
-const texto=()=>lines.join('\n'),makeUrl=()=>'https://wa.me/5554996357707?text='+encodeURIComponent(texto())
-if(makeUrl().length>2000)questions.forEach(([text],i)=>{let j=lines.findIndex(l=>l.includes(text));if(j>=0)lines[j]=lines[j].replace(text,topics[i]+'?')})
-site.setState({diag:texto()})
-return makeUrl()
+// Só os pontos de atenção e o que fazer com cada um. As 10 respostas ficam no PDF.
+function link(ids,tip){
+const linhas=['Olá, Dakza! Quero conversar sobre meu diagnóstico comercial.']
+if(empresa)linhas.push('Empresa: *'+empresa.replace(/[*_~`]/g,'')+'*')
+linhas.push('',ids.length?'*'+ids.length+(ids.length===1?' ponto':' pontos')+' de atenção em 10 respostas*':'*Nenhum ponto de atenção em 10 respostas*')
+names.forEach((nome,j)=>{const meus=ids.filter(i=>Math.floor(i/3)===j);if(meus.length)linhas.push('','*'+nome+'*',...meus.flatMap(i=>['• '+topics[i],'→ '+questions[i][2]]))})
+if(!ids.includes(9))linhas.push('','*Gestão*','→ '+tip)
+const texto=linhas.join('\n')
+site.setState({diag:texto})
+return 'https://wa.me/5554996357707?text='+encodeURIComponent(texto)
 }
 const icons=['M3 18l7-7 4 4 7-9M14 6h7v7','M12 2a10 10 0 1 0 10 10M12 7a5 5 0 1 0 5 5M12 12L22 2','M12 21 3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z','M4 20V9m8 11V4m8 16v-7']
 const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'
-let draw=()=>{},answers=[],fix=new Set,busy=false,values=[0,0,0],frame,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+let draw=()=>{},empresa='',perguntou=false,answers=[],fix=new Set,busy=false,values=[0,0,0],frame,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 
 // Bibliotecas pesadas: a mesa 3D só vem quando o diagnóstico está perto da tela; o PDF, quando a pessoa termina.
 const traz=src=>new Promise((ok,erro)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=erro;document.head.append(e)})
 const cedo=new IntersectionObserver(v=>{if(!v.some(e=>e.isIntersecting))return;cedo.disconnect()
 canvas.style.background='url(assets/mesa.webp) 0 0/100% 100%'
 traz('assets/lib/three-160.min.js').then(()=>model(canvas)).catch(error=>{console.warn(error);canvas.style.background='';return fallback(canvas)}).then(d=>{
-draw=d;if(!busy)draw(values,Math.min(3,Math.floor(answers.length/3)),0,true);canvas.style.background=''})
+draw=d;if(site.seg!=null)d.loja(SEGMENTO[site.seg]);if(!busy)draw(values,Math.min(3,Math.floor(answers.length/3)),0,true);canvas.style.background=''})
 },{rootMargin:'600px'})
+site.mostraLoja=k=>{if(draw.loja)draw.loja(SEGMENTO[k])}
 const observa=()=>cedo.observe(quiz)
 if(document.readyState==='complete')observa();else window.addEventListener('load',observa,{once:true})
 let pdf,logoPdf
 function trazPdf(){return pdf=pdf||Promise.all([traz('assets/lib/jspdf-3.0.4.min.js'),traz('assets/lib/pdf-fontes.js'),fetch('assets/dakza-logo-azul.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const l=new FileReader;l.onload=()=>{logoPdf=l.result;ok()};l.readAsDataURL(b)}))]).catch(e=>{pdf=null;throw e})}
 const celular=matchMedia('(max-width:800px)')
 // No celular, traz a pergunta inteira para a tela se as respostas ficaram para baixo.
-function enquadra(){const o=qa.querySelector('.opts');if(celular.matches&&o&&o.getBoundingClientRect().bottom>innerHeight-8)quiz.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'})}
+function enquadra(){const o=qa.querySelector('.opts,.nome');if(celular.matches&&o&&o.getBoundingClientRect().bottom>innerHeight-8)quiz.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'})}
 
 function counts(){return [0,1,2].map(j=>answers.slice(j*3,j*3+3).reduce((n,a,i)=>n+(a===0&&!fix.has(j*3+i)?1:0),0))}
 function paint(hot){
@@ -353,22 +376,35 @@ busy=false
 const n=answers.length,k=Math.floor(n/3)
 paint(k)
 draw(counts(),k,0,true)
-if(n===10){result();trazPdf().catch(()=>{});const r=qa.getBoundingClientRect();if(celular.matches||r.bottom>innerHeight&&r.top>innerHeight*.32)(celular.matches?quiz:qa).scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});if(key)qa.querySelector('h3').focus({preventScroll:true});return}
+if(n===10&&!perguntou){pergunta(key);return}
+if(n===10){result();const r=qa.getBoundingClientRect();if(celular.matches||r.bottom>innerHeight&&r.top>innerHeight*.32)(celular.matches?quiz:qa).scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});if(key)qa.querySelector('h3').focus({preventScroll:true});return}
 qa.className='qa';site.setState({diag:null})
 const opts=choices
 qa.innerHTML='<div class="qrow"><span>Pergunta <b>'+String(n+1).padStart(2,'0')+'</b> de 10</span>'+(n?'<button class="back">← Voltar</button>':'')+'</div><div class="tracks">'+questions.map((q,i)=>'<i class="'+(i<n?'done':i===n?'now':'')+'"></i>').join('')+'</div><div class="category">'+icon(k)+names[k]+'</div><h3 tabindex="-1">'+questions[n][0]+'</h3><div class="opts '+(n===9?'three':'')+'">'+opts.map((t,i)=>'<button class="opt">'+t+'</button>').join('')+'</div><div class="note">'+icon(0)+'<span>'+(n===9?'Esta resposta personaliza a recomendação final.':n&&answers[n-1]===0?questions[n-1][2]:'Pense nos últimos 30 dias e escolha o que mais se aproxima da sua rotina.')+'</span></div>'
 if(key)qa.querySelector('h3').focus({preventScroll:true})
 qa.querySelectorAll('.opt').forEach((b,i)=>b.onclick=e=>{
 if(busy)return
-busy=true;answers.push(i);b.classList.add('chosen')
+busy=true;if(!answers.length)mede('diagnostico_inicio');answers.push(i);b.classList.add('chosen')
 qa.querySelector('.note span').textContent=n===9?'Preparando seu diagnóstico…':(i?'O pilar de '+names[k]+' manteve a altura.':'O pilar de '+names[k]+' perdeu um nível de apoio.')
 animate(k,i!==0,()=>render(e.detail===0))
 })
 if(n){qa.querySelector('.back').onclick=back;enquadra()}
 }
+function pergunta(key){
+trazPdf().catch(()=>{})
+qa.className='qa'
+qa.innerHTML='<div class="qrow"><span>Última etapa</span><button class="back">← Voltar</button></div><div class="tracks">'+'<i class="done"></i>'.repeat(10)+'</div><h3 tabindex="-1" id="nomeTitulo">Qual é o nome da sua empresa?</h3><form class="nome"><input type="text" name="empresa" maxlength="60" autocomplete="organization" enterkeyhint="done" aria-labelledby="nomeTitulo" aria-describedby="nomeNota"><button class="action">Ver meu diagnóstico</button><button type="button" class="pula">Continuar sem o nome</button></form><div class="note" id="nomeNota">'+icon(0)+'<span>O nome aparece no seu PDF e na mensagem do WhatsApp.</span></div>'
+const campo=qa.querySelector('input'),segue=nome=>{empresa=nome.trim().replace(/\s+/g,' ');perguntou=true;mede('diagnostico_fim',{alertas:answers.filter(a=>a===0).length});render(key)}
+campo.value=empresa
+qa.querySelector('form').onsubmit=e=>{e.preventDefault();campo.blur();segue(campo.value)}
+qa.querySelector('.pula').onclick=()=>segue('')
+qa.querySelector('.back').onclick=back
+if(key)qa.querySelector('h3').focus({preventScroll:true})
+enquadra()
+}
 function back(){
 if(busy)return
-fix.clear();answers.pop();busy=true;animate(Math.floor(answers.length/3),false,()=>render())
+fix.clear();perguntou=false;answers.pop();busy=true;animate(Math.floor(answers.length/3),false,()=>render())
 }
 const offer=document.querySelector('#offer'),statuspdf=offer.querySelector('.statuspdf')
 offer.querySelectorAll('.close,.later').forEach(el=>el.onclick=()=>offer.close())
@@ -387,7 +423,7 @@ try{
 if(!logoPdf||!window.PDF_FONTES||!window.jspdf)statuspdf.textContent='Preparando o PDF…'
 await trazPdf()
 const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true,putOnlyUsedFonts:true})
-const title='Diagnóstico de saúde comercial da Sua empresa'
+const title='Diagnóstico de saúde comercial'+(empresa?' · '+empresa:'')
 doc.setProperties({title,author:'Dakza',subject:'Resultados e recomendações'})
 for(const [font,base] of Object.entries(window.PDF_FONTES)){
 doc.addFileToVFS(font+'.ttf',base);doc.addFont(font+'.ttf',font,'normal')}
@@ -398,7 +434,9 @@ fill(0,0,w,6,0,blue)
 doc.addImage(logoPdf,'PNG',36,27,101,26.15)
 txt('Emitido em '+new Date().toLocaleDateString('pt-BR'),w-36,45,10,gray,false,'right')
 txt('Diagnóstico de saúde comercial',36,91,25,ink,true)
-txt('da Sua empresa',36,119,25,blue,true)
+const dono=empresa||'da sua empresa';let corpo=25
+doc.setFont('Outfit');do doc.setFontSize(corpo);while(doc.getTextWidth(dono)>w-72&&--corpo>8)
+txt(dono,36,119,corpo,blue,true)
 const total=answers.filter(x=>x===0).length
 fill(36,138,w-72,56,12,'#eaf2ff')
 txt(total===0?'Nenhum alerta nas 10 respostas':total===1?'1 ponto de atenção nas 10 respostas':total+' pontos de atenção nas 10 respostas',51,161,14,blue,true)
@@ -432,32 +470,33 @@ const len=doc.getTextWidth(contact)
 doc.setDrawColor('#bdd7ff');doc.line(w-36-len,819,w-36,819)
 doc.link(w-46-len,793,len+20,38,{url:'https://wa.me/5554996357707'})
 doc.save('Diagnostico-comercial-Dakza.pdf')
+mede('diagnostico_pdf')
 statuspdf.textContent='PDF gerado. Se necessário, toque novamente para baixar.'
 }catch(err){console.error(err);statuspdf.textContent='Não foi possível gerar o PDF. Tente novamente no navegador.'}
 }
 }
 
 function result(){
-const ids=answers.flatMap((a,i)=>i<9&&a===0?[i]:[]),left=ids.length-fix.size
-const tip=answers[9]===0?'Consolide as vendas do dia por vendedor em um único painel.':'Compare os resultados por vendedor toda semana.'
-const summary=!ids.length?'Os três pilares estão firmes.':left===0?'Mesa reequilibrada na simulação.':left===1?'1 ponto de atenção nos pilares':left+' pontos de atenção nos pilares'
+const ids=answers.flatMap((a,i)=>a===0?[i]:[]),left=ids.length-fix.size
+const tip=answers[9]===0?questions[9][2]:'Compare os resultados por vendedor toda semana.'
+const summary=!ids.length?'Os três pilares estão firmes.':left===0?'Mesa reequilibrada na simulação.':left===1?'1 ponto de atenção':left+' pontos de atenção'
 qa.className='qa result'
 qa.innerHTML=`
 <div class="category">${icon(0)} Diagnóstico concluído</div>
 <h3 tabindex="-1">Parabéns por concluir o diagnóstico!</h3>
-<div class="summaryq">Para receber seu diagnóstico gratuito no WhatsApp, clique no botão abaixo. Suas respostas e as sugestões já estarão na conversa. Toque em <b>Enviar</b> para compartilhar com a Dakza.</div>
+<div class="summaryq">Para receber seu diagnóstico gratuito no WhatsApp, clique no botão abaixo. Seus pontos de atenção e as ações sugeridas já estarão na conversa. Toque em <b>Enviar</b> para compartilhar com a Dakza.</div>
 <a class="action" href="${link(ids,tip)}">Quero resolver com a Dakza <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <button class="pdfAgain">Baixar diagnóstico em PDF</button><div class="score">${fix.size&&left?'Simulação · ':''}${summary}</div>
 ${ids.length?'<div class="guide">Escolha uma ação para simular a melhora na mesa.</div>':''}
 ${ids.map(i=>'<button class="fix" aria-pressed="'+fix.has(i)+'">'+(fix.has(i)?questions[i][2]:questions[i][1])+'</button>').join('')}
 ${ids.length?'<button class="all">'+(left?'Simular todas as melhorias':'Ver diagnóstico original')+'</button>':''}
-<div class="foot"><b>Gestão</b> · ${tip}</div>
+${ids.includes(9)?'':'<div class="foot"><b>Gestão</b> · '+tip+'</div>'}
 <div class="qrow"><button class="back">← Voltar</button><button class="reset">Refazer diagnóstico</button></div>`
 setupReport(tip)
 qa.querySelectorAll('.fix').forEach((b,j)=>b.onclick=()=>{let id=ids[j];fix.has(id)?fix.delete(id):fix.add(id);result();animate(Math.floor(id/3),fix.has(id));qa.querySelectorAll('.fix')[j].focus({preventScroll:true})})
 if(ids.length)qa.querySelector('.all').onclick=()=>{fix=new Set(left?ids:[]);result();animate(3,!!left)}
 qa.querySelector('.back').onclick=back
-qa.querySelector('.reset').onclick=()=>{fix.clear();answers=[];values=[0,0,0];cancelAnimationFrame(frame);render();(celular.matches?quiz:root).scrollIntoView()}
+qa.querySelector('.reset').onclick=()=>{fix.clear();perguntou=false;answers=[];values=[0,0,0];cancelAnimationFrame(frame);render();(celular.matches?quiz:root).scrollIntoView()}
 }
 render()
 })()

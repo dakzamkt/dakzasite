@@ -113,7 +113,9 @@ class Site extends Pagina {
   }
   // Põe o foco em um elemento depois que a tela foi redesenhada.
   foca(alvo) { queueMicrotask(() => { const e = document.querySelector(alvo); if (e) e.focus({ preventScroll: true }); }); }
-  escolher(k) { this.n = 0; this.setState({ i: (k + NICHOS.length) % NICHOS.length, parado: true, lista: false }); }
+  // Segmento que o visitante escolheu: a mesa do diagnóstico abre com a loja dele.
+  visita(k) { this.seg = k; if (this.mostraLoja) this.mostraLoja(k); }
+  escolher(k) { this.n = 0; this.visita((k + NICHOS.length) % NICHOS.length); this.setState({ i: (k + NICHOS.length) % NICHOS.length, parado: true, lista: false }); }
   tecla(e) {
     if (e.key === 'Escape' && this.state.lista) { this.setState({ lista: false }); this.foca('.current'); }
     if (e.key === 'Escape' && this.state.menu) { this.setState({ menu: false }); this.foca('.menu'); }
@@ -181,7 +183,7 @@ class Site extends Pagina {
       wa: link(msg), waTxt: msg.replaceAll('*', ''),
       cenas: NICHOS.map((x, k) => ({ r: x.r, src: B + x.img, on: k === i, mini: k === foto, tem: veio(k), cls: 'f' + k + (k === foto ? ' active' : ''),
         st: '--shift:' + (73 - x.f) + '%;--focus:' + x.f + '%', stm: 'object-position:' + Math.min(100, (x.f * 1.78 - 50) / 0.78) + '% 25%',
-        go: () => { this.escolher(k); this.foca('.current'); }, chips: x.q.map((y, n) => ({ i: y[0], t: y[1], n, cls: 'c' + n })) })),
+        go: () => { this.escolher(k); this.foca('.current'); }, leva: () => this.visita(k), chips: x.q.map((y, n) => ({ i: y[0], t: y[1], n, cls: 'c' + n })) })),
       seg: NICHOS[i].r, lista, abreLista: () => { this.setState({ lista: !lista }); if (!lista) this.foca('.tabs [aria-pressed=true]'); },
       segAntes: () => this.escolher(i - 1), segDepois: () => this.escolher(i + 1),
       pausaTxt: parado ? 'Reproduzir carrossel' : 'Pausar carrossel', pausaIc: parado ? 'M7 4v16l13-8z' : 'M9 5v14m6-14v14', pausaSt: parado ? 'stroke-width:1.8' : 'stroke-width:3',
@@ -230,6 +232,29 @@ class Site extends Pagina {
     };
   }
 }
+
+// Medição do diagnóstico. Só liga quando houver um código aqui. O nome da empresa nunca é enviado.
+const MEDIR = { google: '', meta: '' }; // google: 'G-...' (Analytics 4); meta: número do pixel
+const mede = (nome, dados = {}) => {
+  if (MEDIR.google) window.gtag('event', nome, dados);
+  if (MEDIR.meta) window.fbq('trackCustom', nome, dados);
+};
+const carrega = (src) => { const e = document.createElement('script'); e.async = true; e.src = src; document.head.append(e); };
+if (MEDIR.google) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date()); window.gtag('config', MEDIR.google);
+  carrega('https://www.googletagmanager.com/gtag/js?id=' + MEDIR.google);
+}
+if (MEDIR.meta) {
+  const f = window.fbq = window._fbq = function () { if (f.callMethod) f.callMethod(...arguments); else f.queue.push(arguments); };
+  f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+  f('init', MEDIR.meta); f('track', 'PageView');
+  carrega('https://connect.facebook.net/en_US/fbevents.js');
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href^="https://wa.me/"]')) mede('whatsapp_clique', { com_diagnostico: site.state.diag ? 'sim' : 'nao' });
+});
 
 const site = new Site({ segundos: 7 });
 site.montar(document.getElementById('modelo'), document.getElementById('site'));
