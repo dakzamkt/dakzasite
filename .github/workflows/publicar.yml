@@ -36,6 +36,9 @@ jobs:
         run: |
           mkdir publicar
           cp -r index.html *.css *.js robots.txt sitemap.xml assets publicar/
+          # O servidor guarda CSS e JS por 7 dias: o número da versão faz o navegador buscar os novos.
+          sed -i -E "s/(href|src)=\"(styles\.css|motor\.js|site\.js)\"/\1=\"\2?v=${GITHUB_SHA::8}\"/" publicar/index.html
+          test "$(grep -c "?v=${GITHUB_SHA::8}" publicar/index.html)" = 3
           grep -q "<title>" publicar/index.html || { echo "index.html parece inválido"; exit 1; }
           for f in publicar/*.js; do node --check "$f"; done
 
