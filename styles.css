@@ -1,4 +1,3 @@
-@font-face{font-family:Bauhaus;src:url(assets/bauhaus-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 body{margin:0;background:#05308C}
 a{color:#05308C}a:hover{color:#0059E0}
 .noite{background:#05308C linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 50% 0/72px 72px;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:72px 72px;background-position:50% 0}
@@ -35,5 +34,5 @@ footer{margin-bottom:84px!important}.seg:hover{background:#fff!important;color:#
 /* telas estreitas: evita cortes e sobreposições */
 @media(max-width:480px){.dia{font-size:14px}.dia>div{padding:0 8px!important}.dia>div:first-child{min-width:min-content}}
 @media(max-width:389px){.topo>div{padding-left:16px!important;gap:8px!important}.topo>div>a:last-child{padding-left:16px!important;padding-right:16px!important}.pns{grid-template-columns:repeat(3,auto)!important;gap:8px!important}.sits{gap:8px!important}.sit{padding:12px 2px!important}}
-@media(max-width:359px){.topo>div{padding:9px 6px 9px 12px!important;gap:6px!important}.topo>div>a:last-child{font-size:13px!important;padding:12px 9px!important}.valor{font-size:35px!important}.sits{gap:6px!important}.sit span{font-size:12px!important}.grps{gap:6px!important}.grp{padding:12px 3px 3px!important}.grp h3{font-size:15px!important}.tile{font-size:12px!important;letter-spacing:-.02em}.vidro{grid-template-columns:64px minmax(0,1fr)!important;column-gap:14px!important;padding:18px 16px!important}.vidro img{width:64px!important;height:64px!important}}
+@media(max-width:359px){.topo>div{padding:9px 6px 9px 12px!important;gap:6px!important}.topo>div>a:last-child{font-size:13px!important;padding:12px 9px!important}.sits{gap:6px!important}.sit span{font-size:12px!important}.grps{gap:6px!important}.grp{padding:12px 3px 3px!important}.grp h3{font-size:15px!important}.tile{font-size:12px!important;letter-spacing:-.02em}.vidro{grid-template-columns:64px minmax(0,1fr)!important;column-gap:14px!important;padding:18px 16px!important}.vidro img{width:64px!important;height:64px!important}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.logos{overflow-x:auto}}

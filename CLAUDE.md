@@ -21,7 +21,7 @@ Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, p
 ## Regras da marca
 - Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. Não criar outras.
 - Todo destaque usa `#0066FF`. Texto pequeno em `#0066FF` sobre `#05308C` tem pouco contraste: use bloco `#0066FF` com texto branco.
-- Fontes do manual: Bauhaus (títulos) e Visby CF (textos). A Bauhaus Bold está em `assets/bauhaus-bold.woff2`, gerada do arquivo oficial com a estrutura consertada para abrir no navegador e o Ô e o Õ, que vinham trocados, no lugar certo. Nos textos segue a Mulish, do Google, até chegar a Visby CF.
+- Fontes do site: Outfit (títulos) e Mulish (textos), do Google. O manual pede Bauhaus e Visby CF; a Bauhaus foi testada no ar (commit `905787a`) e o cliente preferiu voltar para a Outfit. Não trocar sem pedido.
 - Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura (38,6 mm no manual), que é a medida no topo e no rodapé. Usar `dakza-logo-azul.png`.
 - Não inventar nem redesenhar logos de clientes.
 - Referência visual: https://equipeiahub.com (painéis claros flutuando sobre fundo escuro com grade, janelas de aplicativo, brilho, objetos 3D).
