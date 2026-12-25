@@ -1,6 +1,6 @@
 # Site DAKZA
 
-Site institucional da DAKZA, em uma página, português do Brasil. A versão no ar é a "Versão anterior azul" do projeto de design "Novo site DAKZA"; a outra, mais nova, está no commit `4991eb4`. O topo (cabeçalho e banner claro) vem do arquivo `Dakza-banner_hero.html` do cliente, com o celular refeito para leitura; o banner azul anterior está no commit `c0cb203`. HTML, CSS e JavaScript puros: sem dependências e sem build.
+Site institucional da DAKZA, em uma página, português do Brasil. A versão no ar é a "Versão anterior azul" do projeto de design "Novo site DAKZA"; a outra, mais nova, está no commit `4991eb4`. O topo (cabeçalho e banner claro) vem do arquivo `Dakza-banner_hero.html` do cliente, com o celular refeito para leitura; Clientes atendidos e Diagnóstico vêm do `Dakza-Her-Clientes-Diagnostico.html` (o diagnóstico anterior, com prédio e porcentagem, está no commit `53924f4`); o banner azul anterior está no commit `c0cb203`. HTML, CSS e JavaScript puros: sem dependências e sem build.
 
 ## Rodar
 Abra `index.html` no navegador ou use `python3 -m http.server 8000`.
@@ -10,18 +10,18 @@ Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, p
 
 ## Arquivos
 - `index.html`: estrutura da página, dentro de `<template id="modelo">`.
-- `site.js`: textos dos nichos, perguntas do diagnóstico, recursos do DAKZA OS, logos e toda a interação. `renderVals()` devolve o que o HTML mostra em `{{chaves}}`.
+- `site.js`: textos dos nichos, recursos do DAKZA OS, logos e toda a interação. `renderVals()` devolve o que o HTML mostra em `{{chaves}}`.
+- `diagnostico.js`: perguntas, mesa 3D, resultado, mensagem do WhatsApp e PDF. Mexe sozinho dentro de `#tripe` (marcado com `data-livre`, que o motor não redesenha) e avisa a página com `site.setState({ diag })`: com o resultado pronto, os botões gerais de WhatsApp levam a mesma mensagem.
 - `motor.js`: motor mínimo de template (`{{valor}}`, `<sc-for>`, `<sc-if>`, `setState`).
 - `styles.css`: estilos, animações e versão de celular. Parte do estilo está inline no `index.html`.
 - `assets/`: fotos do topo, objetos 3D, logos. `cartao.jpg` é a imagem do link compartilhado; `icone-180.png`, o ícone do iPhone.
+- `assets/lib/`: Three.js (carrega perto do diagnóstico), jsPDF e fontes do PDF (carregam no resultado). `mesa.webp` é a imagem da mesa enquanto o 3D carrega.
 - `robots.txt` e `sitemap.xml`: para os buscadores. O domínio é `https://dakza.com.br/`.
-
-`predio-0..3.webp` são grades 4x4: o arquivo é o nível de Vendas; a linha, Posicionamento; a coluna, Fidelização.
 
 No banner, `NICHOS` tem foto, posição da pessoa (`f`) e as 5 perguntas de cada segmento; `INI` é o segmento que abre a página, e a foto dele é a do `preload` no `index.html`. No CSS, `--u` é 1% da largura.
 
 ## Regras da marca
-- Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. O banner usa os tons do arquivo dele (fundo claro, `#0846b9`, `#0d1934`, entre outros). Não criar outras.
+- Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. O banner, os clientes e o diagnóstico usam os tons dos arquivos deles (fundo claro, `#0846b9`, `#0d1934`, entre outros). Não criar outras.
 - Todo destaque usa `#0066FF`. Texto pequeno em `#0066FF` sobre `#05308C` tem pouco contraste: use bloco `#0066FF` com texto branco.
 - Fontes do site: Outfit (títulos) e Mulish (textos), do Google. O manual pede Bauhaus e Visby CF; a Bauhaus foi testada no ar (commit `905787a`) e o cliente preferiu voltar para a Outfit. Não trocar sem pedido.
 - Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura (38,6 mm no manual), sem contar a assinatura. No topo, `dakza-logo-topo.webp` (logo com Posicionamento, Fidelização e Vendas ao lado), montado em alta a partir da imagem pequena que o cliente enviou; em telas com menos de 350 px e no rodapé, `dakza-logo-azul.png`.

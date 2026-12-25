@@ -15,7 +15,6 @@ const NICHOS = [
   { r: 'Seu negócio', img: 'hero-pet.webp', f: 81, q: [[IC.gente, 'Quantos pedidos de banho ficaram sem resposta?'], [IC.preco, 'O cliente pergunta o preço da tosa e some?'], [IC.cai, 'Quem avisa quando a ração está acabando?'], [IC.bar, 'Perdeu o controle de quantas oportunidades tem no seu WhatsApp?'], [IC.num, 'Um horário vagou e ninguém chamou a lista de espera?']] }
 ];
 const INI = 5; // segmento que abre a página
-const TORRE = ['predio-0.webp', 'predio-1.webp', 'predio-2.webp', 'predio-3.webp'];
 const LOGOS = [
   ['clientes/adidas.webp', 'adidas', 84], ['clientes/globo-com.webp', 'globo.com', 92],
   ['clientes/anhanguera.webp', 'Anhanguera', 82], ['clientes/bestlaser.webp', 'Bestlaser', 70],
@@ -34,18 +33,6 @@ const LOGOS = [
   ['clientes/3m.webp', '3M', 64], ['clientes/heineken.webp', 'Heineken', 132],
   ['clientes/nissan.webp', 'Nissan', 68], ['clientes/marketdata.webp', 'MarketData', 124],
   ['clientes/caloi.webp', 'Caloi', 116]
-];
-const PERNAS = [{ nome: 'Vendas', img: '3d-sacola.webp' }, { nome: 'Posicionamento', img: '3d-estrela.webp' }, { nome: 'Fidelização', img: '3d-coracao.webp' }];
-const PERG = [
-  { a: 0, t: 'O cliente pergunta o preço e some?', c: 'Cliente some depois do preço', s: 'Retorno sai sozinho, no dia certo' },
-  { a: 0, t: 'Falta clareza das oportunidades da sua equipe?', c: 'Oportunidades no escuro', s: 'A IA lê as conversas e classifica cada oportunidade' },
-  { a: 0, t: 'Vendedor perde tempo com quem não vai comprar?', c: 'Vendedor com curioso', s: 'Só o lead quente chega ao vendedor' },
-  { a: 1, t: 'Todo cliente pede desconto?', c: 'Todo mundo pede desconto', s: 'Seu valor fica claro antes do preço' },
-  { a: 1, t: 'Fora da indicação, pouca gente conhece você?', c: 'Pouca gente me conhece', s: 'Campanhas para a gente certa lembrar de você' },
-  { a: 1, t: 'Você depende de um canal só para ter cliente?', c: 'Um canal só', s: 'Vários canais trazendo contato' },
-  { a: 2, t: 'O cliente compra uma vez e não volta?', c: 'Cliente não volta', s: 'Quem parou de comprar volta a ser chamado' },
-  { a: 2, t: 'Depois da venda, ninguém mais chama o cliente?', c: 'Pós-venda esquecido', s: 'Pós-venda automático, com a sua cara' },
-  { a: 2, t: 'Seus contatos estão espalhados?', c: 'Contatos espalhados', s: 'Tudo em uma tela só' }
 ];
 const MSGS = [['Carla M.', 'Consegue entregar até sexta?', 0], ['Marcos T.', 'Só queria saber o preço', 1], ['Paulo R.', 'Bom dia', 2], ['Posto Avenida', 'Preciso de 20 unidades', 0], ['Lúcia R.', 'Vou pensar e te falo', 1], ['Ana P.', 'Se parcelar, eu fecho', 0]];
 const CONX = [['Sistema de gestão', 'Ana não compra há 90 dias. Chamar hoje.'], ['Planilha', '320 clientes antigos prontos para retorno.'], ['Agenda', '4 horários vagos amanhã para oferecer.'], ['Loja virtual', 'Carrinho do Paulo parado há 2 horas.'], ['Estoque', 'Chegou o produto que a Carla pediu.'], ['Financeiro', 'Posto Avenida em dia. Pode parcelar.']];
@@ -71,21 +58,22 @@ const REC = [
     on: { lista: [li('O que quer', '4 pneus para a caminhonete', 'pedido', 1), li('Quando', 'até sexta-feira', 'prazo', 1), li('O que falta', 'confirmar o parcelamento', 'fechar', 2)] }, off: { chat: [nos('Bom dia! O que você precisa?', '08:30'), oi('Já expliquei tudo ontem para outra pessoa…', '08:34')] } }
 ];
 const h = (min) => { const a = Math.floor(min / 60), b = Math.round(min % 60); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
-const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3);
 class Site extends Pagina {
-  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, rolou: false, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
+  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, rolou: false, parado: false, m: {}, diag: null, noQuiz: false, cliPara: false, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    this.muda = () => { if (this.mq.matches) this.setState({ parado: true }); };
+    this.muda = () => { if (this.mq.matches) this.setState({ parado: true, cliPara: true }); };
     this.muda();
     this.mq.addEventListener('change', this.muda);
-    // Só a foto de abertura e o primeiro prédio vêm na abertura; o resto vem depois, sem atrasar a página.
+    // Só a foto de abertura vem na abertura; o resto vem depois, sem atrasar a página.
     const fotos = () => NICHOS.forEach((x, k) => k !== INI && this.trazer(x.img));
     if (document.readyState === 'complete') fotos(); else window.addEventListener('load', fotos, { once: true });
-    this.perto('.logos', '300px', () => this.setState({ carga: 'eager' }));
-    this.perto('.torre', '0px', async () => { for (const t of TORRE.slice(1)) await this.trazer(t); });
+    this.perto('#clientes', '300px', () => this.setState({ carga: 'eager' }));
+    this.clientes();
     // No celular, o botão fixo só aparece depois que o topo sai da parte de baixo da tela.
     new IntersectionObserver((v) => this.setState({ noTopo: v[v.length - 1].isIntersecting }), { rootMargin: '-88% 0px 0px 0px' }).observe(document.getElementById('inicio'));
+    // E some enquanto o diagnóstico está na tela, para não cobrir as respostas.
+    new IntersectionObserver((v) => this.setState({ noQuiz: v[v.length - 1].isIntersecting }), { rootMargin: '-88% 0px 0px 0px' }).observe(document.querySelector('.quiz'));
     // Ao rolar, o menu fixo ganha fundo. A barra de progresso é do CSS; aqui só para navegador que ainda não a suporta.
     const prog = document.querySelector('.prog'), semCss = !CSS.supports('animation-timeline: scroll()');
     if (semCss) prog.style.animation = 'none';
@@ -135,11 +123,33 @@ class Site extends Pagina {
       b[(b.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : b.length - 1)) % b.length].focus();
     }
   }
-  // Leva o foco para a pergunta nova: o teclado não se perde e o leitor de tela anuncia.
-  focar() { queueMicrotask(() => { const e = document.querySelector('.painel .foco'); if (e) e.focus({ preventScroll: true }); }); }
   componentWillUnmount() { clearInterval(this.rel); clearInterval(this.liga); clearTimeout(this.le); this.mq.removeEventListener('change', this.muda); }
-  aberta(k) { return this.state.r[k] === true && !this.state.fix[k]; }
-  conta() { return [0, 1, 2].map((a) => PERG.filter((p, k) => p.a === a && this.aberta(k)).length); }
+  // Faixa de logos: anda sozinha, para com o mouse em cima e aceita arrastar com o dedo.
+  clientes() {
+    const raiz = document.getElementById('clientes'), rail = raiz.querySelector('.rail'), lista = raiz.querySelector('ul');
+    let vista = false, sobre = false, x = 0, antes = 0, quadro, volta;
+    const move = (t) => {
+      const w = lista.offsetWidth;
+      if (antes && w) x = (x + w * Math.min(t - antes, 80) / 90000) % w;
+      antes = t; rail.scrollLeft = x; quadro = requestAnimationFrame(move);
+    };
+    this.rolaCli = () => {
+      cancelAnimationFrame(quadro); antes = 0; x = rail.scrollLeft;
+      if (vista && !sobre && !this.state.cliPara && !document.hidden) quadro = requestAnimationFrame(move);
+    };
+    const para = (v) => { clearTimeout(volta); sobre = v; this.rolaCli(); };
+    const manual = () => { this.setState({ cliPara: true }); this.rolaCli(); };
+    const solta = (e) => { if (e.pointerType !== 'mouse') { clearTimeout(volta); volta = setTimeout(() => para(false), 2000); } };
+    rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') para(true); });
+    rail.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') para(false); });
+    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') para(true); });
+    rail.addEventListener('pointerup', solta);
+    rail.addEventListener('pointercancel', solta);
+    rail.addEventListener('wheel', (e) => { if (e.deltaX) manual(); }, { passive: true });
+    rail.addEventListener('keydown', (e) => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) manual(); });
+    new IntersectionObserver((v) => { vista = v[v.length - 1].isIntersecting; this.rolaCli(); }).observe(raiz);
+    document.addEventListener('visibilitychange', this.rolaCli);
+  }
   ler() {
     if (this.state.lido === 2) { this.setState({ lido: 0 }); return; }
     this.setState({ lido: 1 }); clearTimeout(this.le);
@@ -157,26 +167,18 @@ class Site extends Pagina {
     }, 220);
   }
   renderVals() {
-    const { i, parado, q, r, fix, sis, sit, lido, cx, fase, os, sel, eq } = this.state;
-    const c = this.conta(), tot = c[0] + c[1] + c[2], nv = c;
-    const marc = PERG.map((p, k) => k).filter((k) => r[k] === true), nm = marc.length, feito = q > 9;
-    const st = ['firme', 'pede atenção', 'cedendo', 'crítico'], nota = Math.round(100 * (1 - tot / 9)), nIni = Math.round(100 * (1 - nm / 9));
-    const fx = nm === 0 ? 0 : nm <= 2 ? 1 : nm <= 5 ? 2 : 3, zap = (t) => 'https://wa.me/5554996357707?text=' + encodeURIComponent('Oi, equipe DAKZA! ' + t);
-    const passo = (novo) => { this.setState(novo); this.focar(); };
-    const resp = (v) => () => passo((e) => { const n = [...e.r]; n[e.q] = v; return { r: n, q: e.q + 1 }; });
+    const { i, parado, diag, sit, lido, cx, fase, os, sel, eq } = this.state;
+    const link = (t) => 'https://wa.me/5554996357707?text=' + encodeURIComponent(t), zap = (t) => link('Oi, equipe DAKZA! ' + t);
     const veio = (k) => k === INI || !!this.state.img[NICHOS[k].img], foto = veio(i) ? i : INI, { lista, menu } = this.state;
-    const torre = [3, 2, 1, 0].find((k) => k <= nv[0] && (k === 0 || this.state.img[TORRE[k]]));
-    const V = ['', 'M7 12.500L10.500 16L17 9', 'M8.500 8.500L15.500 15.500M15.500 8.500L8.500 15.500'];
-    const sisT = { sim: 'Já uso um sistema de gestão.', planilha: 'Hoje uso planilha.', nao: 'Ainda não uso nenhum sistema.' };
-    const msg = feito && nm ? 'Fiz o diagnóstico no site e deu ' + nIni + '% de controle.\n\nQuero resolver:\n' + marc.map((k) => '- ' + PERG[k].c).join('\n') + '\n\n' + (sisT[sis] || '') + ' Quando podemos falar?'
-      : feito ? 'Fiz o diagnóstico no site e a operação está firme. ' + (sisT[sis] || '') + ' Quero crescer mantendo o controle.' : 'Vi o site e quero destravar minhas vendas. Quando podemos falar?';
+    // Com o diagnóstico pronto, todo botão geral de WhatsApp leva o resultado.
+    const msg = diag || 'Oi, equipe DAKZA! Vi o site e quero destravar minhas vendas. Quando podemos falar?';
     const quente = [['#0059E0', '#FFFFFF', '#E8F0FF', '#0066FF', 'Quente'], ['#F0E8DD', '#5C5242', '#FFFFFF', '#DCD0BE', 'Morno'], ['#E6EAF2', '#4A5B84', '#FFFFFF', '#DCE4F5', 'Frio']];
     const ons = REC.map((r, k) => !!os[k]), nOn = ons.filter(Boolean).length, livre = REC.reduce((s, r, k) => s + (ons[k] ? r.m : 0), 0);
     const todos = nOn === REC.length, R = REC[sel], lig = ons[sel], cena = lig ? R.on : R.off;
     const semana = Math.round(livre / 60 * 5 * eq);
     const tag = [['#F0E8DD', '#5C5242'], ['#E3EDFF', '#05308C'], ['#0059E0', '#FFFFFF'], ['transparent', '#05308C']];
     return {
-      wa: zap(msg), waTxt: 'Oi, equipe DAKZA! ' + msg,
+      wa: link(msg), waTxt: msg.replaceAll('*', ''),
       cenas: NICHOS.map((x, k) => ({ r: x.r, src: B + x.img, on: k === i, mini: k === foto, tem: veio(k), cls: 'f' + k + (k === foto ? ' active' : ''),
         st: '--shift:' + (73 - x.f) + '%;--focus:' + x.f + '%', stm: 'object-position:' + Math.min(100, (x.f * 1.78 - 50) / 0.78) + '% 25%',
         go: () => { this.escolher(k); this.foca('.current'); }, chips: x.q.map((y, n) => ({ i: y[0], t: y[1], n, cls: 'c' + n })) })),
@@ -186,22 +188,11 @@ class Site extends Pagina {
       pausar: () => { this.n = 0; this.setState((s) => ({ parado: !s.parado, lista: false })); },
       menuOn: menu, menuCls: menu ? 'open' : '', menuIc: menu ? 'M5 5L19 19M5 19L19 5' : 'M3 8H21M3 16H21', abreMenu: () => { this.setState({ menu: !menu }); if (!menu) this.foca('#menu a'); },
       topoCls: this.state.rolou || menu ? 'topo rolou' : 'topo',
-      fixoCls: this.state.noTopo ? 'fixo no-topo' : 'fixo',
-      carga: this.state.carga, logos: [...LOGOS, ...LOGOS].map((l, k) => ({ src: B + l[0], nome: l[1], alt: k < LOGOS.length ? l[1] : '', w: l[2] + 'px' })),
-      torres: TORRE.map((id, k) => ({ src: B + id, tem: k === 0 || !!this.state.img[id], o: k === torre ? 1 : 0, x: -25 * nv[2] + '%', y: -25 * nv[1] + '%' })), torreAlt: 'Sede de uma empresa apoiada em três pilares: ' + PERNAS.map((p, a) => p.nome + ' ' + st[nv[a]]).join(', ') + '.',
-      pil: PERNAS.map((p, a) => ({ nome: p.nome, w: 100 - c[a] / 3 * 90 + '%', cor: ['#0066FF', '#5E93E8', '#A08E6D', '#8A7550'][nv[a]] })),
-      emPerg: !feito, noFim: feito, passos: Array.from({ length: 10 }, (x, k) => (k <= q ? '#0066FF' : '#DCE4F5')),
-      pergs: [...PERG.map((p, k) => ({ v: k === q, t: p.t, img: B + PERNAS[p.a].img, ops: [{ t: 'Acontece aqui', bg: '#0066FF', c: '#FFFFFF', go: resp(true) }, { t: 'Aqui não', bg: '#FFFFFF', c: '#05308C', go: resp(false) }] })),
-        { v: q === 9, t: 'Você já usa algum sistema?', img: B + '3d-barras.webp', ops: [['Sim', 'sim'], ['Só planilha', 'planilha'], ['Ainda não', 'nao']].map(([t, v]) => ({ t, bg: '#FFFFFF', c: '#05308C', go: () => passo({ sis: v, q: 10 }) })) }],
-      volta: () => passo({ q: Math.max(0, q - 1) }), voltaV: q ? 'visible' : 'hidden', aviso: q > 0 && r[q - 1] === true ? [PERG[q - 1].s] : [],
-      refaz: () => passo({ q: 0, r: [], fix: {}, sis: null }),
-      travas: marc.map((k) => { const on = !!fix[k]; return { on, t: on ? PERG[k].s : PERG[k].c, d: on ? V[1] : V[2], f: on ? '#0066FF' : '#8A7550', bg: on ? '#E8F0FF' : '#FFFFFF', bd: on ? '#0066FF' : '#DCD0BE', c: on ? '#05308C' : '#0B1F4D', go: () => this.setState((e) => ({ fix: { ...e.fix, [k]: !e.fix[k] } })) }; }),
-      tudoFix: () => this.setState({ fix: tot ? Object.fromEntries(marc.map((k) => [k, true])) : {} }),
-      dg: { nota: nota + '%', aria: 'Controle da operação: ' + nota + ' por cento', arco: 351.860 * nota / 100 + ' 400',
-        t: nm && !tot ? 'É assim com a DAKZA dentro' : ['Operação firme', 'Já tem vazamento', 'Tudo depende de você', 'Cresceu mais que a gestão'][fx],
-        dica: tot ? 'Toque na trava e veja resolvida' : 'Todas têm solução', bt: tot ? 'Resolver tudo' : 'Ver como está hoje',
-        sis: { sim: 'Seu sistema continua. A gente integra e cruza os dados.', planilha: 'Sua planilha entra no DAKZA OS. Nada se perde.', nao: 'Sem sistema? Você já começa com o DAKZA OS.' }[sis] || '', cta: nm ? 'Quero resolver com a DAKZA' : 'Quero crescer com a DAKZA' },
-      temMarcas: nm > 0, fixo: feito ? 'Enviar meu diagnóstico: ' + nIni + '%' : 'Falar no WhatsApp',
+      fixoCls: 'fixo' + (this.state.noTopo ? ' no-topo' : '') + (this.state.noQuiz ? ' no-quiz' : ''),
+      carga: this.state.carga, faixas: ['false', 'true'].map((copia) => ({ copia, l: LOGOS.map((l) => ({ src: B + l[0], nome: l[1], w: l[2] + 'px' })) })),
+      cliTxt: this.state.cliPara ? 'Iniciar rolagem de clientes' : 'Pausar rolagem de clientes', cliIc: this.state.cliPara ? 'M8 5v14l11-7Z' : 'M9 6v12m6-12v12',
+      cliPausa: () => { this.setState((s) => ({ cliPara: !s.cliPara })); this.rolaCli(); },
+      fixo: diag ? 'Enviar meu diagnóstico' : 'Falar no WhatsApp',
       sits: [['Não enxergo minhas oportunidades', '3d-chat.webp'], ['Já tenho um sistema', '3d-ima.webp'], ['Tenho contato, falta venda', '3d-barras.webp']].map(([t, g], k) => ({ t, img: B + g, on: k === sit, go: () => this.setState({ sit: k }), bg: k === sit ? '#FFFFFF' : 'rgba(255,255,255,.1)', c: k === sit ? '#05308C' : '#FFFFFF', bd: k === sit ? '#FFFFFF' : 'rgba(255,255,255,.3)' })),
       s0: sit === 0, s1: sit === 1, s2: sit === 2, lendo: lido === 1,
       ler: { t: ['6 conversas. Qual fecha hoje?', 'A IA está lendo...', 'Comece por estas 3'][lido], b: ['Deixar a IA ler', 'Lendo', 'Misturar de novo'][lido], go: () => this.ler(),
@@ -240,4 +231,5 @@ class Site extends Pagina {
   }
 }
 
-new Site({ segundos: 7 }).montar(document.getElementById('modelo'), document.getElementById('site'));
+const site = new Site({ segundos: 7 });
+site.montar(document.getElementById('modelo'), document.getElementById('site'));

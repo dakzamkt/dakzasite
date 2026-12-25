@@ -59,60 +59,15 @@
 <svg class="filtro" width="0" height="0" aria-hidden="true"><defs><filter id="sharp" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.22 0 -0.22 1.88 -0.22 0 -0.22 0" divisor="1" preserveAlpha="true"></feConvolveMatrix></filter></defs></svg>
 </div></section>
 
-<section aria-label="Clientes atendidos" style="position: relative; margin: 12px 12px 0; border-radius: clamp(28px, 3.400vw, 48px); padding: 34px 0 34px; background: #FFFFFF; overflow: hidden">
-<p style="margin: 0 0 20px; text-align: center; font-size: 16px; color: #4A5B84">Clientes atendidos</p>
-<div class="logos"><div class="trilho">
-<sc-for list="{{logos}}" as="l">
-<div style="flex: none; height: 76px; padding: 0 34px; display: flex; align-items: center"><img class="lg" loading="{{carga}}" src="{{l.src}}" alt="{{l.alt}}" title="{{l.nome}}" style="display: block; width: {{l.w}}; height: auto"></div>
-</sc-for>
-</div></div>
+<section id="clientes" aria-labelledby="clientestitulo">
+<h2 id="clientestitulo">Clientes atendidos</h2><button type="button" aria-controls="marcas" aria-label="{{cliTxt}}" onClick="{{cliPausa}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{cliIc}}" stroke-width="2.6"></path></svg></button>
+<div class="rail" id="marcas" tabindex="0" role="group" aria-label="Logomarcas de clientes da Dakza"><div class="line"><sc-for list="{{faixas}}" as="f"><ul aria-hidden="{{f.copia}}"><sc-for list="{{f.l}}" as="l"><li><img loading="{{carga}}" src="{{l.src}}" alt="{{l.nome}}" title="{{l.nome}}" style="--width:{{l.w}}"></li></sc-for></ul></sc-for></div></div>
 </section>
 
-<section id="tripe" style="margin: 12px 12px 0; border-radius: clamp(28px, 3.400vw, 48px); background: #F7F2EB; scroll-margin-top: 84px">
-<div style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 5.500vw, 80px) clamp(14px, 2vw, 24px); display: flex; flex-direction: column; gap: 30px">
-<h2 style="margin: 0 auto; max-width: 900px; text-align: center; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(33px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.02em; color: #05308C; text-wrap: balance">Sua empresa está firme? <span class="marca">Descubra em 10 toques</span></h2>
-<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
-<div class="predio" style="flex: 1 1 440px; min-width: 0; border-radius: 32px; background: linear-gradient(180deg, #FFFFFF, #E4ECFB); display: flex; flex-direction: column; justify-content: center; padding: 14px 18px 24px; box-sizing: border-box">
-<div class="torre" role="img" aria-label="{{torreAlt}}" style="position: relative; overflow: hidden; width: 100%; max-width: 540px; aspect-ratio: 1; margin: 0 auto"><sc-for list="{{torres}}" as="t"><sc-if value="{{t.tem}}"><img loading="lazy" src="{{t.src}}" alt="" style="position: absolute; left: 0; top: 0; width: 400%; max-width: none; height: 400%; transform: translate({{t.x}}, {{t.y}}); opacity: {{t.o}}"></sc-if></sc-for></div>
-<div class="pns" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 540px; width: 100%; margin: 0 auto">
-<sc-for list="{{pil}}" as="p"><div style="display: flex; flex-direction: column; gap: 7px"><span class="pn" style="font-weight: 800; color: #05308C">{{p.nome}}</span><span style="display: block; height: 10px; border-radius: 5px; background: #CBD7EE"><span style="display: block; height: 10px; border-radius: 5px; width: {{p.w}}; background: {{p.cor}}; transition: width .4s"></span></span></div></sc-for>
-</div>
-</div>
-<div class="painel" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border-radius: 32px; padding: clamp(20px, 2.600vw, 34px); box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; min-height: 640px; box-shadow: 0 24px 50px -36px rgba(5,48,140,.55)">
-<sc-if value="{{emPerg}}">
-<div aria-hidden="true" style="display: flex; gap: 6px"><sc-for list="{{passos}}" as="e"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{e}}; transition: background .3s"></span></sc-for></div>
-<div aria-live="polite" class="av" style="min-height: 48px; display: flex; justify-content: center"><sc-for list="{{aviso}}" as="a"><p class="sobe" style="margin: 0; background: #E8F0FF; color: #05308C; border-radius: 16px; padding: 11px 16px; line-height: 1.3; text-align: center"><strong>A DAKZA resolve:</strong> {{a}}</p></sc-for></div>
-<sc-for list="{{pergs}}" as="q"><sc-if value="{{q.v}}">
-<div class="sobe" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px">
-<img src="{{q.img}}" alt="" class="flutua qi" style="width: 136px; height: 136px; object-fit: contain">
-<p class="foco" tabindex="-1" style="margin: 0; max-width: 480px; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(27px, 2.800vw, 38px); line-height: 1.14; letter-spacing: -0.015em; color: #05308C; text-wrap: balance">{{q.t}}</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%"><sc-for list="{{q.ops}}" as="o"><button type="button" onClick="{{o.go}}" class="op" style="flex: 1 1 150px; max-width: 230px; min-height: 68px; font: inherit; font-size: 19px; font-weight: 800; border-radius: 20px; cursor: pointer; border: 2px solid #0066FF; background: {{o.bg}}; color: {{o.c}}">{{o.t}}</button></sc-for></div>
-</div>
-</sc-if></sc-for>
-<div style="display: flex">
-<button type="button" onClick="{{volta}}" style="flex: none; font: inherit; font-weight: 700; color: #05308C; background: transparent; border: 0; min-height: 48px; padding: 0 8px; cursor: pointer; visibility: {{voltaV}}">Voltar</button>
-</div>
-</sc-if>
-<sc-if value="{{noFim}}">
-<div class="sobe" style="display: flex; flex-direction: column; gap: 18px; flex: 1">
-<div style="display: flex; align-items: center; gap: 20px">
-<svg class="nota" width="128" height="128" viewBox="0 0 132 132" role="img" aria-label="{{dg.aria}}" style="flex: none"><circle cx="66" cy="66" r="56" fill="none" stroke="#E4ECFB" stroke-width="15"></circle><circle cx="66" cy="66" r="56" fill="none" stroke="#0066FF" stroke-width="15" stroke-linecap="round" stroke-dasharray="{{dg.arco}}" transform="rotate(-90 66 66)" style="transition: stroke-dasharray .6s"></circle><text x="66" y="77" text-anchor="middle" font-family="Outfit, sans-serif" font-size="33" font-weight="600" fill="#05308C">{{dg.nota}}</text></svg>
-<div style="min-width: 0"><p style="margin: 0; color: #4A5B84">Controle da operação</p><h3 class="foco" tabindex="-1" aria-live="polite" style="margin: 2px 0 0; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(25px, 2.600vw, 36px); line-height: 1.1; color: #05308C; text-wrap: balance">{{dg.t}}</h3></div>
-</div>
-<sc-if value="{{temMarcas}}">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><strong>{{dg.dica}}</strong><button type="button" onClick="{{tudoFix}}" style="font: inherit; font-weight: 800; color: #0059E0; background: transparent; border: 0; min-height: 44px; padding: 0; text-decoration: underline; cursor: pointer">{{dg.bt}}</button></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px"><sc-for list="{{travas}}" as="x"><button type="button" aria-pressed="{{x.on}}" onClick="{{x.go}}" style="font: inherit; line-height: 1.28; text-align: left; cursor: pointer; min-height: 72px; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; border: 2px solid {{x.bd}}; background: {{x.bg}}; color: {{x.c}}; transition: background .3s, border-color .3s"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="12" fill="{{x.f}}"></circle><path d="{{x.d}}" fill="none" stroke="#FFFFFF" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-weight: 700">{{x.t}}</span></button></sc-for></div>
-</sc-if>
-<p style="margin: 0; background: #F7F2EB; border-radius: 16px; padding: 13px 16px; line-height: 1.35">{{dg.sis}}</p>
-<div style="margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<a href="{{wa}}" target="_blank" rel="noopener" class="cta" style="flex: 1 1 280px; box-sizing: border-box; text-align: center; background: #0066FF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 19px; padding: 19px 24px; border-radius: 999px">{{dg.cta}}</a>
-<button type="button" onClick="{{refaz}}" style="font: inherit; font-weight: 700; color: #05308C; background: transparent; border: 0; min-height: 48px; padding: 0 12px; cursor: pointer">Refazer</button>
-</div>
-</div>
-</sc-if>
-</div>
-</div>
-</div>
+<section id="tripe" data-livre aria-labelledby="tripetitulo">
+<h2 id="tripetitulo">Faça um Diagnóstico sobre a <span>saúde comercial do seu negócio!</span></h2>
+<div class="intro">Leva apenas 2 minutos e você ganha um diagnóstico gratuito.</div>
+<div class="quiz"><div class="visual"><div class="mesa"><div class="balloon"><strong>Cada perna sustenta uma parte do seu negócio. Veja como a mesa reage às suas respostas.</strong></div><canvas width="960" height="790" aria-label="Maquete com pessoas entrando e saindo de uma clínica, loja de pneus, farmácia e funerária sobre três pilares" role="img"></canvas><div class="legend"></div></div></div><div class="qa" aria-live="polite"></div></div>
 </section>
 
 <section id="solucoes" style="color: #FFFFFF; background: radial-gradient(46% 44% at 70% 60%, rgba(0,102,255,.5), rgba(0,102,255,0) 100%); scroll-margin-top: 84px">
@@ -235,7 +190,7 @@
 <a href="#tripe" style="font-weight: 800; padding: 16px 8px">Fazer o diagnóstico</a>
 </div>
 </div>
-<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border-radius: 8px 32px 32px 32px; padding: 26px 30px; box-sizing: border-box; font-size: 18px; line-height: 1.5; white-space: pre-line; box-shadow: 0 34px 60px -40px rgba(5,48,140,.7)">{{waTxt}}</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border-radius: 8px 32px 32px 32px; padding: 26px 30px; box-sizing: border-box; font-size: 18px; line-height: 1.5; white-space: pre-line; max-height: 440px; overflow-y: auto; box-shadow: 0 34px 60px -40px rgba(5,48,140,.7)" tabindex="0" role="group" aria-label="Mensagem pronta">{{waTxt}}</div>
 </div>
 </section>
 
@@ -253,7 +208,18 @@
 <a href="{{wa}}" target="_blank" rel="noopener" class="{{fixoCls}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M8.500 11.500H8.600M12 11.500H12.100M15.500 11.500H15.600" stroke="#FFFFFF" stroke-width="2.400" stroke-linecap="round"></path></svg>{{fixo}}</a>
 </div>
 </template>
+<dialog id="offer" aria-labelledby="offerTitle" aria-describedby="offerDesc">
+<button type="button" class="close" aria-label="Fechar">×</button>
+<img src="assets/dakza-logo-azul.png" width="900" height="233" loading="lazy" alt="Dakza">
+<div class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></div>
+<h4 id="offerTitle">Quer guardar seu diagnóstico em PDF?</h4>
+<div class="desc" id="offerDesc">Baixe gratuitamente suas 10 respostas e as recomendações da Dakza para compartilhar com a equipe.</div>
+<button type="button" class="save" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar diagnóstico em PDF</button>
+<div class="statuspdf" role="status"></div>
+<button type="button" class="later">Voltar ao resultado</button>
+</dialog>
 <script src="motor.js"></script>
 <script src="site.js"></script>
+<script src="diagnostico.js"></script>
 </body>
 </html>

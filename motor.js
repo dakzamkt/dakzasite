@@ -1,5 +1,6 @@
 // Motor mínimo de template, sem dependências.
 // {{a.b}} mostra um valor; <sc-for list as> repete; <sc-if value> mostra ou esconde.
+// data-livre: o motor desenha uma vez e não mexe mais dentro do elemento.
 // Cada setState() redesenha só o que mudou, então animações e foco são preservados.
 class Pagina {
   constructor(props) { this.props = props; this.state = {}; }
@@ -41,7 +42,7 @@ function ajustar(velho, novo) {
       else {
         for (const a of n.attributes) if (v.getAttribute(a.name) !== a.value) { v.setAttribute(a.name, a.value); if (a.name === 'value') v.value = a.value; }
         for (const ev of ['onclick', 'oninput', 'onchange']) v[ev] = n[ev];
-        ajustar(v, n);
+        if (!n.hasAttribute('data-livre')) ajustar(v, n);
       }
     } else v = n;
     if (v === pos) pos = pos.nextSibling; else velho.insertBefore(v, pos);
