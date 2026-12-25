@@ -1,6 +1,6 @@
 # Site DAKZA
 
-Site institucional da DAKZA, em uma página, português do Brasil. A versão no ar é a "Versão anterior azul" do projeto de design "Novo site DAKZA"; a outra, mais nova, está no commit `4991eb4`. HTML, CSS e JavaScript puros: sem dependências e sem build.
+Site institucional da DAKZA, em uma página, português do Brasil. A versão no ar é a "Versão anterior azul" do projeto de design "Novo site DAKZA"; a outra, mais nova, está no commit `4991eb4`. O topo (cabeçalho e banner claro) vem do arquivo `Dakza-banner_hero.html` do cliente, com o celular refeito para leitura; o banner azul anterior está no commit `c0cb203`. HTML, CSS e JavaScript puros: sem dependências e sem build.
 
 ## Rodar
 Abra `index.html` no navegador ou use `python3 -m http.server 8000`.
@@ -18,8 +18,10 @@ Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, p
 
 `predio-0..3.webp` são grades 4x4: o arquivo é o nível de Vendas; a linha, Posicionamento; a coluna, Fidelização.
 
+No banner, `NICHOS` tem foto, posição da pessoa (`f`) e as 5 perguntas de cada segmento; `INI` é o segmento que abre a página, e a foto dele é a do `preload` no `index.html`. No CSS, `--u` é 1% da largura.
+
 ## Regras da marca
-- Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. Não criar outras.
+- Cores: `#05308C` azul escuro, `#0066FF` azul vivo, `#F7F2EB` bege claro, `#F0E8DD` areia, e branco. A versão azul também usa `#A9C8FF`, `#0059E0` e `#042870`, entre outros tons do desenho original. O banner usa os tons do arquivo dele (fundo claro, `#0846b9`, `#0d1934`, entre outros). Não criar outras.
 - Todo destaque usa `#0066FF`. Texto pequeno em `#0066FF` sobre `#05308C` tem pouco contraste: use bloco `#0066FF` com texto branco.
 - Fontes do site: Outfit (títulos) e Mulish (textos), do Google. O manual pede Bauhaus e Visby CF; a Bauhaus foi testada no ar (commit `905787a`) e o cliente preferiu voltar para a Outfit. Não trocar sem pedido.
 - Logo: não alterar proporção, desenho ou efeito. Mínimo de 146 px de largura (38,6 mm no manual), que é a medida no topo e no rodapé. Usar `dakza-logo-azul.png`.

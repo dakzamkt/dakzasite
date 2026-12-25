@@ -5,18 +5,16 @@ const IC = {
   gente: 'M15 18a3.200 3.200 0 1 0 0-6.400a3.200 3.200 0 1 0 0 6.400M9.500 26c0-3.300 2.400-5.500 5.500-5.500s5.500 2.200 5.500 5.500M23 12.200a3 3 0 0 1 0 5.600M25 21c2.100.600 3.500 2.500 3.500 5', num: 'M12 12H26V26H12ZM16 22V19M19 22V16M22 22V18', preco: 'M12 12H19L27 20L20 27L12 19ZM15.800 15.800V15.900',
   msg: 'M11 13H27V23H18L14 26.500V23H11ZM15 18H15.100M19 18H19.100M23 18H23.100', volta: 'M13 15H23a4 4 0 0 1 0 8H14M16 11.500L12.500 15L16 18.500'
 };
-const Q = {
-  equipe: [IC.bar, 'Perdeu o controle da performance da sua equipe comercial?'], pos: [IC.alvo, 'Não sabe como trabalhar o seu posicionamento?'],
-  vendas: [IC.cai, 'Suas vendas baixaram e sua equipe se acomodou?'], conc: [IC.gente, 'Seus concorrentes estão levando os seus clientes?'],
-  num: [IC.num, 'Não tem ideia de como estão os seus números antes das vendas?'], preco: [IC.preco, 'Seus clientes cada vez mais lhe cobram melhores preços?']
-};
+// f: onde está a pessoa na foto, em % da largura.
 const NICHOS = [
-  { r: 'Farmácia de manipulação', img: 'hero-farmacia.webp', q: [Q.equipe, [IC.msg, 'Quantas receitas chegaram no WhatsApp e ficaram sem orçamento?'], Q.preco, [IC.volta, 'O cliente manipula uma vez e não volta?'], Q.num] },
-  { r: 'Recapadora de pneus', img: 'hero-recapadora.webp', q: [Q.conc, [IC.preco, 'O frotista só compara o preço por pneu?'], Q.vendas, [IC.gente, 'Sua carteira de frotas está só na cabeça do vendedor?'], Q.num] },
-  { r: 'Funerária', img: 'hero-funeraria.webp', q: [Q.pos, [IC.msg, 'Quem responde à família que chama de madrugada?'], Q.preco, [IC.cai, 'A venda dos seus planos parou de crescer?'], Q.equipe] },
-  { r: 'Clínica de saúde', img: 'hero-clinica.webp', q: [Q.vendas, [IC.msg, 'A recepção dá conta de todas as mensagens?'], Q.pos, [IC.volta, 'Quantos pacientes marcam e não aparecem?'], Q.num] },
-  { r: 'Odontologia', img: 'hero-odonto.webp', q: [Q.conc, [IC.volta, 'Quantos orçamentos de tratamento ficaram sem retorno?'], Q.preco, [IC.msg, 'O paciente some depois da avaliação?'], Q.equipe] }
+  { r: 'Farmácia de manipulação', img: 'hero-farmacia.webp', f: 76, q: [[IC.bar, 'Quantas receitas ficaram sem orçamento hoje?'], [IC.msg, 'A receita chega no WhatsApp e se perde na conversa?'], [IC.preco, 'O cliente pede o preço da fórmula e some?'], [IC.volta, 'Quem avisa quando a fórmula está acabando?'], [IC.num, 'Quais orçamentos ainda podem virar pedidos?']] },
+  { r: 'Recapadora de pneus', img: 'hero-recapadora.webp', f: 73, q: [[IC.gente, 'Quais frotas pararam de mandar pneus?'], [IC.preco, 'O frotista só compara o preço por pneu?'], [IC.cai, 'Quantas cotações ficaram sem retorno?'], [IC.gente, 'Se o vendedor faltar, quem acompanha a frota?'], [IC.num, 'Você sabe quando a frota vai precisar de recapagem?']] },
+  { r: 'Funerária', img: 'hero-funeraria.webp', f: 74, q: [[IC.alvo, 'A família consegue falar com o plantão à noite?'], [IC.msg, 'Quem retorna as ligações perdidas no plantão?'], [IC.preco, 'O cliente pergunta pelo plano e fica sem resposta?'], [IC.cai, 'Quantas propostas de plano ficaram em aberto?'], [IC.bar, 'Na troca de turno, algum atendimento se perde?']] },
+  { r: 'Clínica de saúde', img: 'hero-clinica.webp', f: 71, q: [[IC.cai, 'Quantos horários ficaram vagos esta semana?'], [IC.msg, 'A recepção dá conta do WhatsApp e do telefone?'], [IC.alvo, 'Quem chama os pacientes que precisam de retorno?'], [IC.volta, 'O paciente cancela e o horário fica vazio?'], [IC.num, 'Quantas conversas viram consultas marcadas?']] },
+  { r: 'Odontologia', img: 'hero-odonto.webp', f: 86, q: [[IC.gente, 'O paciente some depois da avaliação?'], [IC.volta, 'Quais orçamentos de tratamento estão em aberto?'], [IC.preco, 'O paciente pergunta se pode parcelar e não volta?'], [IC.msg, 'Quem responde ao WhatsApp durante as consultas?'], [IC.bar, 'Quem lembra o paciente da próxima limpeza?']] },
+  { r: 'Seu negócio', img: 'hero-pet.webp', f: 81, q: [[IC.gente, 'Quantos pedidos de banho ficaram sem resposta?'], [IC.preco, 'O cliente pergunta o preço da tosa e some?'], [IC.cai, 'Quem avisa quando a ração está acabando?'], [IC.bar, 'Perdeu o controle de quantas oportunidades tem no seu WhatsApp?'], [IC.num, 'Um horário vagou e ninguém chamou a lista de espera?']] }
 ];
+const INI = 5; // segmento que abre a página
 const TORRE = ['predio-0.webp', 'predio-1.webp', 'predio-2.webp', 'predio-3.webp'];
 const LOGOS = [
   ['clientes/adidas.webp', 'adidas', 84], ['clientes/globo-com.webp', 'globo.com', 92],
@@ -75,20 +73,29 @@ const REC = [
 const h = (min) => { const a = Math.floor(min / 60), b = Math.round(min % 60); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
 const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3);
 class Site extends Pagina {
-  constructor(props) { super(props); this.state = { i: 0, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
+  constructor(props) { super(props); this.state = { i: INI, lista: false, menu: false, noTopo: true, parado: false, m: {}, q: 0, r: [], fix: {}, sis: null, sit: 0, lido: 0, cx: { 0: true }, fase: 0, os: {}, sel: 6, eq: 4, img: {}, carga: 'lazy' }; }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.muda = () => { if (this.mq.matches) this.setState({ parado: true }); };
     this.muda();
     this.mq.addEventListener('change', this.muda);
-    // Só a primeira foto e o primeiro prédio vêm na abertura; o resto vem depois, sem atrasar a página.
-    const fotos = () => NICHOS.slice(1).forEach((x) => this.trazer(x.img));
+    // Só a foto de abertura e o primeiro prédio vêm na abertura; o resto vem depois, sem atrasar a página.
+    const fotos = () => NICHOS.forEach((x, k) => k !== INI && this.trazer(x.img));
     if (document.readyState === 'complete') fotos(); else window.addEventListener('load', fotos, { once: true });
     this.perto('.logos', '300px', () => this.setState({ carga: 'eager' }));
     this.perto('.torre', '0px', async () => { for (const t of TORRE.slice(1)) await this.trazer(t); });
+    // No celular, o botão fixo só aparece depois que o topo sai da parte de baixo da tela.
+    new IntersectionObserver((v) => this.setState({ noTopo: v[v.length - 1].isIntersecting }), { rootMargin: '-88% 0px 0px 0px' }).observe(document.getElementById('inicio'));
+    const fora = (e) => {
+      if (this.state.lista && !e.target.closest('.picker')) this.setState({ lista: false });
+      if (this.state.menu && (!e.target.closest('.topo') || (e.type === 'click' && e.target.closest('.topo a')))) this.setState({ menu: false });
+    };
+    document.addEventListener('click', fora);
+    document.addEventListener('focusin', fora);
+    document.addEventListener('keydown', (e) => this.tecla(e));
     this.n = 0;
     this.rel = setInterval(() => {
-      if (this.state.parado || document.activeElement.closest('.chip')) return;
+      if (this.state.parado || this.state.lista || document.querySelector('.cards:is(:hover, :focus-within)')) { this.n = 0; return; }
       this.n += 1;
       if (this.n >= (this.props.segundos ?? 7)) { this.n = 0; this.setState((s) => ({ i: (s.i + 1) % NICHOS.length })); }
     }, 1000);
@@ -105,6 +112,18 @@ class Site extends Pagina {
   perto(alvo, margem, faz) {
     const o = new IntersectionObserver((v) => { if (v.some((e) => e.isIntersecting)) { o.disconnect(); faz(); } }, { rootMargin: margem });
     o.observe(document.querySelector(alvo));
+  }
+  // Põe o foco em um elemento depois que a tela foi redesenhada.
+  foca(alvo) { queueMicrotask(() => { const e = document.querySelector(alvo); if (e) e.focus({ preventScroll: true }); }); }
+  escolher(k) { this.n = 0; this.setState({ i: (k + NICHOS.length) % NICHOS.length, parado: true, lista: false }); }
+  tecla(e) {
+    if (e.key === 'Escape' && this.state.lista) { this.setState({ lista: false }); this.foca('.current'); }
+    if (e.key === 'Escape' && this.state.menu) { this.setState({ menu: false }); this.foca('.menu'); }
+    if (this.state.lista && e.target.closest('.picker') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      const b = [...document.querySelectorAll('.tabs button')];
+      b[(b.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : b.length - 1)) % b.length].focus();
+    }
   }
   // Leva o foco para a pergunta nova: o teclado não se perde e o leitor de tela anuncia.
   focar() { queueMicrotask(() => { const e = document.querySelector('.painel .foco'); if (e) e.focus({ preventScroll: true }); }); }
@@ -135,7 +154,8 @@ class Site extends Pagina {
     const fx = nm === 0 ? 0 : nm <= 2 ? 1 : nm <= 5 ? 2 : 3, zap = (t) => 'https://wa.me/5554996357707?text=' + encodeURIComponent('Oi, equipe DAKZA! ' + t);
     const passo = (novo) => { this.setState(novo); this.focar(); };
     const resp = (v) => () => passo((e) => { const n = [...e.r]; n[e.q] = v; return { r: n, q: e.q + 1 }; });
-    const foto = i === 0 || this.state.img[NICHOS[i].img] ? i : 0, torre = [3, 2, 1, 0].find((k) => k <= nv[0] && (k === 0 || this.state.img[TORRE[k]]));
+    const veio = (k) => k === INI || !!this.state.img[NICHOS[k].img], foto = veio(i) ? i : INI, { lista, menu } = this.state;
+    const torre = [3, 2, 1, 0].find((k) => k <= nv[0] && (k === 0 || this.state.img[TORRE[k]]));
     const V = ['', 'M7 12.500L10.500 16L17 9', 'M8.500 8.500L15.500 15.500M15.500 8.500L8.500 15.500'];
     const sisT = { sim: 'Já uso um sistema de gestão.', planilha: 'Hoje uso planilha.', nao: 'Ainda não uso nenhum sistema.' };
     const msg = feito && nm ? 'Fiz o diagnóstico no site e deu ' + nIni + '% de controle.\n\nQuero resolver:\n' + marc.map((k) => '- ' + PERG[k].c).join('\n') + '\n\n' + (sisT[sis] || '') + ' Quando podemos falar?'
@@ -147,11 +167,15 @@ class Site extends Pagina {
     const tag = [['#F0E8DD', '#5C5242'], ['#E3EDFF', '#05308C'], ['#0059E0', '#FFFFFF'], ['transparent', '#05308C']];
     return {
       wa: zap(msg), waTxt: 'Oi, equipe DAKZA! ' + msg,
-      cenas: NICHOS.map((x, k) => ({ r: x.r, src: B + x.img, on: k === i, tem: k === 0 || !!this.state.img[x.img], o: k === foto ? 1 : 0, z: k === foto ? 1.050 : 1, bd: k === i ? '#A9C8FF' : 'rgba(255,255,255,.4)', anim: parado ? 'none' : 'barra ' + (this.props.segundos ?? 7) + 's linear both',
-        go: () => { this.n = 0; this.setState({ i: k, parado: true }); },
-        chips: x.q.map((y, j) => ({ i: y[0], t: y[1], cls: 'chip c' + j, d: 0.25 + j * 0.18 + 's', f: -j * 1.300 + 's' })) })),
-      pausaTxt: parado ? 'Continuar a troca de imagens' : 'Pausar a troca de imagens', pausaIc: parado ? 'M4 2L14 8L4 14Z' : 'M3 2H6.500V14H3ZM9.500 2H13V14H9.500Z',
-      pausar: () => { this.n = 0; this.setState((s) => ({ parado: !s.parado })); },
+      cenas: NICHOS.map((x, k) => ({ r: x.r, src: B + x.img, on: k === i, mini: k === foto, tem: veio(k), cls: 'f' + k + (k === foto ? ' active' : ''),
+        st: '--shift:' + (73 - x.f) + '%;--focus:' + x.f + '%', stm: 'object-position:' + Math.min(100, (x.f * 1.78 - 50) / 0.78) + '% 25%',
+        go: () => { this.escolher(k); this.foca('.current'); }, chips: x.q.map((y, n) => ({ i: y[0], t: y[1], n, cls: 'c' + n })) })),
+      seg: NICHOS[i].r, lista, abreLista: () => { this.setState({ lista: !lista }); if (!lista) this.foca('.tabs [aria-pressed=true]'); },
+      segAntes: () => this.escolher(i - 1), segDepois: () => this.escolher(i + 1),
+      pausaTxt: parado ? 'Reproduzir carrossel' : 'Pausar carrossel', pausaIc: parado ? 'M7 4v16l13-8z' : 'M9 5v14m6-14v14', pausaSt: parado ? 'stroke-width:1.8' : 'stroke-width:3',
+      pausar: () => { this.n = 0; this.setState((s) => ({ parado: !s.parado, lista: false })); },
+      menuOn: menu, menuCls: menu ? 'open' : '', menuIc: menu ? 'M5 5L19 19M5 19L19 5' : 'M3 8H21M3 16H21', abreMenu: () => { this.setState({ menu: !menu }); if (!menu) this.foca('#menu a'); },
+      fixoCls: this.state.noTopo ? 'fixo no-topo' : 'fixo',
       carga: this.state.carga, logos: [...LOGOS, ...LOGOS].map((l, k) => ({ src: B + l[0], nome: l[1], alt: k < LOGOS.length ? l[1] : '', w: l[2] + 'px' })),
       torres: TORRE.map((id, k) => ({ src: B + id, tem: k === 0 || !!this.state.img[id], o: k === torre ? 1 : 0, x: -25 * nv[2] + '%', y: -25 * nv[1] + '%' })), torreAlt: 'Sede de uma empresa apoiada em três pilares: ' + PERNAS.map((p, a) => p.nome + ' ' + st[nv[a]]).join(', ') + '.',
       pil: PERNAS.map((p, a) => ({ nome: p.nome, w: 100 - c[a] / 3 * 90 + '%', cor: ['#0066FF', '#5E93E8', '#A08E6D', '#8A7550'][nv[a]] })),
