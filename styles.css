@@ -2,23 +2,10 @@ body{margin:0;background:#05308C}
 a{color:#05308C}a:hover{color:#0059E0}
 .noite{background:#05308C linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 50% 0/72px 72px;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:72px 72px;background-position:50% 0}
 .prog{position:fixed;z-index:30;top:0;left:0;right:0;height:4px;background:#0066FF;transform-origin:0 50%;transform:scaleX(0);animation:enche linear both;animation-timeline:scroll(root)}
-.cta{position:relative;overflow:hidden;box-shadow:0 0 0 1px #5C9BFF inset,0 14px 44px -6px rgba(0,102,255,.85);transition:transform .15s}.cta:hover{color:#fff;transform:translateY(-2px)}
-.cta::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%) skewX(-18deg);animation:brilho 4.500s ease-in-out infinite}
-.marca{background:linear-gradient(transparent 60%,#A9C8FF 60%,#A9C8FF 94%,transparent 94%)}.luz{color:#A9C8FF}
-.ponto{width:9px;height:9px;border-radius:50%;background:#0066FF;animation:pisca 1.800s ease-in-out infinite}
-.vidro{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04)),#063497;border:1px solid rgba(255,255,255,.2)}
-.logos{overflow:hidden}.trilho{display:flex;width:max-content;animation:anda 90s linear infinite}.logos:hover .trilho{animation-play-state:paused}
-.sobe{animation:sobe .45s both}.flutua{animation:flutua 5s ease-in-out infinite}.chama{animation:chama 2s ease-out infinite}
-@keyframes enche{to{transform:scaleX(1)}}@keyframes barra{from{transform:scaleX(0)}}@keyframes anda{to{transform:translateX(-50%)}}
-@keyframes brilho{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(380%) skewX(-18deg)}}@keyframes pisca{50%{opacity:.3}}
-@keyframes sobe{from{opacity:0;transform:translateY(16px)}}@keyframes flutua{50%{transform:translateY(-9px)}}@keyframes chama{from{box-shadow:0 0 0 0 rgba(0,102,255,.55)}to{box-shadow:0 0 0 20px rgba(0,102,255,0)}}
-.sit,.tile{transition:transform .15s,box-shadow .15s}.sit:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(5,48,140,.6)}.tile:active{transform:scale(.97)}
-.varre{position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(0,102,255,.35) 50%,transparent 80%);animation:varre .7s linear infinite}@keyframes varre{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.liga{display:grid;grid-template-columns:minmax(0,1.100fr) 190px minmax(0,1.100fr);gap:24px}.pontos{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:10px}
-.metodo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.metodo li:not(:last-child)::before{content:"";position:absolute;left:56px;right:-28px;top:27px;height:2px;background:#A9C8FF;opacity:.5}
+@keyframes enche{to{transform:scaleX(1)}}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}@keyframes flutua{50%{transform:translateY(-9px)}}
 .fixo{position:fixed;z-index:25;right:22px;bottom:22px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;box-sizing:border-box;padding:0 24px;border-radius:999px;background:#0059E0;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 0 0 2px #fff,0 16px 40px -8px rgba(1,16,52,.7)}.fixo:hover{color:#fff;background:#05308C}
 .fixo{transition:opacity .25s,visibility .25s}.fixo.no-quiz{opacity:0;visibility:hidden}
-footer{margin-bottom:84px!important}
 /* topo e banner. --u = 1% da largura (até 1800 px); no celular, para de crescer em 520 px */
 .noite{position:relative}
 .topo{position:fixed;z-index:20;top:0;left:0;right:0;container-type:inline-size;transition:background .25s,box-shadow .25s}.topo.rolou{background:#fffffff2;box-shadow:0 10px 34px -14px rgba(1,16,52,.45)}.topo .barra{transition:height .25s,border-color .25s}.topo.rolou .barra{height:72px;border-color:transparent}
@@ -216,7 +203,7 @@ footer{margin-bottom:84px!important}
 #tripe .qa:has(.nome) h3{min-height:0}#tripe .nome .action{min-height:54px;font-size:16px}#tripe .pula{min-height:44px;color:#476083;font-size:15px}
 #offer img{height:auto}
 #clientes button::after{content:"";position:absolute;inset:-6px}
-#tripe{border-radius:0 0 clamp(28px,3.4vw,48px) clamp(28px,3.4vw,48px);scroll-margin-top:60px}
+#tripe{scroll-margin-top:60px}
 .quiz,.qa{scroll-margin-top:84px}#tripe .quiz{overflow:clip}.mesa{position:sticky;top:84px}
 @media(max-width:800px){
 #tripe{padding:22px 12px 26px}#tripe .intro{font-size:15px}
@@ -244,9 +231,5 @@ footer{margin-bottom:84px!important}
 .pular{position:fixed;z-index:40;left:12px;top:-90px;background:#0059E0;color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px}.pular:focus{top:12px;color:#fff}
 :focus-visible{outline:3px solid #0066FF;outline-offset:3px;box-shadow:0 0 0 3px #fff}
 #conteudo:focus,.foco:focus{outline:none;box-shadow:none}
-@media(max-width:640px){.janela{order:-1}.sit{flex-direction:column;text-align:center!important;gap:8px!important;padding:12px 6px!important}.sit img{width:54px!important;height:54px!important}.sit span{font-size:13.500px!important}.liga{grid-template-columns:minmax(0,1fr);gap:18px}.pontos{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.metodo{grid-template-columns:minmax(0,1fr);gap:22px}.metodo li{padding-left:76px;gap:3px!important}.metodo li>span:first-child{position:absolute!important;left:0;top:0}.metodo li:not(:last-child)::before{left:27px;right:auto;top:56px;bottom:-22px;width:2px;height:auto}.tile{font-size:12.500px!important;min-height:92px!important;gap:8px!important;padding:10px 2px!important}.grp{padding:12px 5px 5px!important}.grp h3{font-size:16px!important}.vidro{grid-template-columns:78px minmax(0,1fr)!important;padding:18px 20px!important}.vidro img{width:78px!important;height:78px!important}.vidro h3{font-size:22px!important}.cta{text-align:center}.fixo{left:12px;right:12px;bottom:12px}footer{margin-bottom:76px!important}}
-/* telas estreitas: evita cortes e sobreposições */
-@media(max-width:480px){.dia{font-size:14px}.dia>div{padding:0 8px!important}.dia>div:first-child{min-width:min-content}}
-@media(max-width:389px){.sits{gap:8px!important}.sit{padding:12px 2px!important}}
-@media(max-width:359px){.sits{gap:6px!important}.sit span{font-size:12px!important}.grps{gap:6px!important}.grp{padding:12px 3px 3px!important}.grp h3{font-size:15px!important}.tile{font-size:12px!important;letter-spacing:-.02em}.vidro{grid-template-columns:64px minmax(0,1fr)!important;column-gap:14px!important;padding:18px 16px!important}.vidro img{width:64px!important;height:64px!important}}
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.logos{overflow-x:auto}}
+@media(max-width:640px){.fixo{left:12px;right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}

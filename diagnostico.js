@@ -373,6 +373,7 @@ frame=requestAnimationFrame(step)
 }
 function render(key=false){
 busy=false
+root.dispatchEvent(new CustomEvent('dakza:answers',{detail:{respostas:answers.slice(),empresa:perguntou?empresa:''}}))
 const n=answers.length,k=Math.floor(n/3)
 paint(k)
 draw(counts(),k,0,true)
@@ -476,6 +477,8 @@ statuspdf.textContent='PDF gerado. Se necessário, toque novamente para baixar.'
 }
 }
 
+function refaz(){fix.clear();perguntou=false;answers=[];values=[0,0,0];cancelAnimationFrame(frame);render();(celular.matches?quiz:root).scrollIntoView()}
+root.addEventListener('dakza:restart',refaz)
 function result(){
 const ids=answers.flatMap((a,i)=>a===0?[i]:[]),left=ids.length-fix.size
 const tip=answers[9]===0?questions[9][2]:'Compare os resultados por vendedor toda semana.'
@@ -491,12 +494,12 @@ ${ids.length?'<div class="guide">Escolha uma ação para simular a melhora na me
 ${ids.map(i=>'<button class="fix" aria-pressed="'+fix.has(i)+'">'+(fix.has(i)?questions[i][2]:questions[i][1])+'</button>').join('')}
 ${ids.length?'<button class="all">'+(left?'Simular todas as melhorias':'Ver diagnóstico original')+'</button>':''}
 ${ids.includes(9)?'':'<div class="foot"><b>Gestão</b> · '+tip+'</div>'}
-<div class="qrow"><button class="back">← Voltar</button><button class="reset">Refazer diagnóstico</button></div>`
+<a class="see-os" data-pain="${ids.length?[1,0,0,0,3,3,1,1,2,2][ids[0]]:0}" href="#solucoes">Ver como o DAKZA OS pode ajudar ↓</a><div class="qrow"><button class="back">← Voltar</button><button class="reset">Refazer diagnóstico</button></div>`
 setupReport(tip)
 qa.querySelectorAll('.fix').forEach((b,j)=>b.onclick=()=>{let id=ids[j];fix.has(id)?fix.delete(id):fix.add(id);result();animate(Math.floor(id/3),fix.has(id));qa.querySelectorAll('.fix')[j].focus({preventScroll:true})})
 if(ids.length)qa.querySelector('.all').onclick=()=>{fix=new Set(left?ids:[]);result();animate(3,!!left)}
 qa.querySelector('.back').onclick=back
-qa.querySelector('.reset').onclick=()=>{fix.clear();perguntou=false;answers=[];values=[0,0,0];cancelAnimationFrame(frame);render();(celular.matches?quiz:root).scrollIntoView()}
+qa.querySelector('.reset').onclick=refaz
 }
 render()
 })()

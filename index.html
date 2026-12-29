@@ -26,19 +26,20 @@
 <link rel="preload" as="image" type="image/webp" href="assets/hero-pet.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400..800&amp;family=Outfit:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400..900&amp;family=Outfit:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="solucoes.css">
 </head>
 <body>
 <div id="site"></div>
 <template id="modelo">
-<div class="noite" style="color: #0B1F4D; font-family: Mulish, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; overflow-x: clip; padding-bottom: 12px">
+<div class="noite" style="color: #0B1F4D; font-family: Mulish, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; overflow-x: clip">
 <a href="#conteudo" class="pular">Pular para o conteúdo</a>
 <div class="prog" aria-hidden="true"></div>
 
 <header class="{{topoCls}}"><div class="barra">
 <a href="#inicio"><picture><source media="(max-width:349px)" srcset="assets/dakza-logo-azul.png" width="900" height="233"><img class="logo" src="assets/dakza-logo-topo.webp" alt="dakza. Posicionamento, Fidelização, Vendas" width="1360" height="235"></picture></a>
-<nav id="menu" class="{{menuCls}}" aria-label="Navegação principal"><a href="#tripe">Diagnóstico</a><a href="#solucoes">Soluções</a><a href="#dakza-os">DAKZA OS</a><a href="#resultado">Resultados</a></nav>
+<nav id="menu" class="{{menuCls}}" aria-label="Navegação principal"><a href="#tripe">Diagnóstico</a><a href="#solucoes">Soluções com DAKZA OS</a><a href="#resultado">Resultados</a></nav>
 <a class="btn" href="{{wa}}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-5A9.4 9.4 0 1 1 8 19.8Z"></path><path stroke="none" fill="currentColor" d="M8.1 6.8c-.6 0-1.5 1.1-1.5 2.4 0 2.6 4.1 7.6 8.4 7.6 1.3 0 2.5-1 2.5-2.3 0-.4-2.6-1.6-2.9-1.6-.4 0-1 1.3-1.5 1.3-.9 0-3.7-2.4-3.7-3.3 0-.4 1-1 1-1.5 0-.2-.9-2.6-1.3-2.6Z"></path></svg><span class="zap">Falar no WhatsApp</span></a>
 <button type="button" class="menu" aria-controls="menu" aria-label="Menu" aria-expanded="{{menuOn}}" onClick="{{abreMenu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{menuIc}}"></path></svg></button>
 </div></header>
@@ -70,142 +71,411 @@
 <div class="quiz"><div class="visual"><div class="mesa"><div class="balloon"><strong>Cada perna sustenta uma parte do seu negócio. Veja como a mesa reage às suas respostas.</strong></div><canvas width="960" height="790" aria-label="Maquete com pessoas entrando e saindo de clínica, loja de pneus, farmácia, funerária, consultório odontológico e pet shop sobre três pilares" role="img"></canvas><div class="legend"></div></div></div><div class="qa" aria-live="polite"></div></div>
 </section>
 
-<section id="solucoes" style="color: #FFFFFF; background: radial-gradient(46% 44% at 70% 60%, rgba(0,102,255,.5), rgba(0,102,255,0) 100%); scroll-margin-top: 84px">
-<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 6.500vw, 96px) clamp(16px, 2vw, 24px); display: flex; flex-direction: column; gap: 30px">
-<h2 style="margin: 0 auto; max-width: 900px; text-align: center; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(33px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Qual frase é a sua? <span class="luz">Toque e veja resolvido</span></h2>
-<div class="sits" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px"><sc-for list="{{sits}}" as="s"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.go}}" class="sit" style="font: inherit; text-align: left; cursor: pointer; border-radius: 26px; border: 2px solid {{s.bd}}; background: {{s.bg}}; color: {{s.c}}; padding: 16px 20px; display: flex; align-items: center; gap: 16px"><img src="{{s.img}}" alt="" style="flex: none; width: 72px; height: 72px; object-fit: contain"><span style="font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.18">{{s.t}}</span></button></sc-for></div>
-<div style="background: #FFFFFF; color: #0B1F4D; border-radius: 32px; padding: clamp(18px, 2.800vw, 36px); display: flex; flex-direction: column; gap: 22px; box-shadow: 0 0 90px -10px rgba(0,102,255,.9)">
-<sc-if value="{{s0}}">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px"><h3 style="margin: 0; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(24px, 2.400vw, 32px); line-height: 1.15; color: #05308C">{{ler.t}}</h3><button type="button" onClick="{{ler.go}}" class="cta" style="font: inherit; font-weight: 800; color: #FFFFFF; background: #0066FF; border: 0; padding: 15px 26px; border-radius: 999px; cursor: pointer">{{ler.b}}</button></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px"><sc-for list="{{ler.l}}" as="m"><div style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 78px; box-sizing: border-box; border-radius: 18px; padding: 12px 16px; line-height: 1.3; background: {{m.bg}}; border: 2px solid {{m.bd}}; transition: background .4s, border-color .4s"><span><strong style="display: block">{{m.n}}</strong>{{m.t}}</span><span style="flex: none; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 6px 13px; background: {{m.tb}}; color: {{m.tc}}">{{m.g}}</span><sc-if value="{{lendo}}"><span class="varre" aria-hidden="true"></span></sc-if></div></sc-for></div>
-</sc-if>
-<sc-if value="{{s1}}">
-<h3 style="margin: 0; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(24px, 2.400vw, 32px); line-height: 1.15; color: #05308C">Ele continua. A gente conecta e cruza os dados.</h3>
-<div class="liga"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><sc-for list="{{conx}}" as="c"><button type="button" role="switch" aria-checked="{{c.on}}" onClick="{{c.go}}" style="font: inherit; font-weight: 800; line-height: 1.2; min-height: 62px; border-radius: 18px; cursor: pointer; padding: 8px 12px; border: 2px solid {{c.bd}}; background: {{c.bg}}; color: {{c.c}}; transition: background .3s">{{c.n}}</button></sc-for></div>
-<div class="noite" style="align-self: center; justify-self: center; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 {{hub.g}}px rgba(0,102,255,.9); transition: box-shadow .4s"><div style="color: #FFFFFF; text-align: center; line-height: 1.1; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px">DAKZA<br>OS<span style="display: block; margin-top: 6px; font-size: 16px; color: #A9C8FF">{{hub.t}}</span></div></div>
-<div style="display: flex; flex-direction: column; gap: 10px; min-height: 236px; justify-content: center"><sc-for list="{{acha}}" as="a"><div class="sobe" style="background: #E8F0FF; border-radius: 16px; padding: 12px 16px; line-height: 1.3; display: flex; align-items: center; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="12" fill="#0066FF"></circle><path d="M7 12.500L10.500 16L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"></path></svg><strong>{{a}}</strong></div></sc-for><sc-if value="{{semConx}}"><p style="margin: 0; text-align: center; font-size: 19px; color: #4A5B84">Toque no que você já usa</p></sc-if></div></div>
-</sc-if>
-<sc-if value="{{s2}}">
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><sc-for list="{{fases}}" as="f"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.go}}" style="font: inherit; line-height: 1.2; cursor: pointer; min-height: 88px; border-radius: 20px; padding: 10px 8px; border: 2px solid {{f.bd}}; background: {{f.bg}}; color: {{f.c}}"><strong style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 34px; line-height: 1">{{f.n}}</strong>{{f.t}}</button></sc-for></div>
-<div class="pontos" aria-hidden="true"><sc-for list="{{pts}}" as="p"><span style="display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: {{p.bg}}; opacity: {{p.o}}; transform: scale({{p.z}}); transition: all .5s; transition-delay: {{p.d}}"><svg width="54%" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.500" fill="#FFFFFF"></circle><path d="M3 22c0-5.500 4-8 9-8s9 2.500 9 8Z" fill="#FFFFFF"></path></svg></span></sc-for></div>
-<h3 aria-live="polite" style="margin: 0; text-align: center; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(24px, 2.400vw, 32px); line-height: 1.15; color: #05308C">{{faseT}}</h3>
-</sc-if>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #D5DDF0; padding-top: 20px"><span style="font-size: 15px; color: #4A5B84">Dados de exemplo</span><a href="{{sitWa}}" target="_blank" rel="noopener" class="cta" style="background: #0066FF; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 16px 28px; border-radius: 999px">{{sitCta}}</a></div>
+<section id="solucoes" data-livre aria-labelledby="os-heading">
+<div class="os-wrap">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="fx-sun" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="fx-moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z"/></symbol><symbol id="fx-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol><symbol id="fx-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="fx-contact" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM7 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 16q3-4 6 0M15 9h3m-3 4h3"/></symbol><symbol id="fx-inbox" viewBox="0 0 24 24"><path d="M4 14V11a8 8 0 0 1 16 0v3M4 12h4v6H4q-2 0-2-3t2-3ZM20 12h-4v6h4q2 0 2-3t-2-3ZM19 18q0 3-6 3"/></symbol><symbol id="fx-tower" viewBox="0 0 24 24"><path d="M9 21l3-11 3 11M8 21h8M8 7a5 5 0 0 0 0 6M16 7a5 5 0 0 1 0 6M5 4a9 9 0 0 0 0 12M19 4a9 9 0 0 1 0 12M12 9v1"/></symbol><symbol id="fx-flow" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 14h7v7h-7zM13 6h3q2 0 2 2v3m-3-3 3 3 3-3M11 18H8q-2 0-2-2v-3m3 3-3-3-3 3"/></symbol><symbol id="fx-team" viewBox="0 0 24 24"><path d="M11 5a4 4 0 1 0 0 8 4 4 0 1 0 0-8ZM3 21v-1q0-5 8-5t8 5v1M17 5q6 3 1 7m2 4q3 1 3 5"/></symbol><symbol id="fx-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2"/></symbol><symbol id="fx-paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4"/></symbol><symbol id="fx-chart" viewBox="0 0 24 24"><path d="M3 4v17h18M8 16v-4m5 4V6m5 10V9"/></symbol><symbol id="fx-spark" viewBox="0 0 24 24"><path d="M10 3Q9 11 2 12Q9 13 10 21Q11 13 18 12Q11 11 10 3ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></symbol><symbol id="fx-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v3l2 4H3l2-4zM10 21q2 2 4 0M12 2v1"/></symbol><symbol id="fx-whats" viewBox="0 0 24 24"><path d="M3.7 17a9.6 9.6 0 1 1 3.5 3.5L2 22zM7.5 7l2-.3 1.2 3-1.1 1.2q1.1 2.6 3.9 3.5l1.2-1.2 2.9 1.3-.6 2.2q-1.1 2-5.6-1T7.5 7"/></symbol><symbol id="fx-tag" viewBox="0 0 24 24"><path d="M3 4h9l9 9-8 8-10-10ZM8 8h.1"/></symbol><symbol id="fx-pipeline" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6ZM7 13v4h4M14 7h4v4m-4-4 3 3"/></symbol><symbol id="fx-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol><symbol id="fx-down" viewBox="0 0 24 24"><path d="M12 3v17M6 14l6 6 6-6"/></symbol><symbol id="fx-link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="fx-checks" viewBox="0 0 24 24"><path d="m2 12 5 5 10-11m-6 9 2 2L23 6"/></symbol><symbol id="fx-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v7h7"/></symbol><symbol id="fx-send" viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 3-9ZM6 12h15"/></symbol><symbol id="fx-target" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9M17 3v4h4"/></symbol></defs></svg><div id="dakza-os" class="dk-net">
+ <div class="dk-top">
+  <h2 id="os-heading">Todo o seu processo comercial e de marketing <span>automatizado com IA.</span></h2>
+  <p>A Dakza gera oportunidades em cinco frentes e conecta cada cliente ao vendedor certo.</p>
+ </div>
+ <div class="dk-map">
+  <svg class="dk-links" aria-hidden="true"></svg>
+  <div class="dk-advisory">
+   <img loading="lazy" alt="Equipe da Dakza reunida em torno de um notebook" width="1942" height="809" srcset="assets/solucoes/equipe-1000.webp 1000w, assets/solucoes/equipe.webp 1942w" sizes="(max-width:850px) 100vw, 900px" src="assets/solucoes/equipe.webp">
+   <div>
+    <h3>Assessoria comercial e de marketing <span>da Dakza</span></h3>
+    <p>Trabalhamos <strong>ombro a ombro com a sua equipe.</strong> Implantamos o Dakza&nbsp;OS e o DakzaGO e treinamos seu time para usar e aprimorar a IA e as automações. Esse conhecimento fica na sua empresa.</p>
+   </div>
+  </div>
+  <div class="dk-acquisition">
+   <h3>Fontes de aquisição</h3>
+   <div class="dk-legend"><span class="dk-i" aria-hidden="true">i</span><span><span class="dk-hovercopy">Passe o mouse ou clique</span><span class="dk-touchcopy">Toque</span> no ícone para ver os diferenciais.</span></div>
+  </div>
+  <div class="dk-sources" role="group" aria-label="Fontes de aquisição">
+   <div class="dk-channel">
+    <button type="button" class="dk-choice" aria-pressed="false" aria-controls="dk-contact dk-notices">
+     <img loading="lazy" width="290" height="245" alt="" src="assets/solucoes/os-trafego.webp"><span><b>Tráfego pago</b><span>Automatizamos a criação dos anúncios e a gestão das campanhas.</span></span>
+    </button>
+    <button class="dk-more-info" aria-label="Sobre Tráfego pago" type="button" data-info><span class="dk-i" aria-hidden="true">i</span></button>
+   </div>
+   <div class="dk-channel">
+    <button type="button" class="dk-choice" aria-pressed="false" aria-controls="dk-contact dk-notices">
+     <img loading="lazy" width="287" height="290" alt="" src="assets/solucoes/os-organico.webp"><span><b>Tráfego orgânico e loja</b><span>Identificamos quem chega pelas buscas e pela loja física.</span></span>
+    </button>
+    <button class="dk-more-info" aria-label="Sobre Tráfego orgânico e loja" type="button" data-info><span class="dk-i" aria-hidden="true">i</span></button>
+   </div>
+   <div class="dk-channel">
+    <button type="button" class="dk-choice" aria-pressed="true" aria-controls="dk-contact dk-notices">
+     <img loading="lazy" width="290" height="214" alt="" src="assets/solucoes/os-base.webp"><span><b>Base de contatos</b><span>Reativamos clientes e retomamos propostas com ofertas segmentadas.</span></span>
+    </button>
+    <button class="dk-more-info" aria-label="Sobre Base de contatos" type="button" data-info><span class="dk-i" aria-hidden="true">i</span></button>
+   </div>
+   <div class="dk-channel">
+    <button type="button" class="dk-choice" aria-pressed="false" aria-controls="dk-contact dk-notices">
+     <img loading="lazy" width="290" height="275" alt="" src="assets/solucoes/os-indicacao.webp"><span><b>Programa de indicações</b><span>Seus clientes indicam novos contatos. Acompanhamos cada indicação.</span></span>
+    </button>
+    <button class="dk-more-info" aria-label="Sobre Programa de indicações" type="button" data-info><span class="dk-i" aria-hidden="true">i</span></button>
+   </div>
+   <div class="dk-channel">
+    <button type="button" class="dk-choice" aria-pressed="false" aria-controls="dk-contact dk-notices">
+     <img loading="lazy" width="290" height="274" alt="" src="assets/solucoes/os-prospeccao.webp"><span><b>Prospecção fria com IA</b><span>A IA busca em bases de dados empresas com perfil para sua oferta.</span></span>
+    </button>
+    <button class="dk-more-info" aria-label="Sobre Prospecção fria com IA" type="button" data-info><span class="dk-i" aria-hidden="true">i</span></button>
+   </div>
+  </div>
+  <div class="dk-chain">
+   <div class="dk-engine">
+    <div class="dk-brand"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-spark"/></svg> Dakza OS</h3><span><span class="dk-live"></span>Recursos em paralelo</span></div>
+    <div class="dk-input">
+     <img loading="lazy" width="377" height="400" alt="" src="assets/solucoes/os-dados.webp">
+     <div><strong>Integração com seus dados</strong>
+     <p>Conectamos seu ERP, as planilhas ou o controle de gestão que você já usa.</p></div>
+    </div>
+    <div class="dk-features" role="group" aria-label="Recursos do Dakza OS">
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-contact"/></svg><span>CRM</span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-inbox"/></svg><span>Gestão de atendimento</span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-tower"/></svg><span>Torre de atendimento</span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-tag"/></svg><span>Classificação de oportunidades</span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-flow"/></svg><span>Automação comercial</span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-bell"/></svg><span>Notificações inteligentes</span><span class="dk-i" aria-hidden="true">i</span></button>
+    </div>
+    <p id="dk-detail">Os recursos trabalham ao mesmo tempo. Você define com a Dakza quais usar, quando e como.</p>
+   </div>
+   <div class="dk-join" aria-label="O Dakza OS ativa o DakzaGO"><span>Ativa</span></div>
+   <div class="dk-signal">
+    <div class="dk-brand"><h3><img loading="lazy" width="400" height="315" src="assets/solucoes/dakzago.webp" alt="">DakzaGO</h3><span><span class="dk-live"></span>Automações e alertas</span></div>
+    <button class="dk-smart" type="button" data-info>
+     <span class="dk-autoicon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-pipeline"/></svg></span>
+     <span><strong>CRM atualizado sem trabalho manual</strong>
+     A IA do DakzaGO entende as conversas dos vendedores, classifica os leads e muda a etapa de cada venda no CRM.</span><span class="dk-i" aria-hidden="true">i</span>
+    </button>
+    <div class="dk-features dk-go-actions" role="group" aria-label="Automações do DakzaGO">
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-send"/></svg><span>Follow-up automático<small>Retoma a conversa em nome do vendedor.</small></span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-paper"/></svg><span>Recuperação de orçamentos<small>Retoma propostas que ficaram sem resposta.</small></span><span class="dk-i" aria-hidden="true">i</span></button>
+     <button type="button" data-info><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-team"/></svg><span>Campanhas de reativação<small>A IA atende sua base e passa leads quentes ao vendedor.</small></span><span class="dk-i" aria-hidden="true">i</span></button>
+    </div>
+    <div id="dk-contact" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="dk-brief">
+   <h3>O DakzaGO acompanha a equipe o dia inteiro</h3>
+   <p>Relatórios no início e no fim do dia. Entre eles, alertas sempre que uma oportunidade exige ação.</p>
+  </div>
+  <div class="dk-audience" id="dk-notices" aria-live="polite" aria-label="Relatórios e notificações de exemplo do DakzaGO">
+    <div class="dk-alert dk-direct">
+     <div class="dk-role"><i><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-chart"/></svg></i><div><h3>Diretoria</h3><span class="dk-topic">DakzaGO · Visão da operação</span></div></div>
+     <div class="dk-payload"></div>
+    </div>
+    <div class="dk-alert dk-manager">
+     <div class="dk-role"><i><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-team"/></svg></i><div><h3>Gerência comercial</h3><span class="dk-topic">DakzaGO · Por vendedor</span></div></div>
+     <div class="dk-payload"></div>
+    </div>
+    <div class="dk-alert dk-rep">
+     <div class="dk-role"><i><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-whats"/></svg></i><div><h3>Vendedor</h3><span class="dk-topic">DakzaGO · Próximos contatos</span></div></div>
+     <div class="dk-payload"></div>
+    </div>
+  </div>
+ </div>
+ <div id="dk-help" role="dialog" aria-label="Diferenciais da Dakza" aria-labelledby="dk-help-title" aria-describedby="dk-help-text" hidden>
+  <div class="dk-help-body">
+   <button class="dk-close" type="button" aria-label="Fechar detalhes"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-close"/></svg></button>
+   <div class="dk-help-topic"></div><h3 id="dk-help-title"></h3><p id="dk-help-text"></p>
+   <div class="dk-tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-checks"/></svg><span></span></div>
+  </div>
+ </div>
+ <div class="dk-simulator"><span>Simulação com dados de exemplo</span><button class="dk-run">Simular venda de R$ 840 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-link"/></svg></button></div>
+ <div class="dk-action">
+  <div><h3>Da aquisição à conversão, trabalhamos com você.</h3><p>Planejamos campanhas, treinamos a IA e ajustamos as automações com a equipe até o resultado combinado. Dakza OS e DakzaGO fazem parte da assessoria e não são vendidos separadamente.</p></div>
+  <a target="_blank" rel="noopener noreferrer" href="https://wa.me/5554996357707?text=Ol%C3%A1%2C%20Dakza%21%20Quero%20conversar%20sobre%20a%20assessoria%20para%20automatizar%20meu%20processo%20comercial%20com%20IA.">Quero conversar com a Dakza <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-link"/></svg></a>
+ </div>
+</div>
+<div id="dk-lab" role="group" aria-labelledby="dk-lab-title" hidden>
+  <h3 id="dk-lab-title">Experimente a Dakza na prática</h3>
+  <div class="dk-lab-cards">
+    <button class="dk-lab-card" type="button" aria-expanded="false" aria-controls="dk-sim-cenarios">
+      <span class="dk-lab-art" aria-hidden="true">
+        <svg viewBox="0 0 234 120" focusable="false">
+          <defs>
+            <linearGradient id="dl-blue" x1="0" x2="0.95" y1="0" y2="1"><stop stop-color="#2e8fff"/><stop offset="1" stop-color="#0240d3"/></linearGradient>
+          </defs>
+          <g transform="rotate(-7 70 59)">
+            <rect x="26" y="20" width="83" height="82" rx="15" fill="#fefeff"/>
+            <rect x="45" y="32" width="43" height="21" rx="11" fill="#bbc9e0"/>
+            <circle cx="56" cy="42.5" r="8" fill="white"/>
+            <path d="M45 85V73m14 12V63m14 22V76m14 9V69" stroke-width="8" stroke="#becce1"/>
+          </g>
+          <g class="dk-lab-float" transform="rotate(6 163 59)">
+            <rect x="125" y="14" width="84" height="87" rx="16" fill="url(#dl-blue)"/>
+            <rect x="144" y="25" width="46" height="22" rx="12" fill="#62f6d8"/>
+            <circle cx="179" cy="36" r="8.5" fill="white"/>
+            <path d="M146 85V77m14 8V70m14 15V63m14 22V55" stroke="#fff" stroke-width="8"/>
+          </g>
+          <circle cx="116" cy="63" r="15" fill="white" stroke="#d8e9ff" stroke-width="2"/>
+          <path d="M110 63h12m-5-5 5 5-5 5" stroke="#1462de" stroke-width="3"/>
+        </svg>
+      </span>
+      <span class="dk-lab-title">Comparar cenários com e sem a Dakza</span>
+      <span class="dk-lab-cta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></svg><span>Iniciar simulação</span></span>
+    </button>
+    <button class="dk-lab-card" type="button" aria-expanded="false" aria-controls="dk-sim-erp">
+      <span class="dk-lab-art" aria-hidden="true">
+        <svg viewBox="0 0 234 120" focusable="false">
+          <defs><linearGradient id="dl-mint" x1="0" x2=".92" y1="0" y2="1"><stop stop-color="#00d4ba"/><stop offset="1" stop-color="#00887c"/></linearGradient></defs>
+          <g transform="rotate(-9 63 60)">
+            <rect x="35" y="14" width="64" height="85" rx="12" fill="url(#dl-blue)"/>
+            <rect x="24" y="21" width="64" height="85" rx="12" fill="white"/>
+            <path d="M38 39h21" stroke="#1b6be6" stroke-width="7"/>
+            <path d="M38 54h35M38 64h28M38 74h31M38 91h16" stroke="#b8d9f9" stroke-width="5"/>
+          </g>
+          <path d="M103 66h30m-5-5 5 5-5 5M133 53h-30m5-5-5 5 5 5" stroke="#068f8a" stroke-width="3"/>
+          <g transform="rotate(7 172 53)">
+            <rect x="144" y="15" width="63" height="83" rx="12" fill="url(#dl-mint)"/>
+            <path d="M159 33h17" stroke="#fff" stroke-width="7"/>
+            <path d="M159 48h31M159 58h25M159 68h16" stroke="#9af8e6" stroke-width="5"/>
+          </g>
+          <g class="dk-lab-float">
+            <circle cx="191" cy="86" r="22" fill="white"/>
+            <path d="m181 86 7 7 14-15" stroke="#03ab96" stroke-width="5"/>
+          </g>
+        </svg>
+      </span>
+      <span class="dk-lab-title">Integração com o ERP<span class="dk-lab-sub">Pedidos, faturamento e pagamentos</span></span>
+      <span class="dk-lab-cta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></svg><span>Iniciar simulação</span></span>
+    </button>
+    <button class="dk-lab-card" type="button" aria-expanded="false" aria-controls="dk-sim-avisos">
+      <span class="dk-lab-art" aria-hidden="true">
+        <svg viewBox="0 0 234 120" focusable="false">
+          <defs><linearGradient id="dl-purple" x1="0" x2=".9" y1=".1" y2="1"><stop stop-color="#9d89ff"/><stop offset="1" stop-color="#5339df"/></linearGradient></defs>
+          <g transform="rotate(-8 80 60)">
+            <rect x="34" y="22" width="102" height="80" rx="15" fill="white"/>
+            <path d="M34 44V36q0-14 15-14h72q15 0 15 14v8Z" fill="url(#dl-blue)"/>
+            <path d="M58 16v14m54-14v14" stroke="#98cffa" stroke-width="8"/>
+            <path d="M53 61h.1M74 61h.1M95 61h.1M116 61h.1M53 83h.1M95 83h.1M116 83h.1" stroke="#c8dcff" stroke-width="12"/>
+            <rect x="65" y="74" width="18" height="18" rx="6" fill="#8669fc"/>
+          </g>
+          <g class="dk-lab-float">
+            <g transform="rotate(7 160 68)">
+              <path d="M129 37h58q17 0 17 17v20q0 17-17 17h-37l-20 14V91q-18 0-18-17V54q0-17 17-17" fill="url(#dl-purple)"/>
+              <path d="M137 56h40m-40 14h26" stroke="white" stroke-width="6"/>
+            </g>
+            <circle cx="199" cy="34" r="15" fill="#00bc99" stroke="#f3f2ff" stroke-width="4"/>
+            <path d="m193 34 4 4 8-9" stroke="white" stroke-width="3"/>
+          </g>
+        </svg>
+      </span>
+      <span class="dk-lab-title">Notificações, agendas e automações personalizadas no seu dia a dia</span>
+      <span class="dk-lab-cta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></svg><span>Iniciar simulação</span></span>
+    </button>
+  </div>
+</div>
+<details class="fx-examples fx-more"><summary>Comparar cenários com e sem a Dakza</summary><div class="fx" id="dk-scenes"><div class="fx-pick" role="group" aria-label="Escolha um gargalo da operação">
+    <button data-g="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-clock"/></svg> Demora no atendimento</button>
+    <button data-g="1" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-paper"/></svg> Orçamento parado</button>
+    <button data-g="2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-chart"/></svg> Falta de dados para decidir</button>
+  </div>
+  <div class="fx-os">
+    <div class="fx-line">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-spark"/></svg> Dakza OS</h3>
+      <p>O Dakza OS conecta os canais ao CRM e ao ERP. A equipe acompanha cada oportunidade até a venda.</p>
+      <button role="switch" aria-checked="true" aria-label="Dakza OS na simulação"><i></i><span>Ligado</span></button>
+    </div>
+    <div class="fx-flow"></div>
+  </div>
+  <div class="fx-go">
+    <div class="fx-line">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-bell"/></svg> DakzaGO</h3>
+      <p>A IA entende as conversas, classifica os leads e muda a etapa no CRM. O DakzaGO faz o follow-up pelo vendedor e envia alertas à equipe.</p>
+      <button role="switch" aria-checked="true" aria-label="DakzaGO na simulação"><i></i><span>Ligado</span></button>
+    </div>
+    <div class="fx-views">
+      <div class="fx-pane fx-sell" id="prioridades-vendedor" tabindex="-1">
+        <div class="fx-role"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-whats"/></svg> Vendedor <a href="#resumo-gestao">Ver gestão ↓</a></div>
+        <h3>Com quem falar agora?</h3>
+        <div class="fx-phone"></div>
+      </div>
+      <div class="fx-pane fx-manage" id="resumo-gestao" tabindex="-1">
+        <div class="fx-role"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-chart"/></svg> Gestão <a href="#prioridades-vendedor">Ver vendedor ↑</a></div>
+        <h3>Onde a venda travou?</h3>
+        <div class="fx-dash"></div>
+      </div>
+    </div>
+    <div class="fx-status" role="status"></div>
+  </div>
+  </div></details><details class="fx-more"><summary>Integração com ERP · Pedidos, faturamento e pagamentos</summary><div class="sources">
+<div><svg viewBox="0 0 32 32"><path d="M4 12h7L25 5v21l-14-6H4q-3-4 0-8ZM11 12v8m-5 0 3 8h5l-3-8m18-8v7"/></svg>Campanhas</div>
+<div><svg viewBox="0 0 32 32"><path d="M3 6l5-2 4 7-3 3q3 6 9 9l3-3 7 4-2 5Q7 29 3 6Z"/><path d="M17 14a7 7 0 1 1 5 2l-6 1Z"/></svg>Telefone e<br>WhatsApp</div>
+<div><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5"/><path d="M7 28a9 9 0 0 1 18 0M6 7a4 4 0 0 0 0 8m20-8a4 4 0 0 1 0 8M1 25q0-6 6-6m24 6q0-6-6-6"/></svg>CRM</div>
+<div><svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="4"/><path d="M3 11h26M3 19h26M12 11v17m8-17v17"/></svg>Planilhas</div>
+<div><svg viewBox="0 0 32 32"><ellipse cx="16" cy="7" rx="12" ry="5"/><path d="M4 7v18a12 5 0 0 0 24 0V7M4 16a12 5 0 0 0 24 0"/></svg>Sistema de<br>gestão (ERP)</div>
+</div>
+<div class="erp">
+<div><h3>Saiba onde agir<br>sem cobrar relatórios.</h3>
+<p>O vendedor disse que fechou.<br>O pedido foi faturado? O cliente pagou?</p>
+<p>Consulte o histórico da venda e os dados do ERP direto no Dakza OS, sem esperar pelo relatório da equipe.</p></div>
+<div id="erp-query">
+<select id="order" aria-label="Consultar outro pedido"><option>Pedido #1048</option><option>Pedido #1049</option><option>Pedido #1050</option></select>
+<div id="trace" aria-live="polite"></div>
+<button id="nextOrder">Ver outro pedido →</button> <small>Dados simulados</small>
+</div></div>
+</details><details class="fx-more"><summary>Notificações, agendas e automações personalizadas no seu dia a dia</summary><h3 class="try-title">Veja o DakzaGO no WhatsApp</h3>
+<div class="viewpick" role="group" aria-label="Demonstrações do DAKZA OS"><button aria-pressed="true">Equipe e gestão</button><button aria-pressed="false">IA e automações</button></div>
+<div class="os-guide"></div>
+<div id="mg-demo">
+<details class="mg-config">
+<summary>Personalizar avisos e respostas do robô</summary>
+<div>Estes são só alguns exemplos. Na sua operação, também podemos criar alertas por meta, campanha ou tempo de espera.</div>
+<div class="mg-options">
+<label>Equipe comercial<select id="mode"><option>Botões rápidos</option><option>Mensagem digitada</option></select></label>
+<label>Enviar avisos para<select id="dest"><option>Diretoria</option><option>Gerência comercial</option><option>Marketing</option></select></label>
+</div>
+<div class="mg-options">
+<div><label><input type="checkbox" checked> Prioridades</label><input type="time" aria-label="Horário de Prioridades" value="08:00"></div><div><label><input type="checkbox" checked> Fechamento</label><input type="time" aria-label="Horário de Fechamento" value="18:00"></div><div><label><input type="checkbox" checked> Tráfego pago</label><input type="time" aria-label="Horário de Tráfego pago" value="08:02"></div>
+</div>
+</details>
+<div class="mg-grid">
+<div class="mg-seller" id="mg-seller">
+<div class="mg-title"><h3>WhatsApp do vendedor</h3><select aria-label="Simular vendedor"><option>Marina</option><option>Caio</option><option>Bia</option></select></div>
+<div class="explain">O vendedor registra vendas e perdas na conversa com o robô.</div><div class="mg-thread">
+<div class="mg-bot"><span class="mg-avatar"><img loading="lazy" width="374" height="498" alt="" src="assets/dakza-k.webp"></span><div><b>DakzaGO</b><small>Conversa no WhatsApp</small></div><span class="mg-clock">08:00</span></div>
+<div class="mg-priority"></div><div class="mg-list"></div>
+<div class="mg-convo" aria-live="polite"></div><div class="mg-buttons"></div>
+<div class="mg-chatfoot"><button class="mg-link agenda">Ver agenda de hoje</button><button class="mg-link undo">Desfazer</button></div>
+</div>
+<a class="mg-bridge" href="#mg-boss">Ver o resumo da gestão ↓</a>
+</div>
+<div class="mg-boss" id="mg-boss">
+<div class="mg-title"><h3>WhatsApp da gestão</h3><small>Resumo no WhatsApp da diretoria</small></div>
+<div class="explain">Donos e gerentes recebem os resultados e as prioridades do time.</div><div class="mg-board">
+<div class="mg-tabs" role="group" aria-label="Relatório da diretoria"><button>08h · Prioridades</button><button>18h · Fechamento</button><button>Tráfego pago</button></div>
+<div class="mg-report" aria-live="polite"></div>
+</div>
+<a href="#mg-seller" class="mg-bridge">↑ Voltar ao comercial</a>
 </div>
 </div>
-</section>
+<div class="mg-simfooter"><span>Simulação com dados fictícios. Nenhuma mensagem é enviada.</span><button class="mg-link restart">↻ Reiniciar</button></div>
+</div>
+<div class="os-demo">
+<div class="os-side">
+<div class="os-label" id="os-problem">O que acontece no seu negócio?</div>
+<div class="os-pains" role="group" aria-labelledby="os-problem"></div>
+<div class="os-system"><label class="os-label" for="os-source">Onde você acompanha as vendas hoje?</label>
+<div class="os-select"><select id="os-source"><option>CRM ou sistema de gestão</option><option>Planilha</option><option>Só WhatsApp e ligações</option></select></div>
+<div class="os-context"></div></div></div>
+<div class="os-panel" id="os-engine">
+<div class="os-top"><div class="os-brand"><img loading="lazy" width="374" height="498" alt="" src="assets/dakza-k.webp">DAKZA OS</div>
+<button class="switch" type="button" role="switch" aria-label="Ligar DAKZA OS na simulação" aria-checked="false"><span>Ligar agora</span><i></i></button></div>
+<div class="os-window" aria-live="polite" aria-atomic="true"></div>
+<div class="os-hint">O que você quer automatizar?</div>
+<div class="os-tools" role="group" aria-label="Automações da simulação"></div>
+<div class="os-note">Simulação com dados fictícios. Nenhuma mensagem é enviada.</div>
+</div></div>
+<details class="os-est"><summary>Quanto tempo minha equipe pode ganhar?</summary>
+<div class="os-fields">
+<label>Pessoas na equipe<input type="number" min="1" max="999" value="4" step="1"></label>
+<label>Contatos por pessoa ao dia<input type="number" min="1" max="999" value="15" step="1"></label>
+<label>Minutos poupados por contato<input type="number" min="1" max="60" value="3" step="1"></label>
+<output aria-live="polite"></output></div>
+<div class="os-context">Ajuste os valores para estimar o tempo disponível em cinco dias de trabalho. Os minutos poupados são uma hipótese sua e dependem das tarefas automatizadas.</div></details>
+<div class="os-foot"><div><h3>Seu time decide. A IA executa.</h3><div class="os-benefit"></div></div>
+<a class="talk-os" target="_blank" rel="noopener noreferrer">Quero a assessoria da Dakza <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></details><div class="steps">
+<h3>Do diagnóstico à primeira automação</h3>
+<div class="stepgrid">
+<div><svg viewBox="0 0 170 110" aria-hidden="true"><defs>
+<linearGradient id="ice" x2=".85" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#cfe6ff"/><stop offset="1" stop-color="#8bb0fb"/></linearGradient>
+<linearGradient id="azure" x2=".5" y2="1"><stop stop-color="#c3efff"/><stop offset=".45" stop-color="#428aff"/><stop offset="1" stop-color="#0039d1"/></linearGradient></defs>
+<g transform="rotate(-13 70 60)"><rect x="26" y="15" width="83" height="75" rx="12" fill="#6797ed"/><rect x="26" y="11" width="83" height="75" rx="12" fill="url(#ice)"/><path d="M40 28h36M40 39h26M42 71V60m13 11V51m13 20V57" stroke="#679ff9" stroke-width="6"/></g>
+<path d="M113 66l24 25" stroke="#123ab9" stroke-width="16"/><path d="M113 63l24 25" stroke="#4288ff" stroke-width="13"/><circle cx="98" cy="50" r="25" fill="#c4ecff" fill-opacity=".6" stroke="url(#azure)" stroke-width="10"/><path d="M84 48q2-11 13-12" stroke="white" stroke-width="5"/></svg>
+<b>01 · Encontramos o gargalo</b>Quais propostas ficaram sem retorno?</div>
+<div><svg viewBox="0 0 170 110" aria-hidden="true"><g transform="rotate(-9 85 55)"><path d="M7 53h150" stroke="url(#ice)" stroke-width="12"/><rect x="68" y="40" width="36" height="35" fill="white"/><rect x="20" y="26" width="50" height="60" rx="19" fill="url(#azure)"/><ellipse cx="65" cy="56" rx="10" ry="29" fill="url(#ice)"/><path d="M68 46h15M68 66h15" stroke="#5284df" stroke-width="9"/><rect x="101" y="26" width="49" height="60" rx="19" fill="url(#azure)"/><ellipse cx="105" cy="56" rx="11" ry="29" fill="#164ed4" stroke="#97d3ff" stroke-width="4"/><path d="M105 45v2m0 18v2" stroke="#052468" stroke-width="7"/></g></svg>
+<b>02 · Integramos seus dados</b>A IA confere os pedidos no ERP, na planilha ou no seu controle atual.</div>
+<div><svg viewBox="0 0 170 110" aria-hidden="true"><g transform="rotate(-8 75 53)"><path d="M46 13h55q22 0 22 22v23q0 20-20 20H63L39 96V77Q23 74 23 57V35q0-22 23-22" fill="url(#azure)"/><path d="M49 46h.1M72 46h.1M95 46h.1" stroke="white" stroke-width="12"/></g><circle cx="121" cy="72" r="26" fill="url(#azure)" stroke="#d7eaff" stroke-width="3"/><path d="m109 72 8 8 16-17" stroke="white" stroke-width="6"/></svg>
+<b>03 · Automatizamos o retorno</b>O DakzaGO retoma as propostas em aberto em nome do vendedor.</div>
+</div><a href="#tripe">Fazer meu diagnóstico gratuito →</a>
+</div>
+</div></section>
 
-<section id="dakza-os" style="margin: 0 12px; border-radius: clamp(28px, 3.400vw, 48px); background: #FFFFFF; scroll-margin-top: 84px">
-<div style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 5.500vw, 80px) clamp(14px, 2vw, 24px); display: flex; flex-direction: column; gap: 26px">
-<h2 style="margin: 0 auto; max-width: 900px; text-align: center; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(33px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.02em; color: #05308C; text-wrap: balance">Ligue o DAKZA OS. <span class="marca">Sobra tempo para vender</span></h2>
-<div class="noite" style="color: #FFFFFF; border-radius: 32px; padding: clamp(20px, 2.600vw, 32px); display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px">
-<div style="display: flex; align-items: center; gap: 20px">
-<button type="button" role="switch" aria-checked="{{todos}}" aria-label="Ligar todo o DAKZA OS" onClick="{{ligaTudo}}" class="{{chama}}" style="flex: none; position: relative; width: 116px; height: 62px; border: 0; border-radius: 999px; cursor: pointer; background: {{sw.bg}}; box-shadow: inset 0 5px 12px rgba(1,16,52,.45); transition: background .3s"><span style="position: absolute; top: 6px; left: 6px; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #FFFFFF, #E9E0D2 62%, #B9AB94); box-shadow: 0 6px 12px rgba(1,16,52,.45); transform: translateX({{sw.x}}); transition: transform .3s"></span></button>
-<strong style="font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.15">{{sw.t}}</strong>
+<div id="df-end" data-livre>
+ <div id="diferencial" role="region" aria-labelledby="df-title">
+  <div class="df-marquee">
+   <div class="df-strip"><div class="df-roll"><div><span>Resposta na hora, até de madrugada</span><span>Cliente chegando por vários caminhos</span><span>Equipe acompanhada de perto</span><span>Seus números em uma tela só</span><span>Mensagem de retorno no dia certo</span><span>Ninguém esquecido na conversa</span></div><div aria-hidden="true"><span>Resposta na hora, até de madrugada</span><span>Cliente chegando por vários caminhos</span><span>Equipe acompanhada de perto</span><span>Seus números em uma tela só</span><span>Mensagem de retorno no dia certo</span><span>Ninguém esquecido na conversa</span></div></div></div>
+   <button class="df-control" type="button" data-ribbon aria-label="Pausar faixa de benefícios"><span class="df-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></span><span class="df-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg></span></button>
+  </div>
+  <div class="df-wrap df-method">
+   <h2 id="df-title">Tecnologia sozinha não resolve. <span>A gente entra junto.</span></h2>
+   <ol class="df-journey">
+    <li><span aria-hidden="true">1</span><div><h3>Entramos</h3><p>Com quem atende, vende e decide.</p></div></li>
+    <li><span aria-hidden="true">2</span><div><h3>Organizamos</h3><p>Todo contato com dono e próximo passo.</p></div></li>
+    <li><span aria-hidden="true">3</span><div><h3>Automatizamos</h3><p>A IA faz o repetido e separa os quentes.</p></div></li>
+    <li><span aria-hidden="true">4</span><div><h3>Ficamos</h3><p>Números na mesa e ajuste com a equipe.</p></div></li>
+   </ol>
+   <div class="df-areas">
+    <div><img loading="lazy" width="340" height="388" alt="" src="assets/solucoes/area-aquisicao.webp"><div><h3>Aquisição</h3><p>Clientes chegando por vários canais.</p></div></div>
+    <div><img loading="lazy" width="388" height="326" alt="" src="assets/solucoes/area-relacionamento.webp"><div><h3>Relacionamento</h3><p>IA que atende na hora e ajuda a fechar.</p></div></div>
+    <div><img loading="lazy" width="388" height="373" alt="" src="assets/solucoes/area-conversao.webp"><div><h3>Conversão e performance</h3><p>Equipe rendendo mais já nos primeiros meses.</p></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="df-wrap">
+  <div id="resultado" role="region" aria-roledescription="carrossel" aria-labelledby="df-results">
+   <div class="df-result-top">
+    <h2 id="df-results">Resultados</h2>
+    <div class="df-controls">
+     <span class="df-count" aria-hidden="true"></span>
+     <button type="button" class="df-control" data-prev aria-label="Caso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button type="button" class="df-control" data-toggle aria-label="Pausar resultados"><span class="df-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></span><span class="df-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg></span></button>
+     <button type="button" class="df-control" data-next aria-label="Próximo caso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <div class="df-stage" aria-live="off" aria-atomic="true"></div>
+   <div class="df-controls-bottom">
+    <a href="#contato" data-want>Quero um resultado assim <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-arrow"/></svg></a>
+    <div class="df-positions" role="group" aria-label="Ver resultado de outro cliente"></div>
+   </div>
+  </div>
+ </div>
+ <div id="contato" class="df-wrap" role="region" aria-labelledby="df-msg-title">
+  <div class="df-call">
+   <h2 id="df-msg-title">Sua mensagem já está pronta. <span>É só mandar.</span></h2>
+   <p>Você fala diretamente com a equipe da Dakza, sem burocracia e sem demora.</p>
+  </div>
+  <div class="df-preview">
+   <div class="df-preview-top">
+    <div class="df-avatar"><img loading="lazy" width="374" height="498" src="assets/dakza-k.webp" alt=""></div>
+    <div><b>Equipe Dakza</b><small>WhatsApp · (54) 99635-7707</small></div>
+    <button class="df-edit" type="button" aria-controls="mensagem-dakza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M4 15 16 3a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L9 20l-6 1z"/></svg>Editar</button>
+   </div>
+   <div class="df-bubble">
+    <textarea id="mensagem-dakza" aria-label="Mensagem para a equipe Dakza" aria-describedby="df-why" rows="4" spellcheck="true"></textarea>
+   </div>
+   <div class="df-cue" id="df-why" role="status"></div>
+   <button class="df-rebuild" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-reset"/></svg> Atualizar com minhas escolhas</button>
+  </div>
+  <div class="df-send">
+   <a id="enviar-dakza" target="_blank" rel="noopener noreferrer" href="https://wa.me/5554996357707"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-whats"/></svg> Enviar pelo WhatsApp</a>
+   <a id="refazer-dakza" href="#tripe"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-reset"/></svg> <span>Fazer o diagnóstico</span></a>
+   <small>O WhatsApp abre com este texto. Você confirma o envio por lá.</small>
+  </div>
+ </div>
 </div>
-<p aria-live="polite" style="margin: 0; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(25px, 2.800vw, 38px); line-height: 1.1">{{ganho}}</p>
-</div>
-<div class="dia" style="display: flex; height: 64px; border-radius: 18px; overflow: hidden; background: #0066FF; font-weight: 800; line-height: 1.15">
-<div style="flex: none; width: {{dia.a}}; background: #CDBFA6; color: #0B1F4D; display: flex; align-items: center; padding: 0 14px; box-sizing: border-box; transition: width .5s"><span>{{dia.ah}}</span></div>
-<div style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; text-align: right; padding: 0 14px"><span>{{dia.bh}}</span></div>
-</div>
-<div style="display: flex; align-items: center; gap: 16px"><label for="equipe" style="line-height: 1.3">Sua equipe: <strong>{{eqT}}</strong></label><input id="equipe" type="range" min="1" max="30" value="{{eq}}" onChange="{{mudaEq}}" onInput="{{mudaEq}}" style="flex: 0 1 220px; min-width: 0; height: 44px; accent-color: #A9C8FF"></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
-<div class="grps" style="flex: 1.100 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<sc-for list="{{grupos}}" as="g"><div class="grp" style="background: #F7F2EB; border-radius: 26px; padding: 16px 10px 10px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; text-align: center; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 20px; color: #05308C">{{g.n}}</h3>
-<sc-for list="{{g.r}}" as="r"><button type="button" role="switch" aria-checked="{{r.on}}" onClick="{{r.t}}" class="tile" style="flex: 1; min-height: 116px; font: inherit; font-weight: 800; line-height: 1.18; cursor: pointer; border-radius: 20px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 2px solid {{r.bd}}; background: {{r.bg}}; color: {{r.cor}}; transition: background .3s"><span aria-hidden="true" style="flex: none; position: relative; display: block; width: 52px; height: 30px; border-radius: 999px; background: {{r.c}}; transition: background .25s"><span style="position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: {{r.k}}; transform: translateX({{r.x}}); transition: transform .25s"></span></span>{{r.n}}</button></sc-for></div></sc-for>
-</div>
-<div class="noite janela" style="flex: 1 1 420px; min-width: 0; box-sizing: border-box; border-radius: 32px; padding: clamp(14px, 2.200vw, 28px); display: flex; align-items: center; justify-content: center; overflow: hidden">
-<div style="width: 100%; background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: {{jn.sh}}; transition: box-shadow .4s">
-<div style="background: #F0E8DD; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 700; color: #05308C"><span>{{jn.n}}</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{jn.dot}}"></span>{{jn.e}}</span></div>
-<div style="padding: 22px clamp(16px, 2.200vw, 24px) 24px; min-height: 352px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; line-height: 1.35">
-<sc-for list="{{jn.cenas}}" as="z"><sc-if value="{{z.v}}">
-<sc-for list="{{z.chat}}" as="m"><div class="sobe" style="align-self: {{m.lado}}; max-width: 84%; background: {{m.bg}}; color: {{m.c}}; border-radius: {{m.r}}; padding: 11px 15px; animation-delay: {{m.at}}">{{m.t}} <span style="font-size: 14px; white-space: nowrap">{{m.h}}</span></div></sc-for>
-<sc-for list="{{z.lista}}" as="m"><div class="sobe" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid #D5DDF0; border-radius: 14px; padding: 11px 15px; animation-delay: {{m.at}}"><span><strong style="display: block">{{m.t}}</strong><span style="font-size: 15px; color: #4A5B84">{{m.s}}</span></span><span style="flex: none; font-size: {{m.fs}}; font-weight: 800; color: {{m.c}}; background: {{m.bg}}; border-radius: 999px; padding: 5px 13px">{{m.g}}</span></div></sc-for>
-</sc-if></sc-for>
-<strong style="margin-top: auto; border-radius: 16px; padding: 14px 18px; background: {{jn.bg}}; color: {{jn.c}}">{{jn.at}}</strong>
-</div></div></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px"><span style="font-size: 15px; color: #4A5B84">Simulação com tempos de exemplo</span><a href="{{osWa}}" target="_blank" rel="noopener" class="cta" style="background: #0066FF; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 16px 28px; border-radius: 999px">Quero o DAKZA OS na minha equipe</a></div>
-</div>
-</section>
-
-<div class="logos" aria-hidden="true" style="color: #FFFFFF; padding: 30px 0">
-<div class="trilho" style="animation-duration: 60s; font-family: Outfit, 'Century Gothic', sans-serif; font-size: 22px">
-<sc-for list="{{faixa}}" as="f"><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">{{f}}<span style="width: 10px; height: 10px; border-radius: 50%; background: #A9C8FF"></span></span></sc-for>
-</div>
-</div>
-
-<section id="diferencial" style="color: #FFFFFF; scroll-margin-top: 84px">
-<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 6.500vw, 96px) 24px 0; display: flex; flex-direction: column; gap: 34px">
-<h2 style="margin: 0 auto; max-width: 960px; text-align: center; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(36px, 5vw, 68px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance">Tecnologia sozinha não resolve. <span class="luz">A gente entra junto.</span></h2>
-<ol class="metodo" style="list-style: none; margin: 0; padding: 0"><sc-for list="{{metodo}}" as="p"><li style="position: relative; display: flex; flex-direction: column; gap: 10px"><span style="position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #0066FF; border: 1px solid #A9C8FF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 25px">{{p.k}}</span><strong style="font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 27px; line-height: 1.1">{{p.n}}</strong><span style="font-size: 18px; line-height: 1.4; color: #DCE7FF">{{p.t}}</span></li></sc-for></ol>
-</div>
-</section>
-
-<section aria-label="As três alavancas" style="color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 44px 24px clamp(56px, 6.500vw, 96px); display: flex; flex-direction: column; gap: 24px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
-<div class="vidro" style="border-radius: 28px; padding: 24px 26px; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; row-gap: 4px; align-content: center">
-<img loading="lazy" src="assets/3d-ima.webp" alt="" class="flutua" style="grid-row: span 2; align-self: center; width: 104px; height: 104px; object-fit: contain">
-<h3 style="margin: 0; align-self: end; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 25px; line-height: 1.1">Aquisição</h3>
-<p style="margin: 0; line-height: 1.35; color: #DCE7FF">Clientes chegando por vários canais.</p>
-</div>
-<div class="vidro" style="border-radius: 28px; padding: 24px 26px; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; row-gap: 4px; align-content: center">
-<img loading="lazy" src="assets/3d-chat.webp" alt="" class="flutua" style="grid-row: span 2; align-self: center; width: 104px; height: 104px; object-fit: contain; animation-delay: -1.600s">
-<h3 style="margin: 0; align-self: end; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 25px; line-height: 1.1">Relacionamento</h3>
-<p style="margin: 0; line-height: 1.35; color: #DCE7FF">IA que atende na hora e ajuda a fechar.</p>
-</div>
-<div class="vidro" style="border-radius: 28px; padding: 24px 26px; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; row-gap: 4px; align-content: center">
-<img loading="lazy" src="assets/3d-barras.webp" alt="" class="flutua" style="grid-row: span 2; align-self: center; width: 104px; height: 104px; object-fit: contain; animation-delay: -3.200s">
-<h3 style="margin: 0; align-self: end; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: 25px; line-height: 1.1">Conversão e performance</h3>
-<p style="margin: 0; line-height: 1.35; color: #DCE7FF">Equipe rendendo mais já nos primeiros meses.</p>
-</div>
-</div>
-
-<div id="resultado" style="margin-top: 36px; scroll-margin-top: 84px; border-radius: 32px; padding: clamp(28px, 4.500vw, 64px); background: linear-gradient(160deg, #0A46C4, #042870 70%); border: 1px solid #6EA4FF; box-shadow: 0 0 90px -10px rgba(0,102,255,.95); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<div style="align-self: flex-start; background: #FFFFFF; border-radius: 16px; padding: 14px 18px"><img loading="lazy" src="assets/clientes/beltubo.webp" width="461" height="190" alt="Beltubo materiais hidráulicos" style="display: block; width: 132px; height: auto"></div>
-<h2 style="margin: 0; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(42px, 5.600vw, 80px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap">R$ 2.019.216</h2>
-<p style="margin: 0; font-size: 20px; max-width: 480px; color: #E6EEFF">em vendas registradas em 3 meses</p>
-<a href="{{waB}}" target="_blank" rel="noopener" style="align-self: flex-start; background: #FFFFFF; color: #05308C; text-decoration: none; font-weight: 800; padding: 16px 28px; border-radius: 999px">Quero um resultado assim</a>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<sc-for list="{{funil}}" as="f">
-<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="font-size: 18px">{{f.n}}</span><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 32px; line-height: 1">{{f.v}}</span></div><div style="height: 18px; border-radius: 9px; background: #031F5C"><div style="height: 18px; border-radius: 9px; width: {{f.w}}; background: linear-gradient(90deg, #0066FF, #A9C8FF)"></div></div></div>
-</sc-for>
-</div>
-</div>
-</div>
-</section>
-
-<section id="contato" style="margin: 0 12px; border-radius: clamp(28px, 3.400vw, 48px); background: #F0E8DD; scroll-margin-top: 84px">
-<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 6.500vw, 96px) 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<h2 style="margin: 0; font-family: Outfit, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(33px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.02em; color: #05308C; text-wrap: balance">Sua mensagem já está pronta. <span class="marca">É só mandar.</span></h2>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="{{wa}}" target="_blank" rel="noopener" class="cta" style="background: #0059E0; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 17px 30px; border-radius: 999px">Enviar pelo WhatsApp</a>
-<a href="#tripe" style="font-weight: 800; padding: 16px 8px">Fazer o diagnóstico</a>
-</div>
-</div>
-<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border-radius: 8px 32px 32px 32px; padding: 26px 30px; box-sizing: border-box; font-size: 18px; line-height: 1.5; white-space: pre-line; max-height: 440px; overflow-y: auto; box-shadow: 0 34px 60px -40px rgba(5,48,140,.7)" tabindex="0" role="group" aria-label="Mensagem pronta">{{waTxt}}</div>
-</div>
-</section>
 
 </main>
 
-<footer style="margin: 12px 12px 0; border-radius: clamp(28px, 3.400vw, 48px); background: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; font-size: 16px">
-<img src="assets/dakza-logo-azul.png" alt="dakza." width="900" height="233" style="display: block; width: 146px; height: auto">
-<a href="https://wa.me/5554996357707" target="_blank" rel="noopener">WhatsApp: (54) 99635-7707</a>
-<a href="mailto:contato@dakza.com.br">contato@dakza.com.br</a>
-<a href="politica-de-privacidade.html">Política de Privacidade</a>
-<a href="termos-de-uso.html">Termos de Uso</a>
-<button type="button" class="ck" onClick="{{verCookies}}">Cookies</button>
-</div>
-</footer>
+<footer id="rodape" data-livre>
+  <div class="df-wrap df-footer-inner">
+   <a class="df-footlogo" href="#inicio"><img loading="lazy" alt="Dakza · Início" width="152" height="39" src="assets/dakza-logo-azul.png"></a>
+   <div class="df-contacts">
+    <a href="https://wa.me/5554996357707" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-whats"/></svg> (54) 99635-7707</a>
+    <a href="mailto:contato@dakza.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>contato@dakza.com.br</a>
+   </div>
+   <div class="df-legal">
+    <a href="politica-de-privacidade.html">Política de Privacidade</a>
+    <a href="termos-de-uso.html">Termos de Uso</a>
+    <button type="button" class="ck">Cookies</button>
+   </div>
+   <a class="df-up" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+ </footer>
 <sc-if value="{{aviso}}"><div class="{{avisoCls}}" role="region" aria-label="Aviso de cookies"><p>Usamos cookies para medir as visitas e melhorar o site. <a href="politica-de-privacidade.html">Política de Privacidade</a></p><div><button type="button" onClick="{{recusa}}">Recusar</button><button type="button" onClick="{{aceita}}">Aceitar</button></div></div></sc-if>
 <a href="{{wa}}" target="_blank" rel="noopener" class="{{fixoCls}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M8.500 11.500H8.600M12 11.500H12.100M15.500 11.500H15.600" stroke="#FFFFFF" stroke-width="2.400" stroke-linecap="round"></path></svg>{{fixo}}</a>
 </div>
@@ -222,6 +492,7 @@
 </dialog>
 <script src="motor.js"></script>
 <script src="site.js"></script>
+<script src="solucoes.js"></script>
 <script src="diagnostico.js"></script>
 </body>
 </html>
