@@ -20,7 +20,7 @@ const LOGOS = [
   ['clientes/anhanguera.webp', 'Anhanguera', 82], ['clientes/bestlaser.webp', 'Bestlaser', 70],
   ['clientes/extrafarma.webp', 'Extrafarma', 124], ['clientes/rba.webp', 'RBA', 124],
   ['clientes/hospital-porto-dias.webp', 'Hospital Porto Dias', 62], ['clientes/y-yamada.webp', 'Y.Yamada', 142],
-  ['clientes/turvica.webp', 'Turvicam', 118], ['clientes/ceop.webp', 'CEOP', 124],
+  ['clientes/turvica.webp', 'Turvicam', 118], ['clientes/ceop.webp', 'CEOP', 124], ['clientes/max-domini.webp', 'Max Domini', 116],
   ['clientes/personale.webp', 'Personale', 140], ['clientes/beltubo.webp', 'Beltubo', 128],
   ['clientes/marcelino.webp', 'Marcelino', 146], ['clientes/mark-mee.webp', 'Mark.mee', 146],
   ['clientes/jm-pneus.webp', 'JM Pneus', 112], ['clientes/fcat.webp', 'FCAT', 122],
