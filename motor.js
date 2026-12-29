@@ -1,5 +1,6 @@
 // Motor mínimo de template, sem dependências.
 // {{a.b}} mostra um valor; <sc-for list as> repete; <sc-if value> mostra ou esconde.
+// :href e :src recebem {{valor}}; sem os dois-pontos, o Google lê {{valor}} como endereço de página.
 // data-livre: o motor desenha uma vez e não mexe mais dentro do elemento.
 // Cada setState() redesenha só o que mudou, então animações e foco são preservados.
 class Pagina {
@@ -26,7 +27,7 @@ function criar(de, para, c, chave) {
     for (const a of n.attributes) {
       const m = so.exec(a.value);
       if (a.name.startsWith('on') && m) e[a.name] = ler(c, m[1]);
-      else e.setAttribute(a.name, texto(a.value, c));
+      else e.setAttribute(a.name.replace(':', ''), texto(a.value, c));
     }
     criar(n, e, c, k); para.append(e);
   });

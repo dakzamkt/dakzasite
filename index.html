@@ -40,7 +40,7 @@
 <header class="{{topoCls}}"><div class="barra">
 <a href="#inicio"><picture><source media="(max-width:349px)" srcset="assets/dakza-logo-azul.png" width="900" height="233"><img class="logo" src="assets/dakza-logo-topo.webp" alt="dakza. Posicionamento, Fidelização, Vendas" width="1360" height="235"></picture></a>
 <nav id="menu" class="{{menuCls}}" aria-label="Navegação principal"><a href="#tripe">Diagnóstico</a><a href="#solucoes">Soluções com DAKZA OS</a><a href="#resultado">Resultados</a></nav>
-<a class="btn" href="{{wa}}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-5A9.4 9.4 0 1 1 8 19.8Z"></path><path stroke="none" fill="currentColor" d="M8.1 6.8c-.6 0-1.5 1.1-1.5 2.4 0 2.6 4.1 7.6 8.4 7.6 1.3 0 2.5-1 2.5-2.3 0-.4-2.6-1.6-2.9-1.6-.4 0-1 1.3-1.5 1.3-.9 0-3.7-2.4-3.7-3.3 0-.4 1-1 1-1.5 0-.2-.9-2.6-1.3-2.6Z"></path></svg><span class="zap">Falar no WhatsApp</span></a>
+<a class="btn" :href="{{wa}}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-5A9.4 9.4 0 1 1 8 19.8Z"></path><path stroke="none" fill="currentColor" d="M8.1 6.8c-.6 0-1.5 1.1-1.5 2.4 0 2.6 4.1 7.6 8.4 7.6 1.3 0 2.5-1 2.5-2.3 0-.4-2.6-1.6-2.9-1.6-.4 0-1 1.3-1.5 1.3-.9 0-3.7-2.4-3.7-3.3 0-.4 1-1 1-1.5 0-.2-.9-2.6-1.3-2.6Z"></path></svg><span class="zap">Falar no WhatsApp</span></a>
 <button type="button" class="menu" aria-controls="menu" aria-label="Menu" aria-expanded="{{menuOn}}" onClick="{{abreMenu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{menuIc}}"></path></svg></button>
 </div></header>
 
@@ -49,12 +49,12 @@
 <div class="copy"><h1>Não somos agência.<br><span>Somos parte da sua operação de crescimento.</span></h1><p>Método, Processo e IA trabalhando com a sua equipe para vender mais.</p>
 <div class="actions"><a class="btn primary" href="#tripe">Descubra os gargalos do seu negócio<small>Faça um Diagnóstico agora.</small></a><a class="secondary" href="#diferencial">Conheça a DAKZA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
 <div class="stage">
-<div class="scene" aria-hidden="true"><div class="photos"><sc-for list="{{cenas}}" as="c"><sc-if value="{{c.tem}}"><img src="{{c.src}}" alt="" class="{{c.cls}}" style="{{c.st}}"></sc-if></sc-for></div></div>
+<div class="scene" aria-hidden="true"><div class="photos"><sc-for list="{{cenas}}" as="c"><sc-if value="{{c.tem}}"><img :src="{{c.src}}" alt="" class="{{c.cls}}" style="{{c.st}}"></sc-if></sc-for></div></div>
 <div class="cards"><sc-for list="{{cenas}}" as="c"><sc-if value="{{c.on}}"><sc-for list="{{c.chips}}" as="k"><a href="#tripe" class="card {{k.cls}}" title="Faça o diagnóstico" onClick="{{c.leva}}" style="--i: {{k.n}}"><span class="float"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="{{k.i}}"></path></svg><span>{{k.t}}<span class="response">Acontece aqui</span></span></span></a></sc-for></sc-if></sc-for></div>
 </div>
 <div class="picker" role="group" aria-label="Segmentos">
-<button type="button" class="current" aria-expanded="{{lista}}" aria-controls="segmentos" onClick="{{abreLista}}"><sc-for list="{{cenas}}" as="t"><sc-if value="{{t.mini}}"><img class="thumb" src="{{t.src}}" alt="" style="{{t.stm}}"></sc-if></sc-for><span><small>Explore por segmento</small><strong>{{seg}}</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button>
-<div id="segmentos"><sc-if value="{{lista}}"><div class="tabs"><h2>Setores em que somos especialistas</h2><sc-for list="{{cenas}}" as="t"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.go}}"><img class="thumb" src="{{t.src}}" alt="" style="{{t.stm}}">{{t.r}}</button></sc-for></div></sc-if></div>
+<button type="button" class="current" aria-expanded="{{lista}}" aria-controls="segmentos" onClick="{{abreLista}}"><sc-for list="{{cenas}}" as="t"><sc-if value="{{t.mini}}"><img class="thumb" :src="{{t.src}}" alt="" style="{{t.stm}}"></sc-if></sc-for><span><small>Explore por segmento</small><strong>{{seg}}</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button>
+<div id="segmentos"><sc-if value="{{lista}}"><div class="tabs"><h2>Setores em que somos especialistas</h2><sc-for list="{{cenas}}" as="t"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.go}}"><img class="thumb" :src="{{t.src}}" alt="" style="{{t.stm}}">{{t.r}}</button></sc-for></div></sc-if></div>
 <div class="controls"><button type="button" aria-label="Segmento anterior" onClick="{{segAntes}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><button type="button" class="pause" aria-label="{{pausaTxt}}" onClick="{{pausar}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{pausaIc}}" style="{{pausaSt}}"></path></svg></button><button type="button" aria-label="Próximo segmento" onClick="{{segDepois}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div>
 </div>
 <svg class="filtro" width="0" height="0" aria-hidden="true"><defs><filter id="sharp" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.22 0 -0.22 1.88 -0.22 0 -0.22 0" divisor="1" preserveAlpha="true"></feConvolveMatrix></filter></defs></svg>
@@ -62,7 +62,7 @@
 
 <section id="clientes" aria-labelledby="clientestitulo">
 <h2 id="clientestitulo">Clientes atendidos</h2><button type="button" aria-controls="marcas" aria-label="{{cliTxt}}" onClick="{{cliPausa}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{cliIc}}" stroke-width="2.6"></path></svg></button>
-<div class="rail" id="marcas" tabindex="0" role="group" aria-label="Logomarcas de clientes da Dakza"><div class="line"><sc-for list="{{faixas}}" as="f"><ul aria-hidden="{{f.copia}}"><sc-for list="{{f.l}}" as="l"><li><img loading="{{carga}}" src="{{l.src}}" alt="{{l.nome}}" title="{{l.nome}}" style="--width:{{l.w}}"></li></sc-for></ul></sc-for></div></div>
+<div class="rail" id="marcas" tabindex="0" role="group" aria-label="Logomarcas de clientes da Dakza"><div class="line"><sc-for list="{{faixas}}" as="f"><ul aria-hidden="{{f.copia}}"><sc-for list="{{f.l}}" as="l"><li><img loading="{{carga}}" :src="{{l.src}}" alt="{{l.nome}}" title="{{l.nome}}" style="--width:{{l.w}}"></li></sc-for></ul></sc-for></div></div>
 </section>
 
 <section id="tripe" data-livre aria-labelledby="tripetitulo">
@@ -478,7 +478,7 @@
   </div>
  </footer>
 <sc-if value="{{aviso}}"><div class="{{avisoCls}}" role="region" aria-label="Aviso de cookies"><p>Usamos cookies para medir as visitas e melhorar o site. <a href="politica-de-privacidade.html">Política de Privacidade</a></p><div><button type="button" onClick="{{recusa}}">Recusar</button><button type="button" onClick="{{aceita}}">Aceitar</button></div></div></sc-if>
-<a href="{{wa}}" target="_blank" rel="noopener" class="{{fixoCls}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M8.500 11.500H8.600M12 11.500H12.100M15.500 11.500H15.600" stroke="#FFFFFF" stroke-width="2.400" stroke-linecap="round"></path></svg>{{fixo}}</a>
+<a :href="{{wa}}" target="_blank" rel="noopener" class="{{fixoCls}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M8.500 11.500H8.600M12 11.500H12.100M15.500 11.500H15.600" stroke="#FFFFFF" stroke-width="2.400" stroke-linecap="round"></path></svg>{{fixo}}</a>
 </div>
 </template>
 <dialog id="offer" aria-labelledby="offerTitle" aria-describedby="offerDesc">
