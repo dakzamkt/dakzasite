@@ -70,9 +70,8 @@
 .os-foot{margin-top:35px;padding:26px 0 0;border-top:1px solid #dce6f4}
 #solucoes .os-foot h3{font-size:clamp(22px,2vw,32px);margin-bottom:7px}
 .os-benefit{font-size:15px;color:#4a6285;max-width:67ch}
-#solucoes .talk-os,#tripe .see-os{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 24px;background:#0657ed;color:#fff;border-radius:99px;font-weight:800;font-size:15px;white-space:nowrap}
+#solucoes .talk-os{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 24px;background:#0657ed;color:#fff;border-radius:99px;font-weight:800;font-size:15px;white-space:nowrap}
 #solucoes .talk-os:hover{background:#073ba7}
-#tripe .see-os{margin:12px 0;color:#0746be;background:#edf4ff;font-size:14px;white-space:normal;text-align:center}
 .os-change .os-bubble,.os-change .os-row{animation:osappear .3s both}
 .os-change .os-bubble:nth-child(2){animation-delay:.18s}
 .os-change .os-bubble:nth-child(3){animation-delay:.35s}
