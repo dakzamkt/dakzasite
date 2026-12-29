@@ -312,7 +312,7 @@ quiz.classList.toggle('andando',n>0)
 if(n===10&&!perguntou){diz(null);arruma();pergunta(key);return}
 if(n===10){result();const r=qa.getBoundingClientRect();const baixa=!celular.matches&&quiz.offsetHeight>innerHeight-73;if(celular.matches||baixa||r.bottom>innerHeight&&r.top>innerHeight*.32)quiz.scrollIntoView({block:baixa?'end':'start',behavior:reduce?'instant':'smooth'});if(key)qa.querySelector('h3').focus({preventScroll:true});return}
 qa.className='qa';site.setState({diag:null})
-qa.innerHTML='<div class="qrow"><span>'+(n===9?'Quem cuida da loja':'Cliente')+' <b>'+String(n+1).padStart(2,'0')+'</b> de 10 · '+names[Math.floor(n/3)]+'</span>'+(n?'<button class="back">← Voltar</button>':'')+'</div><h3 tabindex="-1">'+questions[n][0]+'</h3><div class="toque">'+seta+'Toque na sua resposta</div><div class="opts">'+choices.map(t=>'<button class="opt">'+t+'</button>').join('')+'</div>'
+qa.innerHTML='<div class="qrow"><span>Diagnóstico: <b>'+String(n+1).padStart(2,'0')+'</b> de 10<span class="pilar"> · '+names[Math.floor(n/3)]+'</span></span>'+(n?'<button class="back">← Voltar</button>':'')+'</div>'+barra(n)+'<h3 tabindex="-1">'+questions[n][0]+'</h3><div class="toque">'+seta+'Toque na sua resposta</div><div class="opts">'+choices.map(t=>'<button class="opt">'+t+'</button>').join('')+'</div>'
 diz(n,'“'+falas[n]+'”');arruma()
 if(key)qa.querySelector('h3').focus({preventScroll:true})
 qa.querySelectorAll('.opt').forEach((b,i)=>b.onclick=e=>{
@@ -322,11 +322,12 @@ setTimeout(()=>{answers.push(i);render(e.detail===0)},reduce?0:260)
 })
 if(n){qa.querySelector('.back').onclick=back;enquadra()}
 }
+const barra=n=>'<div class="passos" aria-hidden="true">'+questions.map((q,i)=>'<i class="'+(i<n?'feito':i===n?'agora':'')+'"></i>').join('')+'</div>'
 const seta='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>'
 function pergunta(key){
 trazPdf().catch(()=>{})
 qa.className='qa'
-qa.innerHTML='<div class="qrow"><span>Última etapa</span><button class="back">← Voltar</button></div><h3 tabindex="-1" id="nomeTitulo">Qual é o nome da sua empresa?</h3><form class="nome"><input type="text" name="empresa" maxlength="60" autocomplete="organization" enterkeyhint="done" aria-labelledby="nomeTitulo" aria-describedby="nomeNota"><button class="action">Ver meu diagnóstico</button><button type="button" class="pula">Continuar sem o nome</button></form><div class="note" id="nomeNota">O nome aparece no seu PDF e na mensagem do WhatsApp.</div>'
+qa.innerHTML='<div class="qrow"><span>Última etapa do diagnóstico</span><button class="back">← Voltar</button></div>'+barra(10)+'<h3 tabindex="-1" id="nomeTitulo">Qual é o nome da sua empresa?</h3><form class="nome"><input type="text" name="empresa" maxlength="60" autocomplete="organization" enterkeyhint="done" aria-labelledby="nomeTitulo" aria-describedby="nomeNota"><button class="action">Ver meu diagnóstico</button><button type="button" class="pula">Continuar sem o nome</button></form><div class="note" id="nomeNota">O nome aparece no seu PDF e na mensagem do WhatsApp.</div>'
 const campo=qa.querySelector('input'),segue=nome=>{empresa=nome.trim().replace(/\s+/g,' ');perguntou=true;mede('diagnostico_fim',{alertas:answers.filter(a=>a===0).length});render(key)}
 campo.value=empresa
 qa.querySelector('form').onsubmit=e=>{e.preventDefault();campo.blur();segue(campo.value)}
@@ -421,7 +422,7 @@ qa.className='qa result'
 // Com pouca gente (ou tela larga), as etiquetas ficam sobre as pessoas. Senão, viram uma lista.
 const solta=!!cena&&(celular.matches?ids.length<=4:true)
 qa.innerHTML=`
-<h3 tabindex="-1">${titulo}</h3>
+<div class="qrow pronto"><span>✓ Diagnóstico concluído</span></div>${barra(10)}<h3 tabindex="-1">${titulo}</h3>
 ${guia?'<div class="toque'+(solta?' sobe':'')+'">'+seta+guia+'</div>':''}
 ${ultimo!=null?'<div class="acao" role="status"><b>'+questions[ultimo][1]+'</b> '+questions[ultimo][2]+'</div>':''}<div class="lista"></div>
 <a class="action" href="${link(ids,tip)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8.2 8.2 0 1 1 8.3 19ZM9 9.5c.5 3 2.5 5 5.5 5.5"/></svg>Enviar meu diagnóstico no WhatsApp</a>
