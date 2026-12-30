@@ -854,7 +854,7 @@
 /* Resultados */
 #resultado{--g:clamp(30px,4vw,58px);color:white;padding:34px var(--g) 37px;background:radial-gradient(ellipse 85% 150% at 91% 103%,#0065bd99,transparent 76%),radial-gradient(ellipse 65% 140% at 0 0,#0d5bf4,#0a40ae 48%,transparent),#051e56;border-radius:32px;position:relative;isolation:isolate;overflow:hidden;box-shadow:0 23px 48px -28px #0b3c9b85}
 #resultado:before{content:"";z-index:-1;position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(120deg,#0003,#000);background:linear-gradient(90deg,#83bdff18 1px,transparent 1px) center/46px 46px,linear-gradient(#83bdff18 1px,transparent 1px) center/46px 46px}
-.df-result-top,.df-controls,.df-id,.df-rate,.df-controls-bottom,.df-bar-label{display:flex;align-items:center}
+.df-result-top,.df-controls,.df-id,.df-controls-bottom,.df-bar-label{display:flex;align-items:center}
 .df-result-top,.df-controls-bottom,.df-bar-label{justify-content:space-between;gap:14px}
 .df-result-top{padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid #c2d8ff40}
 :is(#df-end,#rodape) #df-results{font-size:clamp(31px,2.75vw,42px);letter-spacing:-.033em}
@@ -868,8 +868,8 @@
 @keyframes df-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .df-facts{align-self:center;min-width:0}
 .df-id{gap:15px;margin-bottom:22px}
-.df-company{width:132px;height:68px;border-radius:14px;background:white;padding:9px 11px}
-.df-company img{width:100%;height:100%;object-fit:contain;display:block}
+.df-company{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:16px;background:white;color:#0759e9}
+.df-company svg{width:36px;height:36px}
 :is(#df-end,#rodape) .df-id h3{font-size:23px;margin:0 0 2px}
 .df-id small{color:#d7e6ff;font-size:14px;font-weight:650}
 .df-simulated,.df-actual{display:inline-flex;align-items:center;gap:7px;font-weight:850;color:#a8ffed;font-size:13px}
@@ -879,9 +879,10 @@
 .df-period{font:500 clamp(17px,1.54vw,21px)/1.25 Outfit,sans-serif;letter-spacing:-.017em;color:#fff;text-wrap:pretty}
 :is(#df-end,#rodape) .df-facts p{max-width:51ch;font-size:15px;line-height:1.46;margin:14px 0 0;color:#d8e8ff}
 .df-chart{padding:26px 30px 28px;border-radius:23px;background:linear-gradient(126deg,#83ccff25,#e0f7ff0e);border:1px solid #b5dcff42;display:flex;flex-direction:column;justify-content:center;gap:22px}
-.df-rate{gap:16px;border-bottom:1px solid #c4e2ff40;padding-bottom:19px}
-.df-rate strong{color:#88f8e4;font:600 clamp(36px,3.2vw,48px)/1 Outfit;letter-spacing:-.038em}
-.df-rate span{font-size:15px;color:#f1f7ff;text-wrap:pretty;max-width:24ch}
+.df-antes{display:grid;gap:3px;padding:13px 16px;border-radius:14px;background:#011a4d9e;color:#d8e8ff;font-size:15px;line-height:1.4;position:relative}
+.df-antes b,.df-depois b{font:600 18px/1.2 Outfit,sans-serif;color:#fff}.df-depois b{color:#88f8e4;font-size:22px}
+.df-antes:after{content:"";position:absolute;left:24px;bottom:-15px;width:12px;height:12px;border:solid #88f8e4;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.df-depois{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;color:#d7e6ff}
 .df-bars{display:grid;gap:17px}
 .df-bar-label{font-size:14px;font-weight:650;line-height:1.2;margin-bottom:7px}
 .df-bar-label b{font:600 21px/1 Outfit,sans-serif}
@@ -969,8 +970,6 @@
  :is(#df-end,#rodape) .df-areas p{margin-inline:auto;text-wrap:balance}
  .df-chart{padding:19px}
  .df-stage article{gap:24px}
- .df-rate{align-items:flex-start;flex-direction:column;gap:6px}
- .df-rate span{font-size:14px}
  .df-preview{padding:19px}
  .df-avatar{width:39px;height:39px}
  .df-positions{width:calc((100% - 24px)/2)}
@@ -994,9 +993,6 @@
  .df-result-top{margin-bottom:18px;padding-bottom:16px}
  .df-id{margin-bottom:12px}
  .df-chart{padding:18px;gap:13px;align-self:end}
- .df-rate{flex-direction:row;gap:14px;align-items:center;padding-bottom:14px}
- .df-rate strong{font-size:33px}
- .df-rate span{font-size:13px}
  .df-bars{gap:12px}
  .df-bar-label{font-size:13px;margin-bottom:5px}
  .df-bar-label b{font-size:17px}
@@ -1023,7 +1019,9 @@
  .df-control{width:36px;height:36px}
  .df-count{display:none}
  .df-controls{gap:6px}
- .df-company{width:102px;height:54px;padding:7px 9px;border-radius:11px}
+ .df-company{width:54px;height:54px;border-radius:13px}
+ .df-stage article{align-content:start}
+ .df-company svg{width:31px;height:31px}
  .df-id{gap:11px}
  :is(#df-end,#rodape) .df-id h3{font-size:20px}
  .df-id small{font-size:13px}

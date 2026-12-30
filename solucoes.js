@@ -641,34 +641,41 @@ render()
  ribbon.onclick=()=>moveStrip(ribbon.dataset.paused!=='true')
  reduced.addEventListener('change',e=>moveStrip(e.matches))
 
- // Resultados. Os dados e a indicação de simulação vêm da mesma ficha.
+ // Resultados. Nenhum cliente é identificado: sem nome, logo, faturamento ou volume, só proporções (a cada 100).
+ // `antes` e `depois` mostram a progressão. No caso real, `antes` só entra com o dado que o cliente passar.
  const cases=[
-  {"client": "Beltubo", "image": "assets/clientes/beltubo.webp", "sector": "Materiais hidráulicos", "simulated": false, "amount": 2019216, "period": "em vendas registradas em 3 meses", "story": "", "stages": [["Contatos interessados", 1535], ["Orçamentos feitos", 1313], ["Vendas registradas", 1218]], "rate": "de conversão de contatos em vendas", "goal": "acompanhar a conversão de contatos em vendas"},
-  {"client": "JM Pneus", "image": "assets/clientes/jm-pneus.webp", "sector": "Pneus e serviços", "simulated": true, "amount": 164640, "period": "em orçamentos recuperados em 60 dias", "story": "A assessoria define com a equipe quando retomar cada proposta. O Dakza OS confere os pedidos no ERP e o DakzaGO faz o retorno em nome do vendedor.", "stages": [["Orçamentos parados", 420], ["Negociações retomadas", 248], ["Vendas recuperadas", 98]], "rate": "dos orçamentos parados viraram vendas", "goal": "recuperar orçamentos parados com follow-up automático"},
-  {"client": "Bestlaser", "image": "assets/clientes/bestlaser.webp", "sector": "Estética", "simulated": true, "amount": 138240, "period": "em vendas na reativação da base em 45 dias", "story": "A Dakza segmenta a base, a IA atende quem responde à campanha e o DakzaGO lembra cada cliente da avaliação agendada.", "stages": [["Clientes contatados", 840], ["Avaliações agendadas", 252], ["Pacotes vendidos", 96]], "rate": "de conversão da campanha em vendas", "goal": "reativar contatos e transformar avaliações em vendas"},
-  {"client": "Max Domini", "image": "assets/clientes/max-domini.webp", "sector": "Cemitério parque", "simulated": true, "amount": 178200, "period": "em novos contratos em 90 dias", "story": "O Dakza OS liga os anúncios aos contratos. Com os alertas do DakzaGO, a equipe prioriza as famílias que já pediram condições de pagamento.", "stages": [["Contatos dos anúncios", 720], ["Visitas agendadas", 286], ["Contratos confirmados", 132]], "rate": "dos contatos fecharam contrato", "goal": "identificar quais campanhas geram vendas e priorizar os contatos certos"}
+  {tab:'Construção',sector:'Materiais de construção',icon:'M4 21V9l8-6 8 6v12M9 21v-7h6v7',simulated:false,
+   head:'79 em cada 100',period:'contatos viraram vendas em 3 meses',story:'De cada 100 orçamentos feitos, cerca de 93 terminaram em venda.',
+   antes:'',depois:[['Contatos interessados',100],['Receberam orçamento',86],['Compraram',79]],goal:'acompanhar a conversão de contatos em vendas'},
+  {tab:'Pneus',sector:'Pneus e serviços',icon:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21',simulated:true,
+   head:'23 em cada 100',period:'orçamentos parados viraram vendas em 60 dias',story:'A assessoria define com a equipe quando retomar cada proposta. O Dakza OS confere os pedidos no ERP e o DakzaGO faz o retorno em nome do vendedor.',
+   antes:'Orçamentos enviados e sem retorno da equipe.',depois:[['Orçamentos parados',100],['Negociações retomadas',59],['Vendas recuperadas',23]],goal:'recuperar orçamentos parados com follow-up automático'},
+  {tab:'Estética',sector:'Clínica de estética',icon:'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM19 3v4M17 5h4',simulated:true,
+   head:'30 em cada 100',period:'clientes da base agendaram avaliação em 45 dias',story:'A Dakza segmenta a base, a IA atende quem responde à campanha e o DakzaGO lembra cada cliente da avaliação agendada.',
+   antes:'Base de clientes parada, sem nenhum contato.',depois:[['Clientes contatados',100],['Avaliações agendadas',30],['Pacotes vendidos',11]],goal:'reativar contatos e transformar avaliações em vendas'},
+  {tab:'Funerário',sector:'Setor funerário',icon:'M12 21v-9M12 12c-5 0-7-3-7-8 5 0 7 3 7 8ZM12 15c0-4 2-7 7-7 0 5-2 7-7 7Z',simulated:true,
+   head:'18 em cada 100',period:'contatos dos anúncios fecharam contrato em 90 dias',story:'O Dakza OS liga os anúncios aos contratos. Com os alertas do DakzaGO, a equipe prioriza as famílias que já pediram condições de pagamento.',
+   antes:'Anúncios no ar, sem saber quais geravam contratos.',depois:[['Contatos dos anúncios',100],['Visitas agendadas',40],['Contratos confirmados',18]],goal:'identificar quais campanhas geram vendas e priorizar os contatos certos'}
  ]
  const area=find('#resultado'), stage=find('.df-stage'), positions=find('.df-positions'), pause=find('[data-toggle]')
- const br=(n,dec=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})
  const duration=8000
  const pad=n=>String(n).padStart(2,'0')
  const slides=cases.map((c,i)=>{
   const page=document.createElement('article')
-  page.setAttribute('aria-label',(i+1)+' de '+cases.length+' · '+c.client)
+  page.setAttribute('aria-label',(i+1)+' de '+cases.length+' · '+c.sector)
   page.setAttribute('aria-roledescription','caso')
-  const count=c.stages[0][1],rate=c.stages[2][1]/count*100
-  const bars=c.stages.map(([label,n])=>'<div><div class="df-bar-label"><span>'+label+'</span><b>'+br(n)+'</b></div><div class="df-track"><i style="width:'+100*n/count+'%"></i></div></div>').join('')
-  const story=c.story||'A cada 100 orçamentos feitos, a Beltubo registrou cerca de '+Math.round(c.stages[2][1]/c.stages[1][1]*100)+' vendas.'
-  page.innerHTML='<div class="df-facts"><div class="df-id"><div class="df-company"><img alt="'+c.client+'" loading="lazy" src="'+c.image+'"></div>'+
-   '<div><h3>'+c.client+'</h3><small>'+c.sector+'</small></div></div>'+
+  const bars=c.depois.map(([label,n])=>'<div><div class="df-bar-label"><span>'+label+'</span><b>'+n+'</b></div><div class="df-track"><i style="width:'+n+'%"></i></div></div>').join('')
+  page.innerHTML='<div class="df-facts"><div class="df-id"><div class="df-company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+c.icon+'"/></svg></div>'+
+   '<div><h3>'+c.sector+'</h3><small>'+(c.simulated?'Exemplo ilustrativo':'Nome preservado')+'</small></div></div>'+
    (c.simulated?'<div class="df-simulated">Dados simulados</div>':'<div class="df-actual">Caso real</div>')+
-   '<strong class="df-money">R$ '+br(c.amount)+'</strong><div class="df-period">'+c.period+'</div><p>'+story+'</p></div>'+
-   '<div class="df-chart"><div class="df-rate"><strong>'+br(rate,1)+'%</strong><span>'+c.rate+'</span></div><div class="df-bars">'+bars+'</div></div>'
+   '<strong class="df-money">'+c.head+'</strong><div class="df-period">'+c.period+'</div><p>'+c.story+'</p></div>'+
+   '<div class="df-chart">'+(c.antes?'<div class="df-antes"><b>Antes</b><span>'+c.antes+'</span></div>':'')+
+   '<div class="df-depois"><b>Com a Dakza</b><span>a cada 100</span></div><div class="df-bars">'+bars+'</div></div>'
   stage.append(page)
   const tab=document.createElement('button')
   tab.type='button'
-  tab.setAttribute('aria-label','Mostrar '+c.client+(c.simulated?' · dados simulados':''))
-  tab.innerHTML='<span>'+c.client+'</span><i></i>'
+  tab.setAttribute('aria-label',c.tab+(c.simulated?' · dados simulados':' · caso real'))
+  tab.innerHTML='<span>'+c.tab+'</span><i></i>'
   positions.append(tab)
   tab.addEventListener('click',()=>jump(i,true))
   return {tab,page}
@@ -698,7 +705,7 @@ render()
    tab.setAttribute('aria-pressed',String(selected))
   })
   find('.df-count').textContent=pad(index+1)+' / '+pad(cases.length)
-  area.dataset.client=cases[index].client
+  area.dataset.client=cases[index].tab
   play()
  }
  function pauseAuto(hold){
@@ -758,7 +765,7 @@ render()
   if(state.interests.size)interests.push('Tenho interesse em '+list([...new Set(state.interests.values())])+'.')
   if(state.goal){
    const c=state.goal
-   interests.push('Vi '+(c.simulated?'a simulação ':'o caso ')+(c.article||'da')+' '+c.client+' e quero '+c.goal+'.')
+   interests.push('Vi '+(c.simulated?'a simulação':'o caso')+' '+(c.tab==='Funerário'?'do ':'de ')+c.sector.toLowerCase()+' e quero '+c.goal+'.')
   }
   if(!context&&!interests.length)return 'Olá, equipe Dakza! Quero entender como a assessoria de vocês pode ajudar minha empresa a aproveitar melhor as oportunidades e vender mais. Quando podemos conversar?'
   return 'Olá, equipe Dakza! '+[context,interests.join(' '),'Podemos conversar sobre como aplicar isso na minha empresa?'].filter(Boolean).join('\n\n')
