@@ -872,9 +872,6 @@
 .df-company svg{width:36px;height:36px}
 :is(#df-end,#rodape) .df-id h3{font-size:23px;margin:0 0 2px}
 .df-id small{color:#d7e6ff;font-size:14px;font-weight:650}
-.df-simulated,.df-actual{display:inline-flex;align-items:center;gap:7px;font-weight:850;color:#a8ffed;font-size:13px}
-.df-simulated{color:#714309;background:#ffecb7;border-radius:6px;padding:3px 8px;line-height:1.32}
-.df-actual:before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:#76f9db;box-shadow:0 0 0 4px #00edc432}
 .df-money{font:600 clamp(40px,4.4vw,65px)/1.06 Outfit,sans-serif;display:block;margin:7px 0;letter-spacing:-.046em;white-space:nowrap}
 .df-period{font:500 clamp(17px,1.54vw,21px)/1.25 Outfit,sans-serif;letter-spacing:-.017em;color:#fff;text-wrap:pretty}
 :is(#df-end,#rodape) .df-facts p{max-width:51ch;font-size:15px;line-height:1.46;margin:14px 0 0;color:#d8e8ff}
@@ -1028,7 +1025,6 @@
  .df-money{font-size:clamp(33px,9.9vw,46px)}
  .df-period{font-size:16px}
  :is(#df-end,#rodape) .df-facts p{font-size:13.5px;margin-top:10px}
- .df-simulated,.df-actual{font-size:12px}
  .df-positions{gap:7px}
  .df-positions button{font-size:12px}
  #resultado [data-want]{font-size:14px;padding:14px}

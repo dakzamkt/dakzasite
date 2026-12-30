@@ -667,14 +667,13 @@ render()
   const bars=c.depois.map(([label,n])=>'<div><div class="df-bar-label"><span>'+label+'</span><b>'+n+'</b></div><div class="df-track"><i style="width:'+n+'%"></i></div></div>').join('')
   page.innerHTML='<div class="df-facts"><div class="df-id"><div class="df-company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+c.icon+'"/></svg></div>'+
    '<div><h3>'+c.sector+'</h3><small>'+(c.simulated?'Exemplo ilustrativo':'Nome preservado')+'</small></div></div>'+
-   (c.simulated?'<div class="df-simulated">Dados simulados</div>':'<div class="df-actual">Caso real</div>')+
    '<strong class="df-money">'+c.head+'</strong><div class="df-period">'+c.period+'</div><p>'+c.story+'</p></div>'+
    '<div class="df-chart">'+(c.antes?'<div class="df-antes"><b>Antes</b><span>'+c.antes+'</span></div>':'')+
    '<div class="df-depois"><b>Com a Dakza</b><span>a cada 100</span></div><div class="df-bars">'+bars+'</div></div>'
   stage.append(page)
   const tab=document.createElement('button')
   tab.type='button'
-  tab.setAttribute('aria-label',c.tab+(c.simulated?' · dados simulados':' · caso real'))
+  tab.setAttribute('aria-label',c.tab+(c.simulated?' · exemplo ilustrativo':''))
   tab.innerHTML='<span>'+c.tab+'</span><i></i>'
   positions.append(tab)
   tab.addEventListener('click',()=>jump(i,true))
@@ -765,7 +764,7 @@ render()
   if(state.interests.size)interests.push('Tenho interesse em '+list([...new Set(state.interests.values())])+'.')
   if(state.goal){
    const c=state.goal
-   interests.push('Vi '+(c.simulated?'a simulação':'o caso')+' '+(c.tab==='Funerário'?'do ':'de ')+c.sector.toLowerCase()+' e quero '+c.goal+'.')
+   interests.push('Vi '+(c.simulated?'o exemplo':'o caso')+' '+(c.tab==='Funerário'?'do ':'de ')+c.sector.toLowerCase()+' e quero '+c.goal+'.')
   }
   if(!context&&!interests.length)return 'Olá, equipe Dakza! Quero entender como a assessoria de vocês pode ajudar minha empresa a aproveitar melhor as oportunidades e vender mais. Quando podemos conversar?'
   return 'Olá, equipe Dakza! '+[context,interests.join(' '),'Podemos conversar sobre como aplicar isso na minha empresa?'].filter(Boolean).join('\n\n')
