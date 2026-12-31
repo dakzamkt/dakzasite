@@ -8,6 +8,10 @@ Abra `index.html` no navegador ou use `python3 -m http.server 8000`.
 ## Publicar
 Toda alteração do site que chega à branch `main` vai sozinha para o cPanel, por FTP (`.github/workflows/publicar.yml`). Página ou pasta nova precisa entrar na lista desse arquivo.
 
+## Marcos
+Versões que o cliente pediu para guardar. Para voltar, restaure os arquivos do site a partir do commit e publique como alteração nova, sem apagar o histórico: o que veio depois continua guardado.
+- **Marco 1**, 31/12/2026, commit `595ded1`: rua 3D no diagnóstico, resultados sem identificar clientes e sem os selos.
+
 ## Arquivos
 - `index.html`: estrutura da página, dentro de `<template id="modelo">`.
 - `site.js`: textos dos nichos, logos, e a interação do topo, do banner e dos clientes. `renderVals()` devolve o que o HTML mostra em `{{chaves}}`.
