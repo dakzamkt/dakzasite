@@ -664,12 +664,11 @@ render()
   const page=document.createElement('article')
   page.setAttribute('aria-label',(i+1)+' de '+cases.length+' · '+c.sector)
   page.setAttribute('aria-roledescription','caso')
-  const bars=c.depois.map(([label,n])=>'<div><div class="df-bar-label"><span>'+label+'</span><b>'+n+'</b></div><div class="df-track"><i style="width:'+n+'%"></i></div></div>').join('')
   page.innerHTML='<div class="df-facts"><div class="df-id"><div class="df-company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+c.icon+'"/></svg></div>'+
    '<div><h3>'+c.sector+'</h3><small>'+(c.simulated?'Exemplo ilustrativo':'Nome preservado')+'</small></div></div>'+
    '<strong class="df-money">'+c.head+'</strong><div class="df-period">'+c.period+'</div><p>'+c.story+'</p></div>'+
    '<div class="df-chart">'+(c.antes?'<div class="df-antes"><b>Antes</b><span>'+c.antes+'</span></div>':'')+
-   '<div class="df-depois"><b>Com a Dakza</b><span>a cada 100</span></div><div class="df-bars">'+bars+'</div></div>'
+   '<div class="df-depois"><b>Com a Dakza</b><span>a cada 100</span></div><div class="df-gente" aria-hidden="true">'+Array.from({length:100},(_,k)=>'<i class="'+(k<c.depois[2][1]?'sim':k<c.depois[1][1]?'quase':'')+'" style="--p:'+(k*5+(k/20|0)*3+(k/7|0))%8+'"></i>').join('')+'</div><dl class="df-conta">'+c.depois.map(([label,n])=>'<div><dt>'+label+'</dt><dd>'+n+'</dd></div>').join('')+'</dl></div>'
   stage.append(page)
   const tab=document.createElement('button')
   tab.type='button'
