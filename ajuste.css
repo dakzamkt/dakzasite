@@ -105,3 +105,4 @@
  #solucoes .dk-signal .dk-go-actions button{min-height:74px}
  .dk-input img{width:64px;height:64px}
 }
+@media(min-width:851px){#solucoes .dk-advisory p{max-width:min(100%,31vw,440px)}}
