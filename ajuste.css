@@ -1,0 +1,107 @@
+/* Acabamento: mesmos quadros, objetos e setas. Sai o enfeite (brilho, grade, pastel), e a imagem que explica fica maior. */
+:root{--noite:#05308C;--vivo:#0066FF;--fundo:#f3f7fe;--borda:#cfdcf2}
+.hero{background:#eaf2fe!important}
+.palco .primary{background:var(--vivo)!important;box-shadow:none!important}
+
+/* fundo: seções brancas e azul-claras, sem degradê */
+#solucoes{background:var(--fundo)}
+#df-end{background:#fff}
+.dk-map:before{display:none}
+#solucoes .dk-top h2 span,#solucoes h2 span,:is(#df-end,#rodape) h2 span{color:var(--vivo)}
+
+/* faixa da equipe: corte limpo, foto inteira */
+.dk-advisory,.dk-advisory:before{background:var(--noite)!important;box-shadow:none}
+.dk-advisory:before{display:none}
+.dk-advisory{border-radius:20px}
+.dk-advisory h3 span{color:#fff}
+
+/* fontes: o objeto em destaque; a escolhida acende e leva a linha até o Dakza OS */
+#solucoes .dk-acquisition h3{font-size:clamp(26px,2.4vw,35px)}
+.dk-legend{font-size:14px}
+.dk-sources{gap:14px;margin-bottom:58px}
+#solucoes .dk-channel .dk-choice{border:1.5px solid var(--borda);border-radius:16px;box-shadow:none;padding:18px 16px 20px;gap:12px}
+#solucoes .dk-channel .dk-choice img{width:100%;height:104px;object-fit:contain;object-position:center;filter:none}
+#solucoes .dk-choice b{font-size:clamp(17px,1.5vw,20px)}
+#solucoes .dk-choice>span{font-size:14.5px;line-height:1.42}
+#solucoes .dk-sources .dk-choice[aria-pressed=true]{background:#fff;border:3px solid var(--vivo);padding:16.5px 14.5px 18.5px;box-shadow:none}
+#solucoes .dk-links{stroke-width:2.5}
+.dk-line{stroke:var(--vivo);stroke-width:3.5}.dk-line.dk-fraca{stroke:#b9cdef;stroke-width:2.5}
+.dk-head{stroke:var(--vivo);stroke-width:3.5}.dk-wave{stroke:#fff;stroke-width:2}
+
+/* Dakza OS e DakzaGO: blocos sólidos, com a mesma família de azuis */
+.dk-engine,.dk-signal{border-radius:20px;box-shadow:none;padding:26px}
+.dk-engine{background:#0059E0}.dk-signal{background:var(--noite)}
+.dk-brand>span{font-size:14px}
+.dk-input,#solucoes .dk-smart{background:#fff;border-radius:14px;padding:16px;font-size:15px;color:#33507c}
+.dk-input strong,.dk-smart strong{color:var(--noite);font-size:clamp(18px,1.5vw,21px)}
+#solucoes .dk-input p{font-size:15px}
+.dk-input img{width:78px;height:78px}
+.dk-autoicon{background:#e4eeff;color:var(--vivo);flex-basis:62px;height:62px}
+#solucoes .dk-autoicon svg{width:34px;height:34px}
+.dk-smart .dk-i{color:#0059E0;border-color:#76a6fa}
+.dk-brand img{width:66px;height:56px;filter:none}
+.dk-features{gap:10px}
+#solucoes .dk-features button{background:#ffffff1a;box-shadow:inset 0 0 0 1px #ffffff47;border-radius:12px;min-height:108px;font-size:14.5px;gap:10px}
+#solucoes .dk-features button svg{width:32px;height:32px}
+#solucoes .dk-signal .dk-features svg{color:#A9C8FF}
+.dk-features button:before{display:none}
+.dk-go-actions small{font-size:13.5px}
+#solucoes .dk-go-actions button>span:first-of-type{font-size:15px}
+#dk-contact{background:#fff;color:#0c2149;font-size:15px}#dk-contact .dk-task{color:#0059E0;font-size:14px;padding:12px 15px 0}.dk-outbound{padding:5px 15px 14px}
+.dk-join{font-size:16px}
+
+/* o dia da equipe: manhã e fim do dia bem separados */
+.dk-alert{border:1.5px solid var(--borda);border-radius:16px;box-shadow:none;padding:0;overflow:hidden;--tone:#0059E0!important;--tint:#e4eeff!important}
+.dk-role{margin:0;padding:18px 20px 14px;border-color:var(--borda)}
+.dk-role i{width:46px;height:46px}#solucoes .dk-role i svg{width:26px;height:26px}
+.dk-topic{font-size:13px}
+.dk-in{padding:18px 20px 20px}
+.dk-off{border-radius:0;background:#042870;color:#fff;padding:18px 20px 20px;min-height:0;flex:0 0 auto}
+.dk-audience .dk-off{min-height:152px}
+#solucoes .dk-off :is(p,b,strong,svg,.dk-time span){color:#fff}
+.dk-time,.dk-time b{font-size:14px}.dk-time span{font-size:13px}
+#solucoes .dk-payload p,#solucoes .dk-off p{font-size:15px}
+.dk-bars i,.dk-bars>div:first-child i{background:var(--vivo);height:11px}.dk-bars>div>div{background:#e4eeff}
+.dk-bars>div{font-size:14px}
+.dk-chat{background:#e4eeff;color:#0c2149;font-size:15px}.dk-chat strong{color:#0059E0}
+.dk-day span,.dk-day span+span{background:#ffffff24;color:#fff;font-size:14px}
+
+/* simulações: cada desenho maior, mesmas cores da marca */
+#solucoes .dk-lab-card,#solucoes .dk-lab-card:nth-child(n){--fog:#e4eeff;--dot:transparent;--edge:#0066FF;border:1.5px solid var(--borda);border-radius:16px;box-shadow:none}
+.dk-lab-art{background:#e4eeff;border-radius:10px}
+#solucoes .dk-lab-art svg{filter:none;height:clamp(140px,13vw,186px)}
+#solucoes .dk-lab-cta{background:var(--vivo);color:#fff}
+#solucoes .stepgrid svg{filter:none;width:204px;height:132px}
+.stepgrid{font-size:16px}.stepgrid b{font-size:22px}
+.stepgrid div+div:before{content:"";top:66px;left:-46px;width:58px;height:0;border-top:3px solid var(--vivo)}
+.stepgrid div+div:after{content:"";position:absolute;top:61px;left:1px;width:10px;height:10px;border:solid var(--vivo);border-width:3px 3px 0 0;rotate:45deg}
+#solucoes .steps a{background:var(--vivo)}
+
+/* método e áreas */
+.df-journey li>span{background:var(--vivo);box-shadow:none}
+.df-journey li:not(:last-child):before{background:#b9cdef}
+.df-areas>div,.df-areas>div:nth-child(2),.df-areas>div:last-child{background:var(--fundo);border:1.5px solid var(--borda);border-radius:16px;box-shadow:none}
+.df-areas img{width:clamp(84px,8.4vw,120px);filter:none}
+:is(#df-end,#rodape) .df-areas p{font-size:15.5px}
+
+/* resultados */
+#resultado{background:var(--noite);border-radius:20px;box-shadow:none}#resultado:before{display:none}
+.df-chart{background:#ffffff14;border-radius:14px}
+.df-antes{background:#042870}
+.df-track{height:16px;background:#042870}.df-track i{background:#A9C8FF}.df-bars>div:last-child .df-track i{background:#fff}
+.df-depois b{color:#fff}.df-antes:after{border-color:#fff}
+.df-bar-label{font-size:15.5px}.df-bar-label b{font-size:25px}
+.df-preview{background:#e4eeff!important;box-shadow:none!important}
+
+@media(max-width:850px){
+ #solucoes .dk-sources .dk-channel .dk-choice,#solucoes .dk-sources .dk-channel .dk-choice[aria-pressed=true]{padding:12px 44px 12px 12px;gap:14px}
+ #solucoes .dk-channel .dk-choice img{width:82px;height:78px}
+ .dk-alert{padding:0}.dk-audience .dk-off{min-height:0}
+ .dk-engine,.dk-signal{padding:18px 14px}
+}
+@media(max-width:960px){.stepgrid div+div:after{display:none}}
+@media(max-width:530px){
+ #solucoes .dk-features button{font-size:13px;min-height:96px}
+ #solucoes .dk-signal .dk-go-actions button{min-height:74px}
+ .dk-input img{width:64px;height:64px}
+}

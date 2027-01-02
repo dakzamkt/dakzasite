@@ -391,7 +391,7 @@ render()
   run.innerHTML=(sold?'Reiniciar simulação':'Simular venda de '+amount)+icon(sold?'reset':'link')
  }
  channels.forEach((b,i)=>b.onclick=()=>{
-  channel=i;sold=false;display()
+  channel=i;sold=false;display();connect()
   if(!reduce.matches)for(const el of [q('#dk-contact'),...dashboards])el.animate([{opacity:.52,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260})
  })
  const map=q('.dk-map'),lines=q('.dk-links'),compact=matchMedia('(max-width:850px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
@@ -402,8 +402,9 @@ render()
   const os=rect(q('.dk-engine')),go=rect(q('.dk-signal')),cards=all('.dk-alert').map(rect),brief=rect(q('.dk-brief'))
   lines.setAttribute('viewBox','0 0 '+r.width+' '+r.height)
   let str=''
-  function link(d,delay,head='v',end=true){
-   str+='<path d="'+d+'" class="dk-line" />'
+  function link(d,delay,head='v',end=true,fraca=false){
+   str+='<path d="'+d+'" class="dk-line'+(fraca?' dk-fraca':'')+'" />'
+   if(fraca)return
    if(!reduce.matches)str+='<path d="'+d+'" pathLength="100" class="dk-wave" style="animation-delay:'+delay+'s"/>'
    if(end){
     const [x,y]=d.trim().split(/[ ,]/).slice(-2).map(Number)
@@ -414,9 +415,9 @@ render()
   if(!compact.matches){
    const entries=channels.map(rect),y=entries[0].bottom+22
    const destination=os.cx
-   for(const n of entries){
+   for(const n of entries.toSorted((a,b)=>(entries.indexOf(a)===channel)-(entries.indexOf(b)===channel))){
     const delta=destination-n.cx, dir=Math.sign(delta),bend=Math.min(10,Math.abs(delta)/2)
-    link('M '+n.cx+' '+n.bottom+' V '+(y-bend)+' Q '+n.cx+' '+y+' '+(n.cx+bend*dir)+' '+y+' H '+(destination-dir*bend)+' Q '+destination+' '+y+' '+destination+' '+(y+bend)+' L '+destination+' '+(os.y-6),0)
+    link('M '+n.cx+' '+n.bottom+' V '+(y-bend)+' Q '+n.cx+' '+y+' '+(n.cx+bend*dir)+' '+y+' H '+(destination-dir*bend)+' Q '+destination+' '+y+' '+destination+' '+(y+bend)+' L '+destination+' '+(os.y-6),0,'v',true,n!==entries[channel])
    }
    link('M '+os.end+' '+os.cy+' L '+(go.x-6)+' '+go.cy,1.1,'h')
    const yy=go.bottom+20
